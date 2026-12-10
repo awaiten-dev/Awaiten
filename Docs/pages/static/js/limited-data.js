@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=8)": {
     "commits": [
       {
-        "sha": "8fd557e3be977c05d1f5247149f228c15e849872",
-        "author": "Valentin Breu\u00DF",
-        "date": "Thu Nov 12 10:14:16 2026 \u002B0100",
-        "message": "fix: pass the implementation as the requesting type of a module Factory registration in every assembly (#425)"
-      },
-      {
         "sha": "4d7631953b2da722b90a0cbc7f6baa2ee09ca0e8",
         "author": "Valentin Breu\u00DF",
         "date": "Thu Nov 12 17:10:35 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:25:21 2026 \u002B0000",
         "message": "chore: Bump actions/setup-node from 7.1.0 to 7.2.0 (#482)"
+      },
+      {
+        "sha": "d239caa618774cd004df15926f31e3957d273080",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
+        "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
       }
     ],
     "labels": [
-      "8fd557e3",
       "4d763195",
       "f23bc30e",
       "2e662652",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "13bbd13d",
       "252983a5",
       "d568e907",
-      "5b910d55"
+      "5b910d55",
+      "d239caa6"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          4.569760790963968,
           4.788992305951459,
           6.724975656185832,
           4.770783368211526,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           5.430452560002987,
           3.1766197656591735,
           4.637296526477887,
-          6.406368677814801
+          6.406368677814801,
+          4.542549440903323
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          6.680790423200681,
           5.045931176344554,
           7.397512113054593,
           6.526549853957617,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           6.816748391304698,
           4.286440461377302,
           6.794902319518419,
-          7.43069023390611
+          7.43069023390611,
+          6.565741826135379
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,7 +609,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          86.36527078151703,
           118.85646391709646,
           125.10849435512836,
           83.29912773200444,
@@ -658,7 +657,8 @@ window.BENCHMARK_DATA = {
           87.04512764612834,
           55.29929484526316,
           83.17342606874612,
-          106.68389428456625
+          106.68389428456625,
+          38.05599779807604
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -719,7 +719,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
-          656
+          24
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -734,7 +734,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          6.094791850873402,
           7.3918998291095095,
           9.138424622019132,
           6.503454297780991,
@@ -783,7 +782,8 @@ window.BENCHMARK_DATA = {
           8.52723336815834,
           5.1746622031288485,
           8.20336515456438,
-          10.057650917768479
+          10.057650917768479,
+          8.181574464837711
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -859,7 +859,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          8.502746078584876,
           8.700169250369072,
           10.649898132930199,
           8.450425938765209,
@@ -908,7 +907,8 @@ window.BENCHMARK_DATA = {
           9.216630940636,
           6.038703707548288,
           8.217397396381084,
-          11.01866865158081
+          11.01866865158081,
+          9.13791859348615
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -985,12 +985,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=256)": {
     "commits": [
       {
-        "sha": "8fd557e3be977c05d1f5247149f228c15e849872",
-        "author": "Valentin Breu\u00DF",
-        "date": "Thu Nov 12 10:14:16 2026 \u002B0100",
-        "message": "fix: pass the implementation as the requesting type of a module Factory registration in every assembly (#425)"
-      },
-      {
         "sha": "4d7631953b2da722b90a0cbc7f6baa2ee09ca0e8",
         "author": "Valentin Breu\u00DF",
         "date": "Thu Nov 12 17:10:35 2026 \u002B0100",
@@ -1283,10 +1277,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:25:21 2026 \u002B0000",
         "message": "chore: Bump actions/setup-node from 7.1.0 to 7.2.0 (#482)"
+      },
+      {
+        "sha": "d239caa618774cd004df15926f31e3957d273080",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
+        "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
       }
     ],
     "labels": [
-      "8fd557e3",
       "4d763195",
       "f23bc30e",
       "2e662652",
@@ -1335,14 +1334,14 @@ window.BENCHMARK_DATA = {
       "13bbd13d",
       "252983a5",
       "d568e907",
-      "5b910d55"
+      "5b910d55",
+      "d239caa6"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          6.022801181444755,
           5.3802798618872965,
           7.460126606623332,
           5.935927597949138,
@@ -1391,7 +1390,8 @@ window.BENCHMARK_DATA = {
           5.475199117263158,
           3.2067187050978343,
           5.390100329049996,
-          7.062541100382805
+          7.062541100382805,
+          5.401540436914989
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1467,7 +1467,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          6.7907362924172325,
           5.06335816582044,
           7.558005342526095,
           6.533831862466676,
@@ -1516,7 +1515,8 @@ window.BENCHMARK_DATA = {
           6.5053966025511425,
           4.071994896233082,
           6.473487154795573,
-          7.408577349569116
+          7.408577349569116,
+          6.410975653678179
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1592,7 +1592,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          83.82006335258484,
           118.51953384081523,
           117.38326307932536,
           86.32691322054181,
@@ -1641,7 +1640,8 @@ window.BENCHMARK_DATA = {
           87.41174778938293,
           65.67386748240544,
           83.34860283136368,
-          105.75404168878283
+          105.75404168878283,
+          38.12600177526474
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -1702,7 +1702,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
-          656
+          24
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -1717,7 +1717,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          6.213790068030358,
           7.396051007509231,
           9.146059264739355,
           6.869242996970812,
@@ -1766,7 +1765,8 @@ window.BENCHMARK_DATA = {
           8.236145017238764,
           4.973998202727391,
           8.160208091139793,
-          10.082708198290605
+          10.082708198290605,
+          8.420630193100525
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -1842,7 +1842,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          8.48157165486079,
           8.71180018463305,
           14.09018779794375,
           8.261291206947394,
@@ -1891,7 +1890,8 @@ window.BENCHMARK_DATA = {
           9.162340520819027,
           6.102229859431585,
           8.224341386556626,
-          14.681818987925848
+          14.681818987925848,
+          8.271578503342775
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -1968,12 +1968,6 @@ window.BENCHMARK_DATA = {
   "Build (Size=8)": {
     "commits": [
       {
-        "sha": "8fd557e3be977c05d1f5247149f228c15e849872",
-        "author": "Valentin Breu\u00DF",
-        "date": "Thu Nov 12 10:14:16 2026 \u002B0100",
-        "message": "fix: pass the implementation as the requesting type of a module Factory registration in every assembly (#425)"
-      },
-      {
         "sha": "4d7631953b2da722b90a0cbc7f6baa2ee09ca0e8",
         "author": "Valentin Breu\u00DF",
         "date": "Thu Nov 12 17:10:35 2026 \u002B0100",
@@ -2266,10 +2260,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:25:21 2026 \u002B0000",
         "message": "chore: Bump actions/setup-node from 7.1.0 to 7.2.0 (#482)"
+      },
+      {
+        "sha": "d239caa618774cd004df15926f31e3957d273080",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
+        "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
       }
     ],
     "labels": [
-      "8fd557e3",
       "4d763195",
       "f23bc30e",
       "2e662652",
@@ -2318,14 +2317,14 @@ window.BENCHMARK_DATA = {
       "13bbd13d",
       "252983a5",
       "d568e907",
-      "5b910d55"
+      "5b910d55",
+      "d239caa6"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          22.922509256998698,
           20.188160140599525,
           22.64449506600698,
           11.883148687226432,
@@ -2374,7 +2373,8 @@ window.BENCHMARK_DATA = {
           18.598887739273216,
           19.188183269898097,
           16.533707350492477,
-          12.728068540493647
+          12.728068540493647,
+          15.16490867137909
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2450,7 +2450,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          1591.446944645473,
           1560.0456837972006,
           1523.6987042744954,
           825.3150572458903,
@@ -2499,7 +2498,8 @@ window.BENCHMARK_DATA = {
           1412.7259937286376,
           1487.855231221517,
           1133.3825798034668,
-          881.3184511820475
+          881.3184511820475,
+          1207.944147183345
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2575,7 +2575,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          30715.92072753906,
           29522.42311314174,
           24509.57162475586,
           19038.39244733538,
@@ -2624,7 +2623,8 @@ window.BENCHMARK_DATA = {
           29421.543888346354,
           30904.24965256911,
           18661.712331136066,
-          19363.164176432292
+          19363.164176432292,
+          25033.948908879207
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2637,7 +2637,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           32482,
-          32482,
           32476,
           32477,
           32474,
@@ -2685,7 +2684,8 @@ window.BENCHMARK_DATA = {
           32482,
           32482,
           32474,
-          32477
+          32477,
+          27913
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2700,7 +2700,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          775.625108273824,
           774.751190884908,
           666.0008653004965,
           404.6052895784378,
@@ -2749,7 +2748,8 @@ window.BENCHMARK_DATA = {
           709.8413666211642,
           721.4890614827474,
           525.0267420450847,
-          424.83521720341275
+          424.83521720341275,
+          613.2103811899821
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -2804,7 +2804,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
-          1528,
+          1520,
           1520,
           1520,
           1520,
@@ -2825,7 +2825,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          12770.108057462252,
           11882.675614493233,
           11401.0069569179,
           6939.325558980306,
@@ -2874,7 +2873,8 @@ window.BENCHMARK_DATA = {
           11730.629941667828,
           11768.691186758188,
           8636.980474853515,
-          7557.280602591379
+          7557.280602591379,
+          9059.225262959799
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -2888,7 +2888,6 @@ window.BENCHMARK_DATA = {
         "data": [
           24760,
           24760,
-          24760,
           24761,
           24760,
           24760,
@@ -2935,7 +2934,8 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24760,
-          24760
+          24760,
+          24761
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -2950,12 +2950,6 @@ window.BENCHMARK_DATA = {
   },
   "Build (Size=256)": {
     "commits": [
-      {
-        "sha": "8fd557e3be977c05d1f5247149f228c15e849872",
-        "author": "Valentin Breu\u00DF",
-        "date": "Thu Nov 12 10:14:16 2026 \u002B0100",
-        "message": "fix: pass the implementation as the requesting type of a module Factory registration in every assembly (#425)"
-      },
       {
         "sha": "4d7631953b2da722b90a0cbc7f6baa2ee09ca0e8",
         "author": "Valentin Breu\u00DF",
@@ -3249,10 +3243,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:25:21 2026 \u002B0000",
         "message": "chore: Bump actions/setup-node from 7.1.0 to 7.2.0 (#482)"
+      },
+      {
+        "sha": "d239caa618774cd004df15926f31e3957d273080",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
+        "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
       }
     ],
     "labels": [
-      "8fd557e3",
       "4d763195",
       "f23bc30e",
       "2e662652",
@@ -3301,14 +3300,14 @@ window.BENCHMARK_DATA = {
       "13bbd13d",
       "252983a5",
       "d568e907",
-      "5b910d55"
+      "5b910d55",
+      "d239caa6"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          295.86944624582924,
           187.04954946041107,
           290.77687209447225,
           82.41419093949455,
@@ -3357,7 +3356,8 @@ window.BENCHMARK_DATA = {
           170.20360584259032,
           178.50738364855448,
           177.0144561290741,
-          89.0273874839147
+          89.0273874839147,
+          109.9798132777214
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3433,7 +3433,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          16370.880337524413,
           14613.589503696987,
           14119.246208699544,
           7862.218373979841,
@@ -3482,7 +3481,8 @@ window.BENCHMARK_DATA = {
           14163.512405395508,
           15826.015196228027,
           9448.94792429606,
-          9129.002556355794
+          9129.002556355794,
+          11036.22850748698
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3558,7 +3558,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          770288.6768229167,
           743857.658984375,
           589109.7459309896,
           460989.6998372396,
@@ -3607,7 +3606,8 @@ window.BENCHMARK_DATA = {
           723143.1571568081,
           747668.0797200521,
           425962.76286969864,
-          464615.2517252604
+          464615.2517252604,
+          624275.779720052
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3619,7 +3619,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac memory",
         "unit": "b",
         "data": [
-          741745,
           741755,
           719003,
           718367,
@@ -3668,7 +3667,8 @@ window.BENCHMARK_DATA = {
           739027,
           739190,
           741825,
-          735985
+          735985,
+          679993
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3683,7 +3683,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          45966.31479492188,
           45210.771488444014,
           40770.48544108073,
           24951.748613993328,
@@ -3732,7 +3731,8 @@ window.BENCHMARK_DATA = {
           47284.98932756697,
           49347.65836995443,
           31407.046040852863,
-          27936.578373835637
+          27936.578373835637,
+          37358.395869954424
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3744,7 +3744,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
-          80302,
           80303,
           80344,
           80349,
@@ -3793,7 +3792,8 @@ window.BENCHMARK_DATA = {
           74768,
           73697,
           74886,
-          72859
+          72859,
+          75213
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3808,7 +3808,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          380953.9745117187,
           375173.6207682292,
           338341.5186848958,
           209029.46952311197,
@@ -3857,7 +3856,8 @@ window.BENCHMARK_DATA = {
           353584.2248046875,
           366717.6955078125,
           230889.45657552083,
-          223520.53196614582
+          223520.53196614582,
+          274277.9510742187
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3869,7 +3869,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
-          572962,
           573138,
           571205,
           573093,
@@ -3918,7 +3917,8 @@ window.BENCHMARK_DATA = {
           573202,
           573027,
           571209,
-          572993
+          572993,
+          573088
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3933,12 +3933,6 @@ window.BENCHMARK_DATA = {
   },
   "Realistic": {
     "commits": [
-      {
-        "sha": "8fd557e3be977c05d1f5247149f228c15e849872",
-        "author": "Valentin Breu\u00DF",
-        "date": "Thu Nov 12 10:14:16 2026 \u002B0100",
-        "message": "fix: pass the implementation as the requesting type of a module Factory registration in every assembly (#425)"
-      },
       {
         "sha": "4d7631953b2da722b90a0cbc7f6baa2ee09ca0e8",
         "author": "Valentin Breu\u00DF",
@@ -4232,10 +4226,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:25:21 2026 \u002B0000",
         "message": "chore: Bump actions/setup-node from 7.1.0 to 7.2.0 (#482)"
+      },
+      {
+        "sha": "d239caa618774cd004df15926f31e3957d273080",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
+        "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
       }
     ],
     "labels": [
-      "8fd557e3",
       "4d763195",
       "f23bc30e",
       "2e662652",
@@ -4284,14 +4283,14 @@ window.BENCHMARK_DATA = {
       "13bbd13d",
       "252983a5",
       "d568e907",
-      "5b910d55"
+      "5b910d55",
+      "d239caa6"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          214.40004153251647,
           167.76656784330095,
           270.73038009007774,
           216.06346259911854,
@@ -4340,7 +4339,8 @@ window.BENCHMARK_DATA = {
           153.94675726890563,
           254.67537158330282,
           214.53332353432972,
-          155.72335290908813
+          155.72335290908813,
+          254.04676088920007
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -4416,7 +4416,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          458.0186004638672,
           390.3100924125084,
           619.8033185005188,
           469.23016198476154,
@@ -4465,7 +4464,8 @@ window.BENCHMARK_DATA = {
           374.8133605957031,
           614.675334040324,
           461.55265458424884,
-          375.6269928125235
+          375.6269928125235,
+          573.1523832593646
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -4541,7 +4541,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          5005.859122975668,
           3418.973902482253,
           6810.7125773111975,
           5171.9021842956545,
@@ -4590,7 +4589,8 @@ window.BENCHMARK_DATA = {
           3313.0033510648286,
           6573.99996478741,
           5015.830475870768,
-          3398.1684668404714
+          3398.1684668404714,
+          2812.650161234538
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4651,7 +4651,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
-          10784
+          5312
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4666,7 +4666,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          351.03126567204794,
           255.65110795838493,
           427.6365304311117,
           345.6843486150106,
@@ -4715,7 +4714,8 @@ window.BENCHMARK_DATA = {
           238.02969939892108,
           410.6182226794107,
           345.87038873036704,
-          241.54787678718566
+          241.54787678718566,
+          367.65387981278553
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -4770,7 +4770,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
-          944,
+          936,
           936,
           936,
           936,
@@ -4791,7 +4791,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          553.0438563028971,
           407.9703657786051,
           761.1126542772565,
           566.4097559792655,
@@ -4840,7 +4839,8 @@ window.BENCHMARK_DATA = {
           370.2265498161316,
           696.5752665446355,
           541.6421416600546,
-          379.52523712011487
+          379.52523712011487,
+          573.909897668021
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
