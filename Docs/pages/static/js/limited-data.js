@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=8)": {
     "commits": [
       {
-        "sha": "f23bc30e965e283f41569568551ebf35ff33b5f9",
-        "author": "Valentin Breu\u00DF",
-        "date": "Thu Nov 12 19:13:46 2026 \u002B0100",
-        "message": "fix: report a module scan match without a matching interface like a container scan does (#427)"
-      },
-      {
         "sha": "2e66265294570d6fa5792c617ed9f8fd035f3e64",
         "author": "dependabot[bot]",
         "date": "Fri Nov 13 06:26:49 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
         "message": "chore: Bump @fontsource-variable/recursive from 5.3.0 to 5.3.1 in /Docs/site (#483)"
+      },
+      {
+        "sha": "df4e1a772a14539437af0926142916a66941d7c3",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:34:24 2026 \u002B0000",
+        "message": "chore: Bump Microsoft.Bcl.AsyncInterfaces from 11.0.0 to 11.0.1 (#487)"
       }
     ],
     "labels": [
-      "f23bc30e",
       "2e662652",
       "1fd18c8d",
       "20f08187",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "d568e907",
       "5b910d55",
       "d239caa6",
-      "4b2c69ae"
+      "4b2c69ae",
+      "df4e1a77"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          6.724975656185832,
           4.770783368211526,
           6.965924181044102,
           6.418721887927789,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           4.637296526477887,
           6.406368677814801,
           4.542549440903323,
-          5.977105736732483
+          5.977105736732483,
+          6.764734933009515
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          7.397512113054593,
           6.526549853957617,
           6.917462213834127,
           7.312287811438242,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           6.794902319518419,
           7.43069023390611,
           6.565741826135379,
-          8.756871419648329
+          8.756871419648329,
+          7.415637495426031
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,7 +609,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          125.10849435512836,
           83.29912773200444,
           136.71783386866252,
           116.09143945376078,
@@ -658,7 +657,8 @@ window.BENCHMARK_DATA = {
           83.17342606874612,
           106.68389428456625,
           38.05599779807604,
-          52.13068938681057
+          52.13068938681057,
+          70.87104481458664
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -717,7 +717,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
-          656,
+          24,
           24,
           24
         ],
@@ -734,7 +734,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          9.138424622019132,
           6.503454297780991,
           9.582084967692692,
           9.13134053349495,
@@ -783,7 +782,8 @@ window.BENCHMARK_DATA = {
           8.20336515456438,
           10.057650917768479,
           8.181574464837711,
-          19.03814271092415
+          19.03814271092415,
+          10.073873076587915
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -859,7 +859,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          10.649898132930199,
           8.450425938765209,
           11.920760746513094,
           10.816686540842056,
@@ -908,7 +907,8 @@ window.BENCHMARK_DATA = {
           8.217397396381084,
           11.01866865158081,
           9.13791859348615,
-          10.644991623503822
+          10.644991623503822,
+          10.406035270293554
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -985,12 +985,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=256)": {
     "commits": [
       {
-        "sha": "f23bc30e965e283f41569568551ebf35ff33b5f9",
-        "author": "Valentin Breu\u00DF",
-        "date": "Thu Nov 12 19:13:46 2026 \u002B0100",
-        "message": "fix: report a module scan match without a matching interface like a container scan does (#427)"
-      },
-      {
         "sha": "2e66265294570d6fa5792c617ed9f8fd035f3e64",
         "author": "dependabot[bot]",
         "date": "Fri Nov 13 06:26:49 2026 \u002B0100",
@@ -1283,10 +1277,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
         "message": "chore: Bump @fontsource-variable/recursive from 5.3.0 to 5.3.1 in /Docs/site (#483)"
+      },
+      {
+        "sha": "df4e1a772a14539437af0926142916a66941d7c3",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:34:24 2026 \u002B0000",
+        "message": "chore: Bump Microsoft.Bcl.AsyncInterfaces from 11.0.0 to 11.0.1 (#487)"
       }
     ],
     "labels": [
-      "f23bc30e",
       "2e662652",
       "1fd18c8d",
       "20f08187",
@@ -1335,14 +1334,14 @@ window.BENCHMARK_DATA = {
       "d568e907",
       "5b910d55",
       "d239caa6",
-      "4b2c69ae"
+      "4b2c69ae",
+      "df4e1a77"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          7.460126606623332,
           5.935927597949138,
           6.760019344091416,
           7.103454048816975,
@@ -1391,7 +1390,8 @@ window.BENCHMARK_DATA = {
           5.390100329049996,
           7.062541100382805,
           5.401540436914989,
-          6.668783921461839
+          6.668783921461839,
+          7.0220649528006716
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1467,7 +1467,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          7.558005342526095,
           6.533831862466676,
           6.973612398902575,
           7.3195691750599785,
@@ -1516,7 +1515,8 @@ window.BENCHMARK_DATA = {
           6.473487154795573,
           7.408577349569116,
           6.410975653678179,
-          8.340166322313822
+          8.340166322313822,
+          7.352535856621606
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1592,7 +1592,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          117.38326307932536,
           86.32691322054181,
           139.43012488683064,
           140.75829776695795,
@@ -1641,7 +1640,8 @@ window.BENCHMARK_DATA = {
           83.34860283136368,
           105.75404168878283,
           38.12600177526474,
-          53.59307856559754
+          53.59307856559754,
+          69.56097203951616
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -1700,7 +1700,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
-          656,
+          24,
           24,
           24
         ],
@@ -1717,7 +1717,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          9.146059264739355,
           6.869242996970812,
           9.641964048147202,
           9.099850284365507,
@@ -1766,7 +1765,8 @@ window.BENCHMARK_DATA = {
           8.160208091139793,
           10.082708198290605,
           8.420630193100525,
-          19.02233999279829
+          19.02233999279829,
+          9.996022138458033
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -1842,7 +1842,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          14.09018779794375,
           8.261291206947394,
           16.019012661774955,
           14.347620436123439,
@@ -1891,7 +1890,8 @@ window.BENCHMARK_DATA = {
           8.224341386556626,
           14.681818987925848,
           8.271578503342775,
-          14.761256336019589
+          14.761256336019589,
+          14.114763856998511
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -1968,12 +1968,6 @@ window.BENCHMARK_DATA = {
   "Build (Size=8)": {
     "commits": [
       {
-        "sha": "f23bc30e965e283f41569568551ebf35ff33b5f9",
-        "author": "Valentin Breu\u00DF",
-        "date": "Thu Nov 12 19:13:46 2026 \u002B0100",
-        "message": "fix: report a module scan match without a matching interface like a container scan does (#427)"
-      },
-      {
         "sha": "2e66265294570d6fa5792c617ed9f8fd035f3e64",
         "author": "dependabot[bot]",
         "date": "Fri Nov 13 06:26:49 2026 \u002B0100",
@@ -2266,10 +2260,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
         "message": "chore: Bump @fontsource-variable/recursive from 5.3.0 to 5.3.1 in /Docs/site (#483)"
+      },
+      {
+        "sha": "df4e1a772a14539437af0926142916a66941d7c3",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:34:24 2026 \u002B0000",
+        "message": "chore: Bump Microsoft.Bcl.AsyncInterfaces from 11.0.0 to 11.0.1 (#487)"
       }
     ],
     "labels": [
-      "f23bc30e",
       "2e662652",
       "1fd18c8d",
       "20f08187",
@@ -2318,14 +2317,14 @@ window.BENCHMARK_DATA = {
       "d568e907",
       "5b910d55",
       "d239caa6",
-      "4b2c69ae"
+      "4b2c69ae",
+      "df4e1a77"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          22.64449506600698,
           11.883148687226432,
           27.68347166577975,
           20.73461650212606,
@@ -2374,7 +2373,8 @@ window.BENCHMARK_DATA = {
           16.533707350492477,
           12.728068540493647,
           15.16490867137909,
-          12.922726702690124
+          12.922726702690124,
+          14.947436845302581
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2450,7 +2450,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          1523.6987042744954,
           825.3150572458903,
           1725.1976654052735,
           1488.762935256958,
@@ -2499,7 +2498,8 @@ window.BENCHMARK_DATA = {
           1133.3825798034668,
           881.3184511820475,
           1207.944147183345,
-          843.1483787536621
+          843.1483787536621,
+          1127.1965512495774
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2575,7 +2575,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          24509.57162475586,
           19038.39244733538,
           25386.183732096353,
           29835.312353515626,
@@ -2624,7 +2623,8 @@ window.BENCHMARK_DATA = {
           18661.712331136066,
           19363.164176432292,
           25033.948908879207,
-          18646.29932861328
+          18646.29932861328,
+          24283.539453125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2636,7 +2636,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac memory",
         "unit": "b",
         "data": [
-          32476,
           32477,
           32474,
           32482,
@@ -2685,7 +2684,8 @@ window.BENCHMARK_DATA = {
           32474,
           32477,
           27913,
-          27909
+          27909,
+          27913
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2700,7 +2700,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          666.0008653004965,
           404.6052895784378,
           703.9586375100272,
           732.295866216932,
@@ -2749,7 +2748,8 @@ window.BENCHMARK_DATA = {
           525.0267420450847,
           424.83521720341275,
           613.2103811899821,
-          476.0206157366435
+          476.0206157366435,
+          551.0309460322062
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -2802,7 +2802,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
-          1528,
+          1520,
           1520,
           1520,
           1520,
@@ -2825,7 +2825,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          11401.0069569179,
           6939.325558980306,
           12361.864490763346,
           12100.75055367606,
@@ -2874,7 +2873,8 @@ window.BENCHMARK_DATA = {
           8636.980474853515,
           7557.280602591379,
           9059.225262959799,
-          7620.056951395671
+          7620.056951395671,
+          8643.227873738606
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -2886,7 +2886,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
-          24760,
           24761,
           24760,
           24760,
@@ -2935,6 +2934,7 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24761,
+          24760,
           24760
         ],
         "borderColor": "#43A047",
@@ -2950,12 +2950,6 @@ window.BENCHMARK_DATA = {
   },
   "Build (Size=256)": {
     "commits": [
-      {
-        "sha": "f23bc30e965e283f41569568551ebf35ff33b5f9",
-        "author": "Valentin Breu\u00DF",
-        "date": "Thu Nov 12 19:13:46 2026 \u002B0100",
-        "message": "fix: report a module scan match without a matching interface like a container scan does (#427)"
-      },
       {
         "sha": "2e66265294570d6fa5792c617ed9f8fd035f3e64",
         "author": "dependabot[bot]",
@@ -3249,10 +3243,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
         "message": "chore: Bump @fontsource-variable/recursive from 5.3.0 to 5.3.1 in /Docs/site (#483)"
+      },
+      {
+        "sha": "df4e1a772a14539437af0926142916a66941d7c3",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:34:24 2026 \u002B0000",
+        "message": "chore: Bump Microsoft.Bcl.AsyncInterfaces from 11.0.0 to 11.0.1 (#487)"
       }
     ],
     "labels": [
-      "f23bc30e",
       "2e662652",
       "1fd18c8d",
       "20f08187",
@@ -3301,14 +3300,14 @@ window.BENCHMARK_DATA = {
       "d568e907",
       "5b910d55",
       "d239caa6",
-      "4b2c69ae"
+      "4b2c69ae",
+      "df4e1a77"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          290.77687209447225,
           82.41419093949455,
           245.76352656682332,
           192.78212594985962,
@@ -3357,7 +3356,8 @@ window.BENCHMARK_DATA = {
           177.0144561290741,
           89.0273874839147,
           109.9798132777214,
-          88.8097202863012
+          88.8097202863012,
+          111.34171067816871
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3433,7 +3433,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          14119.246208699544,
           7862.218373979841,
           15054.267866007487,
           15103.33003133138,
@@ -3482,7 +3481,8 @@ window.BENCHMARK_DATA = {
           9448.94792429606,
           9129.002556355794,
           11036.22850748698,
-          8894.725835673014
+          8894.725835673014,
+          10358.442356654576
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3558,7 +3558,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          589109.7459309896,
           460989.6998372396,
           587725.269391741,
           740202.7669503348,
@@ -3607,7 +3606,8 @@ window.BENCHMARK_DATA = {
           425962.76286969864,
           464615.2517252604,
           624275.779720052,
-          432085.16434151784
+          432085.16434151784,
+          606498.390764509
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3619,7 +3619,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac memory",
         "unit": "b",
         "data": [
-          719003,
           718367,
           718984,
           740458,
@@ -3668,7 +3667,8 @@ window.BENCHMARK_DATA = {
           741825,
           735985,
           679993,
-          658772
+          658772,
+          679974
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3683,7 +3683,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          40770.48544108073,
           24951.748613993328,
           41122.838271077475,
           44434.07219587053,
@@ -3732,7 +3731,8 @@ window.BENCHMARK_DATA = {
           31407.046040852863,
           27936.578373835637,
           37358.395869954424,
-          29196.655295817058
+          29196.655295817058,
+          35999.518607584636
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3744,7 +3744,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
-          80344,
           80349,
           80344,
           80008,
@@ -3793,7 +3792,8 @@ window.BENCHMARK_DATA = {
           74886,
           72859,
           75213,
-          73931
+          73931,
+          75222
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3808,7 +3808,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          338341.5186848958,
           209029.46952311197,
           339344.9700520833,
           368946.05182291666,
@@ -3857,7 +3856,8 @@ window.BENCHMARK_DATA = {
           230889.45657552083,
           223520.53196614582,
           274277.9510742187,
-          222792.52893880208
+          222792.52893880208,
+          262376.2232747396
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3869,7 +3869,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
-          571205,
           573093,
           571203,
           572993,
@@ -3918,7 +3917,8 @@ window.BENCHMARK_DATA = {
           571209,
           572993,
           573088,
-          573092
+          573092,
+          573155
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3933,12 +3933,6 @@ window.BENCHMARK_DATA = {
   },
   "Realistic": {
     "commits": [
-      {
-        "sha": "f23bc30e965e283f41569568551ebf35ff33b5f9",
-        "author": "Valentin Breu\u00DF",
-        "date": "Thu Nov 12 19:13:46 2026 \u002B0100",
-        "message": "fix: report a module scan match without a matching interface like a container scan does (#427)"
-      },
       {
         "sha": "2e66265294570d6fa5792c617ed9f8fd035f3e64",
         "author": "dependabot[bot]",
@@ -4232,10 +4226,15 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
         "message": "chore: Bump @fontsource-variable/recursive from 5.3.0 to 5.3.1 in /Docs/site (#483)"
+      },
+      {
+        "sha": "df4e1a772a14539437af0926142916a66941d7c3",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:34:24 2026 \u002B0000",
+        "message": "chore: Bump Microsoft.Bcl.AsyncInterfaces from 11.0.0 to 11.0.1 (#487)"
       }
     ],
     "labels": [
-      "f23bc30e",
       "2e662652",
       "1fd18c8d",
       "20f08187",
@@ -4284,14 +4283,14 @@ window.BENCHMARK_DATA = {
       "d568e907",
       "5b910d55",
       "d239caa6",
-      "4b2c69ae"
+      "4b2c69ae",
+      "df4e1a77"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          270.73038009007774,
           216.06346259911854,
           243.9749357064565,
           442.11010065078733,
@@ -4340,7 +4339,8 @@ window.BENCHMARK_DATA = {
           214.53332353432972,
           155.72335290908813,
           254.04676088920007,
-          273.92372058232627
+          273.92372058232627,
+          439.8674305166517
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -4416,7 +4416,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          619.8033185005188,
           469.23016198476154,
           517.0239828109741,
           621.7550377845764,
@@ -4465,7 +4464,8 @@ window.BENCHMARK_DATA = {
           461.55265458424884,
           375.6269928125235,
           573.1523832593646,
-          598.6772478103637
+          598.6772478103637,
+          613.0042394491343
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -4541,7 +4541,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          6810.7125773111975,
           5171.9021842956545,
           4146.754992675781,
           6796.058345249721,
@@ -4590,7 +4589,8 @@ window.BENCHMARK_DATA = {
           5015.830475870768,
           3398.1684668404714,
           2812.650161234538,
-          4414.871527608236
+          4414.871527608236,
+          4622.958634440104
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4649,7 +4649,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
-          10784,
+          5312,
           5312,
           5312
         ],
@@ -4666,7 +4666,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          427.6365304311117,
           345.6843486150106,
           338.4790616989136,
           415.0232257525126,
@@ -4715,7 +4714,8 @@ window.BENCHMARK_DATA = {
           345.87038873036704,
           241.54787678718566,
           367.65387981278553,
-          446.8133893330892
+          446.8133893330892,
+          427.0363019307454
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -4768,7 +4768,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
-          944,
+          936,
           936,
           936,
           936,
@@ -4791,7 +4791,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          761.1126542772565,
           566.4097559792655,
           556.8317747751872,
           756.095302327474,
@@ -4840,7 +4839,8 @@ window.BENCHMARK_DATA = {
           541.6421416600546,
           379.52523712011487,
           573.909897668021,
-          719.114857228597
+          719.114857228597,
+          724.5893383661906
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
