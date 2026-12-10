@@ -2232,6 +2232,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
         "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
+      },
+      {
+        "sha": "4b2c69aea019daa2fb14042657eb131dd53a88fd",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
+        "message": "chore: Bump @fontsource-variable/recursive from 5.3.0 to 5.3.1 in /Docs/site (#483)"
       }
     ],
     "labels": [
@@ -2606,7 +2612,8 @@ window.BENCHMARK_DATA = {
       "252983a5",
       "d568e907",
       "5b910d55",
-      "d239caa6"
+      "d239caa6",
+      "4b2c69ae"
     ],
     "datasets": [
       {
@@ -2984,7 +2991,8 @@ window.BENCHMARK_DATA = {
           3.1766197656591735,
           4.637296526477887,
           6.406368677814801,
-          4.542549440903323
+          4.542549440903323,
+          5.977105736732483
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2996,6 +3004,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -3753,7 +3762,8 @@ window.BENCHMARK_DATA = {
           4.286440461377302,
           6.794902319518419,
           7.43069023390611,
-          6.565741826135379
+          6.565741826135379,
+          8.756871419648329
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3765,6 +3775,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4522,7 +4533,8 @@ window.BENCHMARK_DATA = {
           55.29929484526316,
           83.17342606874612,
           106.68389428456625,
-          38.05599779807604
+          38.05599779807604,
+          52.13068938681057
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4905,6 +4917,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24
         ],
         "borderColor": "#5E2750",
@@ -5287,7 +5300,8 @@ window.BENCHMARK_DATA = {
           5.1746622031288485,
           8.20336515456438,
           10.057650917768479,
-          8.181574464837711
+          8.181574464837711,
+          19.03814271092415
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5299,6 +5313,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6048,7 +6063,8 @@ window.BENCHMARK_DATA = {
           6.038703707548288,
           8.217397396381084,
           11.01866865158081,
-          9.13791859348615
+          9.13791859348615,
+          10.644991623503822
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6060,6 +6076,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -8673,6 +8690,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
         "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
+      },
+      {
+        "sha": "4b2c69aea019daa2fb14042657eb131dd53a88fd",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
+        "message": "chore: Bump @fontsource-variable/recursive from 5.3.0 to 5.3.1 in /Docs/site (#483)"
       }
     ],
     "labels": [
@@ -9047,7 +9070,8 @@ window.BENCHMARK_DATA = {
       "252983a5",
       "d568e907",
       "5b910d55",
-      "d239caa6"
+      "d239caa6",
+      "4b2c69ae"
     ],
     "datasets": [
       {
@@ -9425,7 +9449,8 @@ window.BENCHMARK_DATA = {
           3.2067187050978343,
           5.390100329049996,
           7.062541100382805,
-          5.401540436914989
+          5.401540436914989,
+          6.668783921461839
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9437,6 +9462,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10194,7 +10220,8 @@ window.BENCHMARK_DATA = {
           4.071994896233082,
           6.473487154795573,
           7.408577349569116,
-          6.410975653678179
+          6.410975653678179,
+          8.340166322313822
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10206,6 +10233,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10963,7 +10991,8 @@ window.BENCHMARK_DATA = {
           65.67386748240544,
           83.34860283136368,
           105.75404168878283,
-          38.12600177526474
+          38.12600177526474,
+          53.59307856559754
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11346,6 +11375,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24
         ],
         "borderColor": "#5E2750",
@@ -11728,7 +11758,8 @@ window.BENCHMARK_DATA = {
           4.973998202727391,
           8.160208091139793,
           10.082708198290605,
-          8.420630193100525
+          8.420630193100525,
+          19.02233999279829
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -11740,6 +11771,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -12489,7 +12521,8 @@ window.BENCHMARK_DATA = {
           6.102229859431585,
           8.224341386556626,
           14.681818987925848,
-          8.271578503342775
+          8.271578503342775,
+          14.761256336019589
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -12501,6 +12534,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -15114,6 +15148,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
         "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
+      },
+      {
+        "sha": "4b2c69aea019daa2fb14042657eb131dd53a88fd",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
+        "message": "chore: Bump @fontsource-variable/recursive from 5.3.0 to 5.3.1 in /Docs/site (#483)"
       }
     ],
     "labels": [
@@ -15488,7 +15528,8 @@ window.BENCHMARK_DATA = {
       "252983a5",
       "d568e907",
       "5b910d55",
-      "d239caa6"
+      "d239caa6",
+      "4b2c69ae"
     ],
     "datasets": [
       {
@@ -15866,7 +15907,8 @@ window.BENCHMARK_DATA = {
           19.188183269898097,
           16.533707350492477,
           12.728068540493647,
-          15.16490867137909
+          15.16490867137909,
+          12.922726702690124
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -16138,6 +16180,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -16635,7 +16678,8 @@ window.BENCHMARK_DATA = {
           1487.855231221517,
           1133.3825798034668,
           881.3184511820475,
-          1207.944147183345
+          1207.944147183345,
+          843.1483787536621
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -16647,6 +16691,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -17404,7 +17449,8 @@ window.BENCHMARK_DATA = {
           30904.24965256911,
           18661.712331136066,
           19363.164176432292,
-          25033.948908879207
+          25033.948908879207,
+          18646.29932861328
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -17787,7 +17833,8 @@ window.BENCHMARK_DATA = {
           32482,
           32474,
           32477,
-          27913
+          27913,
+          27909
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18169,7 +18216,8 @@ window.BENCHMARK_DATA = {
           721.4890614827474,
           525.0267420450847,
           424.83521720341275,
-          613.2103811899821
+          613.2103811899821,
+          476.0206157366435
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -18542,6 +18590,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
+          1520,
           1520,
           1520,
           1520,
@@ -18930,7 +18979,8 @@ window.BENCHMARK_DATA = {
           11768.691186758188,
           8636.980474853515,
           7557.280602591379,
-          9059.225262959799
+          9059.225262959799,
+          7620.056951395671
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -19309,7 +19359,8 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24760,
-          24761
+          24761,
+          24760
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -21555,6 +21606,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
         "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
+      },
+      {
+        "sha": "4b2c69aea019daa2fb14042657eb131dd53a88fd",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
+        "message": "chore: Bump @fontsource-variable/recursive from 5.3.0 to 5.3.1 in /Docs/site (#483)"
       }
     ],
     "labels": [
@@ -21929,7 +21986,8 @@ window.BENCHMARK_DATA = {
       "252983a5",
       "d568e907",
       "5b910d55",
-      "d239caa6"
+      "d239caa6",
+      "4b2c69ae"
     ],
     "datasets": [
       {
@@ -22307,7 +22365,8 @@ window.BENCHMARK_DATA = {
           178.50738364855448,
           177.0144561290741,
           89.0273874839147,
-          109.9798132777214
+          109.9798132777214,
+          88.8097202863012
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -22579,6 +22638,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -23076,7 +23136,8 @@ window.BENCHMARK_DATA = {
           15826.015196228027,
           9448.94792429606,
           9129.002556355794,
-          11036.22850748698
+          11036.22850748698,
+          8894.725835673014
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -23088,6 +23149,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -23845,7 +23907,8 @@ window.BENCHMARK_DATA = {
           747668.0797200521,
           425962.76286969864,
           464615.2517252604,
-          624275.779720052
+          624275.779720052,
+          432085.16434151784
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -24228,7 +24291,8 @@ window.BENCHMARK_DATA = {
           739190,
           741825,
           735985,
-          679993
+          679993,
+          658772
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -24610,7 +24674,8 @@ window.BENCHMARK_DATA = {
           49347.65836995443,
           31407.046040852863,
           27936.578373835637,
-          37358.395869954424
+          37358.395869954424,
+          29196.655295817058
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -24989,7 +25054,8 @@ window.BENCHMARK_DATA = {
           73697,
           74886,
           72859,
-          75213
+          75213,
+          73931
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -25371,7 +25437,8 @@ window.BENCHMARK_DATA = {
           366717.6955078125,
           230889.45657552083,
           223520.53196614582,
-          274277.9510742187
+          274277.9510742187,
+          222792.52893880208
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -25750,7 +25817,8 @@ window.BENCHMARK_DATA = {
           573027,
           571209,
           572993,
-          573088
+          573088,
+          573092
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -27972,6 +28040,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
         "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
+      },
+      {
+        "sha": "4b2c69aea019daa2fb14042657eb131dd53a88fd",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
+        "message": "chore: Bump @fontsource-variable/recursive from 5.3.0 to 5.3.1 in /Docs/site (#483)"
       }
     ],
     "labels": [
@@ -28342,7 +28416,8 @@ window.BENCHMARK_DATA = {
       "252983a5",
       "d568e907",
       "5b910d55",
-      "d239caa6"
+      "d239caa6",
+      "4b2c69ae"
     ],
     "datasets": [
       {
@@ -28716,7 +28791,8 @@ window.BENCHMARK_DATA = {
           254.67537158330282,
           214.53332353432972,
           155.72335290908813,
-          254.04676088920007
+          254.04676088920007,
+          273.92372058232627
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -28751,6 +28827,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -29477,7 +29554,8 @@ window.BENCHMARK_DATA = {
           614.675334040324,
           461.55265458424884,
           375.6269928125235,
-          573.1523832593646
+          573.1523832593646,
+          598.6772478103637
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -29489,6 +29567,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -30238,7 +30317,8 @@ window.BENCHMARK_DATA = {
           6573.99996478741,
           5015.830475870768,
           3398.1684668404714,
-          2812.650161234538
+          2812.650161234538,
+          4414.871527608236
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -30617,6 +30697,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312
         ],
         "borderColor": "#5E2750",
@@ -30999,7 +31080,8 @@ window.BENCHMARK_DATA = {
           410.6182226794107,
           345.87038873036704,
           241.54787678718566,
-          367.65387981278553
+          367.65387981278553,
+          446.8133893330892
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -31372,6 +31454,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -31760,7 +31843,8 @@ window.BENCHMARK_DATA = {
           696.5752665446355,
           541.6421416600546,
           379.52523712011487,
-          573.909897668021
+          573.909897668021,
+          719.114857228597
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -31772,6 +31856,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
