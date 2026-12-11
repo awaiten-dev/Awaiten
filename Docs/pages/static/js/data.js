@@ -2250,6 +2250,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:41:39 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#484)"
+      },
+      {
+        "sha": "d3eee75f5d618cb2cf31f1e3144f759abbf8b61a",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:56:55 2026 \u002B0000",
+        "message": "chore: Bump DryIoc.dll from 6.0.0 to 6.0.1 (#486)"
       }
     ],
     "labels": [
@@ -2627,7 +2633,8 @@ window.BENCHMARK_DATA = {
       "d239caa6",
       "4b2c69ae",
       "df4e1a77",
-      "4e9876ab"
+      "4e9876ab",
+      "d3eee75f"
     ],
     "datasets": [
       {
@@ -3008,7 +3015,8 @@ window.BENCHMARK_DATA = {
           4.542549440903323,
           5.977105736732483,
           6.764734933009515,
-          3.178141187589902
+          3.178141187589902,
+          3.5472444449861844
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3020,6 +3028,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -3783,7 +3792,8 @@ window.BENCHMARK_DATA = {
           6.565741826135379,
           8.756871419648329,
           7.415637495426031,
-          4.485995542258024
+          4.485995542258024,
+          4.069865751266479
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3795,6 +3805,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4558,7 +4569,8 @@ window.BENCHMARK_DATA = {
           38.05599779807604,
           52.13068938681057,
           70.87104481458664,
-          23.93789128156809
+          23.93789128156809,
+          22.910897488395374
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4941,6 +4953,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5329,7 +5342,8 @@ window.BENCHMARK_DATA = {
           8.181574464837711,
           19.03814271092415,
           10.073873076587915,
-          5.550112129251162
+          5.550112129251162,
+          5.198216859251261
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5341,6 +5355,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6096,7 +6111,8 @@ window.BENCHMARK_DATA = {
           9.13791859348615,
           10.644991623503822,
           10.406035270293554,
-          6.549756436298291
+          6.549756436298291,
+          6.123709064509187
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6108,6 +6124,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -8742,6 +8759,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:41:39 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#484)"
+      },
+      {
+        "sha": "d3eee75f5d618cb2cf31f1e3144f759abbf8b61a",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:56:55 2026 \u002B0000",
+        "message": "chore: Bump DryIoc.dll from 6.0.0 to 6.0.1 (#486)"
       }
     ],
     "labels": [
@@ -9119,7 +9142,8 @@ window.BENCHMARK_DATA = {
       "d239caa6",
       "4b2c69ae",
       "df4e1a77",
-      "4e9876ab"
+      "4e9876ab",
+      "d3eee75f"
     ],
     "datasets": [
       {
@@ -9500,7 +9524,8 @@ window.BENCHMARK_DATA = {
           5.401540436914989,
           6.668783921461839,
           7.0220649528006716,
-          3.4028908307353656
+          3.4028908307353656,
+          3.3121412401752814
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9512,6 +9537,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10275,7 +10301,8 @@ window.BENCHMARK_DATA = {
           6.410975653678179,
           8.340166322313822,
           7.352535856621606,
-          4.3869001514145305
+          4.3869001514145305,
+          3.8967889204621313
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10287,6 +10314,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11050,7 +11078,8 @@ window.BENCHMARK_DATA = {
           38.12600177526474,
           53.59307856559754,
           69.56097203951616,
-          24.137092663691593
+          24.137092663691593,
+          21.708750536044437
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11433,6 +11462,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -11821,7 +11851,8 @@ window.BENCHMARK_DATA = {
           8.420630193100525,
           19.02233999279829,
           9.996022138458033,
-          5.724392536282539
+          5.724392536282539,
+          5.136008223252637
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -11833,6 +11864,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -12588,7 +12620,8 @@ window.BENCHMARK_DATA = {
           8.271578503342775,
           14.761256336019589,
           14.114763856998511,
-          6.645655498972961
+          6.645655498972961,
+          6.298402474394867
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -12600,6 +12633,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -15234,6 +15268,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:41:39 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#484)"
+      },
+      {
+        "sha": "d3eee75f5d618cb2cf31f1e3144f759abbf8b61a",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:56:55 2026 \u002B0000",
+        "message": "chore: Bump DryIoc.dll from 6.0.0 to 6.0.1 (#486)"
       }
     ],
     "labels": [
@@ -15611,7 +15651,8 @@ window.BENCHMARK_DATA = {
       "d239caa6",
       "4b2c69ae",
       "df4e1a77",
-      "4e9876ab"
+      "4e9876ab",
+      "d3eee75f"
     ],
     "datasets": [
       {
@@ -15992,7 +16033,8 @@ window.BENCHMARK_DATA = {
           15.16490867137909,
           12.922726702690124,
           14.947436845302581,
-          19.5393364161253
+          19.5393364161253,
+          12.795824295282364
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -16264,6 +16306,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -16767,7 +16810,8 @@ window.BENCHMARK_DATA = {
           1207.944147183345,
           843.1483787536621,
           1127.1965512495774,
-          1652.575053914388
+          1652.575053914388,
+          877.7474712225107
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -16779,6 +16823,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -17542,7 +17587,8 @@ window.BENCHMARK_DATA = {
           25033.948908879207,
           18646.29932861328,
           24283.539453125,
-          32541.489188058036
+          32541.489188058036,
+          18850.957873535157
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -17928,7 +17974,8 @@ window.BENCHMARK_DATA = {
           27913,
           27909,
           27913,
-          27920
+          27920,
+          27913
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18313,7 +18360,8 @@ window.BENCHMARK_DATA = {
           613.2103811899821,
           476.0206157366435,
           551.0309460322062,
-          882.6512820879618
+          882.6512820879618,
+          496.5624360402425
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -18686,6 +18734,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
+          1520,
           1520,
           1520,
           1520,
@@ -19080,7 +19129,8 @@ window.BENCHMARK_DATA = {
           9059.225262959799,
           7620.056951395671,
           8643.227873738606,
-          13131.234243265788
+          13131.234243265788,
+          7644.169829813639
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -19462,7 +19512,8 @@ window.BENCHMARK_DATA = {
           24761,
           24760,
           24760,
-          24760
+          24760,
+          24761
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -21726,6 +21777,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:41:39 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#484)"
+      },
+      {
+        "sha": "d3eee75f5d618cb2cf31f1e3144f759abbf8b61a",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:56:55 2026 \u002B0000",
+        "message": "chore: Bump DryIoc.dll from 6.0.0 to 6.0.1 (#486)"
       }
     ],
     "labels": [
@@ -22103,7 +22160,8 @@ window.BENCHMARK_DATA = {
       "d239caa6",
       "4b2c69ae",
       "df4e1a77",
-      "4e9876ab"
+      "4e9876ab",
+      "d3eee75f"
     ],
     "datasets": [
       {
@@ -22484,7 +22542,8 @@ window.BENCHMARK_DATA = {
           109.9798132777214,
           88.8097202863012,
           111.34171067816871,
-          153.92174082142967
+          153.92174082142967,
+          97.56346463362375
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -22756,6 +22815,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -23259,7 +23319,8 @@ window.BENCHMARK_DATA = {
           11036.22850748698,
           8894.725835673014,
           10358.442356654576,
-          15328.481022135416
+          15328.481022135416,
+          8707.450063069662
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -23271,6 +23332,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -24034,7 +24096,8 @@ window.BENCHMARK_DATA = {
           624275.779720052,
           432085.16434151784,
           606498.390764509,
-          796979.6667829241
+          796979.6667829241,
+          470025.13274739584
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -24420,7 +24483,8 @@ window.BENCHMARK_DATA = {
           679993,
           658772,
           679974,
-          659665
+          659665,
+          679619
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -24805,7 +24869,8 @@ window.BENCHMARK_DATA = {
           37358.395869954424,
           29196.655295817058,
           35999.518607584636,
-          54371.154329740086
+          54371.154329740086,
+          29316.860461425782
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -25187,7 +25252,8 @@ window.BENCHMARK_DATA = {
           75213,
           73931,
           75222,
-          74897
+          74897,
+          73502
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -25572,7 +25638,8 @@ window.BENCHMARK_DATA = {
           274277.9510742187,
           222792.52893880208,
           262376.2232747396,
-          392517.9632324219
+          392517.9632324219,
+          232279.67651367188
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -25954,7 +26021,8 @@ window.BENCHMARK_DATA = {
           573088,
           573092,
           573155,
-          573025
+          573025,
+          573118
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -28194,6 +28262,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:41:39 2026 \u002B0000",
         "message": "chore: Bump the tunit group with 1 update (#484)"
+      },
+      {
+        "sha": "d3eee75f5d618cb2cf31f1e3144f759abbf8b61a",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:56:55 2026 \u002B0000",
+        "message": "chore: Bump DryIoc.dll from 6.0.0 to 6.0.1 (#486)"
       }
     ],
     "labels": [
@@ -28567,7 +28641,8 @@ window.BENCHMARK_DATA = {
       "d239caa6",
       "4b2c69ae",
       "df4e1a77",
-      "4e9876ab"
+      "4e9876ab",
+      "d3eee75f"
     ],
     "datasets": [
       {
@@ -28944,7 +29019,8 @@ window.BENCHMARK_DATA = {
           254.04676088920007,
           273.92372058232627,
           439.8674305166517,
-          180.23894160134452
+          180.23894160134452,
+          158.4595424277442
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -28979,6 +29055,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -29711,7 +29788,8 @@ window.BENCHMARK_DATA = {
           573.1523832593646,
           598.6772478103637,
           613.0042394491343,
-          425.8466020266215
+          425.8466020266215,
+          400.9835946083069
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -29723,6 +29801,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -30478,7 +30557,8 @@ window.BENCHMARK_DATA = {
           2812.650161234538,
           4414.871527608236,
           4622.958634440104,
-          2419.704059328352
+          2419.704059328352,
+          2229.777771268572
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -30857,6 +30937,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -31245,7 +31326,8 @@ window.BENCHMARK_DATA = {
           367.65387981278553,
           446.8133893330892,
           427.0363019307454,
-          277.1834315572466
+          277.1834315572466,
+          249.30886340141296
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -31618,6 +31700,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -32012,7 +32095,8 @@ window.BENCHMARK_DATA = {
           573.909897668021,
           719.114857228597,
           724.5893383661906,
-          434.657703604017
+          434.657703604017,
+          424.04283252129187
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -32024,6 +32108,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
