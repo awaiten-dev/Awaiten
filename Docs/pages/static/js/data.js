@@ -2244,6 +2244,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:34:24 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Bcl.AsyncInterfaces from 11.0.0 to 11.0.1 (#487)"
+      },
+      {
+        "sha": "4e9876ab86463f04ab517846820c351a317cd051",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:41:39 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#484)"
       }
     ],
     "labels": [
@@ -2620,7 +2626,8 @@ window.BENCHMARK_DATA = {
       "5b910d55",
       "d239caa6",
       "4b2c69ae",
-      "df4e1a77"
+      "df4e1a77",
+      "4e9876ab"
     ],
     "datasets": [
       {
@@ -3000,7 +3007,8 @@ window.BENCHMARK_DATA = {
           6.406368677814801,
           4.542549440903323,
           5.977105736732483,
-          6.764734933009515
+          6.764734933009515,
+          3.178141187589902
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3012,6 +3020,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -3773,7 +3782,8 @@ window.BENCHMARK_DATA = {
           7.43069023390611,
           6.565741826135379,
           8.756871419648329,
-          7.415637495426031
+          7.415637495426031,
+          4.485995542258024
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3785,6 +3795,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4546,7 +4557,8 @@ window.BENCHMARK_DATA = {
           106.68389428456625,
           38.05599779807604,
           52.13068938681057,
-          70.87104481458664
+          70.87104481458664,
+          23.93789128156809
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4929,6 +4941,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24
@@ -5315,7 +5328,8 @@ window.BENCHMARK_DATA = {
           10.057650917768479,
           8.181574464837711,
           19.03814271092415,
-          10.073873076587915
+          10.073873076587915,
+          5.550112129251162
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5327,6 +5341,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6080,7 +6095,8 @@ window.BENCHMARK_DATA = {
           11.01866865158081,
           9.13791859348615,
           10.644991623503822,
-          10.406035270293554
+          10.406035270293554,
+          6.549756436298291
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6092,6 +6108,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -8719,6 +8736,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:34:24 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Bcl.AsyncInterfaces from 11.0.0 to 11.0.1 (#487)"
+      },
+      {
+        "sha": "4e9876ab86463f04ab517846820c351a317cd051",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:41:39 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#484)"
       }
     ],
     "labels": [
@@ -9095,7 +9118,8 @@ window.BENCHMARK_DATA = {
       "5b910d55",
       "d239caa6",
       "4b2c69ae",
-      "df4e1a77"
+      "df4e1a77",
+      "4e9876ab"
     ],
     "datasets": [
       {
@@ -9475,7 +9499,8 @@ window.BENCHMARK_DATA = {
           7.062541100382805,
           5.401540436914989,
           6.668783921461839,
-          7.0220649528006716
+          7.0220649528006716,
+          3.4028908307353656
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9487,6 +9512,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10248,7 +10274,8 @@ window.BENCHMARK_DATA = {
           7.408577349569116,
           6.410975653678179,
           8.340166322313822,
-          7.352535856621606
+          7.352535856621606,
+          4.3869001514145305
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10260,6 +10287,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11021,7 +11049,8 @@ window.BENCHMARK_DATA = {
           105.75404168878283,
           38.12600177526474,
           53.59307856559754,
-          69.56097203951616
+          69.56097203951616,
+          24.137092663691593
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11404,6 +11433,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24
@@ -11790,7 +11820,8 @@ window.BENCHMARK_DATA = {
           10.082708198290605,
           8.420630193100525,
           19.02233999279829,
-          9.996022138458033
+          9.996022138458033,
+          5.724392536282539
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -11802,6 +11833,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -12555,7 +12587,8 @@ window.BENCHMARK_DATA = {
           14.681818987925848,
           8.271578503342775,
           14.761256336019589,
-          14.114763856998511
+          14.114763856998511,
+          6.645655498972961
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -12567,6 +12600,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -15194,6 +15228,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:34:24 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Bcl.AsyncInterfaces from 11.0.0 to 11.0.1 (#487)"
+      },
+      {
+        "sha": "4e9876ab86463f04ab517846820c351a317cd051",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:41:39 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#484)"
       }
     ],
     "labels": [
@@ -15570,7 +15610,8 @@ window.BENCHMARK_DATA = {
       "5b910d55",
       "d239caa6",
       "4b2c69ae",
-      "df4e1a77"
+      "df4e1a77",
+      "4e9876ab"
     ],
     "datasets": [
       {
@@ -15950,7 +15991,8 @@ window.BENCHMARK_DATA = {
           12.728068540493647,
           15.16490867137909,
           12.922726702690124,
-          14.947436845302581
+          14.947436845302581,
+          19.5393364161253
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -16222,6 +16264,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -16723,7 +16766,8 @@ window.BENCHMARK_DATA = {
           881.3184511820475,
           1207.944147183345,
           843.1483787536621,
-          1127.1965512495774
+          1127.1965512495774,
+          1652.575053914388
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -16735,6 +16779,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -17496,7 +17541,8 @@ window.BENCHMARK_DATA = {
           19363.164176432292,
           25033.948908879207,
           18646.29932861328,
-          24283.539453125
+          24283.539453125,
+          32541.489188058036
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -17881,7 +17927,8 @@ window.BENCHMARK_DATA = {
           32477,
           27913,
           27909,
-          27913
+          27913,
+          27920
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18265,7 +18312,8 @@ window.BENCHMARK_DATA = {
           424.83521720341275,
           613.2103811899821,
           476.0206157366435,
-          551.0309460322062
+          551.0309460322062,
+          882.6512820879618
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -18638,6 +18686,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
+          1520,
           1520,
           1520,
           1520,
@@ -19030,7 +19079,8 @@ window.BENCHMARK_DATA = {
           7557.280602591379,
           9059.225262959799,
           7620.056951395671,
-          8643.227873738606
+          8643.227873738606,
+          13131.234243265788
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -19410,6 +19460,7 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24761,
+          24760,
           24760,
           24760
         ],
@@ -21669,6 +21720,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:34:24 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Bcl.AsyncInterfaces from 11.0.0 to 11.0.1 (#487)"
+      },
+      {
+        "sha": "4e9876ab86463f04ab517846820c351a317cd051",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:41:39 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#484)"
       }
     ],
     "labels": [
@@ -22045,7 +22102,8 @@ window.BENCHMARK_DATA = {
       "5b910d55",
       "d239caa6",
       "4b2c69ae",
-      "df4e1a77"
+      "df4e1a77",
+      "4e9876ab"
     ],
     "datasets": [
       {
@@ -22425,7 +22483,8 @@ window.BENCHMARK_DATA = {
           89.0273874839147,
           109.9798132777214,
           88.8097202863012,
-          111.34171067816871
+          111.34171067816871,
+          153.92174082142967
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -22697,6 +22756,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -23198,7 +23258,8 @@ window.BENCHMARK_DATA = {
           9129.002556355794,
           11036.22850748698,
           8894.725835673014,
-          10358.442356654576
+          10358.442356654576,
+          15328.481022135416
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -23210,6 +23271,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -23971,7 +24033,8 @@ window.BENCHMARK_DATA = {
           464615.2517252604,
           624275.779720052,
           432085.16434151784,
-          606498.390764509
+          606498.390764509,
+          796979.6667829241
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -24356,7 +24419,8 @@ window.BENCHMARK_DATA = {
           735985,
           679993,
           658772,
-          679974
+          679974,
+          659665
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -24740,7 +24804,8 @@ window.BENCHMARK_DATA = {
           27936.578373835637,
           37358.395869954424,
           29196.655295817058,
-          35999.518607584636
+          35999.518607584636,
+          54371.154329740086
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -25121,7 +25186,8 @@ window.BENCHMARK_DATA = {
           72859,
           75213,
           73931,
-          75222
+          75222,
+          74897
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -25505,7 +25571,8 @@ window.BENCHMARK_DATA = {
           223520.53196614582,
           274277.9510742187,
           222792.52893880208,
-          262376.2232747396
+          262376.2232747396,
+          392517.9632324219
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -25886,7 +25953,8 @@ window.BENCHMARK_DATA = {
           572993,
           573088,
           573092,
-          573155
+          573155,
+          573025
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -28120,6 +28188,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:34:24 2026 \u002B0000",
         "message": "chore: Bump Microsoft.Bcl.AsyncInterfaces from 11.0.0 to 11.0.1 (#487)"
+      },
+      {
+        "sha": "4e9876ab86463f04ab517846820c351a317cd051",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 10 22:41:39 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#484)"
       }
     ],
     "labels": [
@@ -28492,7 +28566,8 @@ window.BENCHMARK_DATA = {
       "5b910d55",
       "d239caa6",
       "4b2c69ae",
-      "df4e1a77"
+      "df4e1a77",
+      "4e9876ab"
     ],
     "datasets": [
       {
@@ -28868,7 +28943,8 @@ window.BENCHMARK_DATA = {
           155.72335290908813,
           254.04676088920007,
           273.92372058232627,
-          439.8674305166517
+          439.8674305166517,
+          180.23894160134452
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -28903,6 +28979,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -29633,7 +29710,8 @@ window.BENCHMARK_DATA = {
           375.6269928125235,
           573.1523832593646,
           598.6772478103637,
-          613.0042394491343
+          613.0042394491343,
+          425.8466020266215
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -29645,6 +29723,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -30398,7 +30477,8 @@ window.BENCHMARK_DATA = {
           3398.1684668404714,
           2812.650161234538,
           4414.871527608236,
-          4622.958634440104
+          4622.958634440104,
+          2419.704059328352
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -30777,6 +30857,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312
@@ -31163,7 +31244,8 @@ window.BENCHMARK_DATA = {
           241.54787678718566,
           367.65387981278553,
           446.8133893330892,
-          427.0363019307454
+          427.0363019307454,
+          277.1834315572466
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -31536,6 +31618,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -31928,7 +32011,8 @@ window.BENCHMARK_DATA = {
           379.52523712011487,
           573.909897668021,
           719.114857228597,
-          724.5893383661906
+          724.5893383661906,
+          434.657703604017
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -31940,6 +32024,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
