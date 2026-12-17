@@ -2274,6 +2274,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 17 22:32:07 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#489)"
+      },
+      {
+        "sha": "27b6bd9af10faa9944fc13296fe2705d813ac32e",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 22:37:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#490)"
       }
     ],
     "labels": [
@@ -2655,7 +2661,8 @@ window.BENCHMARK_DATA = {
       "d3eee75f",
       "4c5e6358",
       "0ac72d4b",
-      "18ff6bb3"
+      "18ff6bb3",
+      "27b6bd9a"
     ],
     "datasets": [
       {
@@ -3040,7 +3047,8 @@ window.BENCHMARK_DATA = {
           3.5472444449861844,
           6.82944256067276,
           5.112198291080339,
-          5.10868855033602
+          5.10868855033602,
+          3.3123972728848456
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3052,6 +3060,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -3823,7 +3832,8 @@ window.BENCHMARK_DATA = {
           4.069865751266479,
           7.4006625438729925,
           5.4150824913611775,
-          4.892054598778486
+          4.892054598778486,
+          4.376202740307365
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3835,6 +3845,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4606,7 +4617,8 @@ window.BENCHMARK_DATA = {
           22.910897488395374,
           56.68575996619005,
           28.54650722231184,
-          28.22798756361008
+          28.22798756361008,
+          24.488771520058314
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4989,6 +5001,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5385,7 +5398,8 @@ window.BENCHMARK_DATA = {
           5.198216859251261,
           9.470849930175714,
           7.454386435945829,
-          7.922973453998566
+          7.922973453998566,
+          5.548755726643971
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5397,6 +5411,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6160,7 +6175,8 @@ window.BENCHMARK_DATA = {
           6.123709064509187,
           11.961257419983546,
           9.26157257159551,
-          9.017660705248515
+          9.017660705248515,
+          6.750460191496781
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6172,6 +6188,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -8834,6 +8851,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 17 22:32:07 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#489)"
+      },
+      {
+        "sha": "27b6bd9af10faa9944fc13296fe2705d813ac32e",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 22:37:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#490)"
       }
     ],
     "labels": [
@@ -9215,7 +9238,8 @@ window.BENCHMARK_DATA = {
       "d3eee75f",
       "4c5e6358",
       "0ac72d4b",
-      "18ff6bb3"
+      "18ff6bb3",
+      "27b6bd9a"
     ],
     "datasets": [
       {
@@ -9600,7 +9624,8 @@ window.BENCHMARK_DATA = {
           3.3121412401752814,
           7.41157353669405,
           5.461856456739562,
-          5.73241279621919
+          5.73241279621919,
+          3.479317586009319
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9612,6 +9637,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10383,7 +10409,8 @@ window.BENCHMARK_DATA = {
           3.8967889204621313,
           7.38624505897363,
           5.488844285790737,
-          4.847764061497791
+          4.847764061497791,
+          4.3483223333954815
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10395,6 +10422,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11166,7 +11194,8 @@ window.BENCHMARK_DATA = {
           21.708750536044437,
           56.137728312185835,
           28.58746791311673,
-          28.88929893573125
+          28.88929893573125,
+          24.81182110997347
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11549,6 +11578,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -11945,7 +11975,8 @@ window.BENCHMARK_DATA = {
           5.136008223252637,
           9.44144237270722,
           7.448311048958983,
-          7.825051021117431
+          7.825051021117431,
+          5.615153112090551
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -11957,6 +11988,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -12720,7 +12752,8 @@ window.BENCHMARK_DATA = {
           6.298402474394867,
           15.653407331023898,
           9.307090390473604,
-          9.084781792759895
+          9.084781792759895,
+          6.760455946127574
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -12732,6 +12765,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -15394,6 +15428,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 17 22:32:07 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#489)"
+      },
+      {
+        "sha": "27b6bd9af10faa9944fc13296fe2705d813ac32e",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 22:37:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#490)"
       }
     ],
     "labels": [
@@ -15775,7 +15815,8 @@ window.BENCHMARK_DATA = {
       "d3eee75f",
       "4c5e6358",
       "0ac72d4b",
-      "18ff6bb3"
+      "18ff6bb3",
+      "27b6bd9a"
     ],
     "datasets": [
       {
@@ -16160,7 +16201,8 @@ window.BENCHMARK_DATA = {
           12.795824295282364,
           19.62724617322286,
           18.213684151570003,
-          19.647212630936078
+          19.647212630936078,
+          23.790776191155114
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -16432,6 +16474,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -16943,7 +16986,8 @@ window.BENCHMARK_DATA = {
           877.7474712225107,
           1472.485217639378,
           1224.3961515426636,
-          1440.1364210764566
+          1440.1364210764566,
+          1352.8339646657307
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -16955,6 +16999,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -17726,7 +17771,8 @@ window.BENCHMARK_DATA = {
           18850.957873535157,
           28003.80888671875,
           16799.510998535156,
-          28501.37461751302
+          28501.37461751302,
+          17050.189538138253
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18116,7 +18162,8 @@ window.BENCHMARK_DATA = {
           27913,
           27920,
           27908,
-          27920
+          27920,
+          27908
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18505,7 +18552,8 @@ window.BENCHMARK_DATA = {
           496.5624360402425,
           835.9793972651164,
           576.4046561559041,
-          832.0759528477987
+          832.0759528477987,
+          631.7720586776734
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -18878,6 +18926,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
+          1520,
           1520,
           1520,
           1520,
@@ -19280,7 +19329,8 @@ window.BENCHMARK_DATA = {
           7644.169829813639,
           12019.427974446615,
           8963.341986083984,
-          11791.972807820637
+          11791.972807820637,
+          9785.56414235433
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -19665,6 +19715,7 @@ window.BENCHMARK_DATA = {
           24760,
           24761,
           24761,
+          24760,
           24760,
           24760
         ],
@@ -21954,6 +22005,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 17 22:32:07 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#489)"
+      },
+      {
+        "sha": "27b6bd9af10faa9944fc13296fe2705d813ac32e",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 22:37:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#490)"
       }
     ],
     "labels": [
@@ -22335,7 +22392,8 @@ window.BENCHMARK_DATA = {
       "d3eee75f",
       "4c5e6358",
       "0ac72d4b",
-      "18ff6bb3"
+      "18ff6bb3",
+      "27b6bd9a"
     ],
     "datasets": [
       {
@@ -22720,7 +22778,8 @@ window.BENCHMARK_DATA = {
           97.56346463362375,
           170.63797904650372,
           186.94344879786175,
-          164.51283578872682
+          164.51283578872682,
+          309.9614687601725
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -22992,6 +23051,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -23503,7 +23563,8 @@ window.BENCHMARK_DATA = {
           8707.450063069662,
           14442.457703908285,
           10660.914692179362,
-          13718.293715340751
+          13718.293715340751,
+          12199.374188232421
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -23515,6 +23576,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -24286,7 +24348,8 @@ window.BENCHMARK_DATA = {
           470025.13274739584,
           710063.8000325521,
           401716.43961588544,
-          733675.8084435096
+          733675.8084435096,
+          402941.04056222097
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -24676,7 +24739,8 @@ window.BENCHMARK_DATA = {
           679619,
           678491,
           680335,
-          680422
+          680422,
+          662336
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25065,7 +25129,8 @@ window.BENCHMARK_DATA = {
           29316.860461425782,
           50826.13883056641,
           35305.22442626953,
-          51507.85056152344
+          51507.85056152344,
+          37747.011154174805
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -25451,7 +25516,8 @@ window.BENCHMARK_DATA = {
           73502,
           73324,
           73645,
-          73652
+          73652,
+          74887
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -25840,7 +25906,8 @@ window.BENCHMARK_DATA = {
           232279.67651367188,
           358804.95384114585,
           257745.7538311298,
-          349366.3008138021
+          349366.3008138021,
+          267511.15182291664
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -26226,7 +26293,8 @@ window.BENCHMARK_DATA = {
           573118,
           573075,
           571217,
-          573011
+          573011,
+          571208
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -28490,6 +28558,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 17 22:32:07 2026 \u002B0000",
         "message": "chore: Bump the fallout group with 2 updates (#489)"
+      },
+      {
+        "sha": "27b6bd9af10faa9944fc13296fe2705d813ac32e",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 22:37:10 2026 \u002B0000",
+        "message": "chore: Bump the tunit group with 1 update (#490)"
       }
     ],
     "labels": [
@@ -28867,7 +28941,8 @@ window.BENCHMARK_DATA = {
       "d3eee75f",
       "4c5e6358",
       "0ac72d4b",
-      "18ff6bb3"
+      "18ff6bb3",
+      "27b6bd9a"
     ],
     "datasets": [
       {
@@ -29248,7 +29323,8 @@ window.BENCHMARK_DATA = {
           158.4595424277442,
           286.0195156977727,
           217.34845791544234,
-          218.14611763954161
+          218.14611763954161,
+          209.34790752615248
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -29283,6 +29359,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -30023,7 +30100,8 @@ window.BENCHMARK_DATA = {
           400.9835946083069,
           667.7258204778035,
           477.41030810674033,
-          538.5587600072225
+          538.5587600072225,
+          441.4033793381282
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -30035,6 +30113,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -30798,7 +30877,8 @@ window.BENCHMARK_DATA = {
           2229.777771268572,
           4601.992092677525,
           3612.4826456705728,
-          2672.283583577474
+          2672.283583577474,
+          3301.381561824254
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -31177,6 +31257,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -31573,7 +31654,8 @@ window.BENCHMARK_DATA = {
           249.30886340141296,
           444.9709516593388,
           373.8634212176005,
-          335.07034940719603
+          335.07034940719603,
+          349.06823638507296
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -31946,6 +32028,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -32348,7 +32431,8 @@ window.BENCHMARK_DATA = {
           424.04283252129187,
           771.8640550466685,
           585.9069916407267,
-          541.1205275217692
+          541.1205275217692,
+          530.0026163101196
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -32360,6 +32444,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
