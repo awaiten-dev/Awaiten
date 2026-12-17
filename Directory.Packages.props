@@ -16,7 +16,7 @@
 		<PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16"/>
 		<PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15"/>
 		<PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16"/>
-		<PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15"/>
+		<PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16"/>
 	</ItemGroup>
 	<ItemGroup>
 		<PackageVersion Include="Fallout.Common" Version="10.5.1"/>
