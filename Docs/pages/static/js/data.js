@@ -2262,6 +2262,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 17 22:24:05 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#488)"
+      },
+      {
+        "sha": "0ac72d4b0d0e526f927070408c1e63487b466d83",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 22:31:45 2026 \u002B0000",
+        "message": "chore: Bump @types/react from 19.3.0 to 19.3.4 in /Docs/site in the react group across 1 directory (#479)"
       }
     ],
     "labels": [
@@ -2641,7 +2647,8 @@ window.BENCHMARK_DATA = {
       "df4e1a77",
       "4e9876ab",
       "d3eee75f",
-      "4c5e6358"
+      "4c5e6358",
+      "0ac72d4b"
     ],
     "datasets": [
       {
@@ -3024,7 +3031,8 @@ window.BENCHMARK_DATA = {
           6.764734933009515,
           3.178141187589902,
           3.5472444449861844,
-          6.82944256067276
+          6.82944256067276,
+          5.112198291080339
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3036,6 +3044,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -3803,7 +3812,8 @@ window.BENCHMARK_DATA = {
           7.415637495426031,
           4.485995542258024,
           4.069865751266479,
-          7.4006625438729925
+          7.4006625438729925,
+          5.4150824913611775
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3815,6 +3825,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4582,7 +4593,8 @@ window.BENCHMARK_DATA = {
           70.87104481458664,
           23.93789128156809,
           22.910897488395374,
-          56.68575996619005
+          56.68575996619005,
+          28.54650722231184
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4965,6 +4977,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5357,7 +5370,8 @@ window.BENCHMARK_DATA = {
           10.073873076587915,
           5.550112129251162,
           5.198216859251261,
-          9.470849930175714
+          9.470849930175714,
+          7.454386435945829
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5369,6 +5383,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6128,7 +6143,8 @@ window.BENCHMARK_DATA = {
           10.406035270293554,
           6.549756436298291,
           6.123709064509187,
-          11.961257419983546
+          11.961257419983546,
+          9.26157257159551
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6140,6 +6156,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -8788,6 +8805,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 17 22:24:05 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#488)"
+      },
+      {
+        "sha": "0ac72d4b0d0e526f927070408c1e63487b466d83",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 22:31:45 2026 \u002B0000",
+        "message": "chore: Bump @types/react from 19.3.0 to 19.3.4 in /Docs/site in the react group across 1 directory (#479)"
       }
     ],
     "labels": [
@@ -9167,7 +9190,8 @@ window.BENCHMARK_DATA = {
       "df4e1a77",
       "4e9876ab",
       "d3eee75f",
-      "4c5e6358"
+      "4c5e6358",
+      "0ac72d4b"
     ],
     "datasets": [
       {
@@ -9550,7 +9574,8 @@ window.BENCHMARK_DATA = {
           7.0220649528006716,
           3.4028908307353656,
           3.3121412401752814,
-          7.41157353669405
+          7.41157353669405,
+          5.461856456739562
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9562,6 +9587,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10329,7 +10355,8 @@ window.BENCHMARK_DATA = {
           7.352535856621606,
           4.3869001514145305,
           3.8967889204621313,
-          7.38624505897363
+          7.38624505897363,
+          5.488844285790737
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10341,6 +10368,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11108,7 +11136,8 @@ window.BENCHMARK_DATA = {
           69.56097203951616,
           24.137092663691593,
           21.708750536044437,
-          56.137728312185835
+          56.137728312185835,
+          28.58746791311673
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11491,6 +11520,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -11883,7 +11913,8 @@ window.BENCHMARK_DATA = {
           9.996022138458033,
           5.724392536282539,
           5.136008223252637,
-          9.44144237270722
+          9.44144237270722,
+          7.448311048958983
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -11895,6 +11926,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -12654,7 +12686,8 @@ window.BENCHMARK_DATA = {
           14.114763856998511,
           6.645655498972961,
           6.298402474394867,
-          15.653407331023898
+          15.653407331023898,
+          9.307090390473604
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -12666,6 +12699,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -15314,6 +15348,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 17 22:24:05 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#488)"
+      },
+      {
+        "sha": "0ac72d4b0d0e526f927070408c1e63487b466d83",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 22:31:45 2026 \u002B0000",
+        "message": "chore: Bump @types/react from 19.3.0 to 19.3.4 in /Docs/site in the react group across 1 directory (#479)"
       }
     ],
     "labels": [
@@ -15693,7 +15733,8 @@ window.BENCHMARK_DATA = {
       "df4e1a77",
       "4e9876ab",
       "d3eee75f",
-      "4c5e6358"
+      "4c5e6358",
+      "0ac72d4b"
     ],
     "datasets": [
       {
@@ -16076,7 +16117,8 @@ window.BENCHMARK_DATA = {
           14.947436845302581,
           19.5393364161253,
           12.795824295282364,
-          19.62724617322286
+          19.62724617322286,
+          18.213684151570003
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -16348,6 +16390,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -16855,7 +16898,8 @@ window.BENCHMARK_DATA = {
           1127.1965512495774,
           1652.575053914388,
           877.7474712225107,
-          1472.485217639378
+          1472.485217639378,
+          1224.3961515426636
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -16867,6 +16911,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -17634,7 +17679,8 @@ window.BENCHMARK_DATA = {
           24283.539453125,
           32541.489188058036,
           18850.957873535157,
-          28003.80888671875
+          28003.80888671875,
+          16799.510998535156
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18022,7 +18068,8 @@ window.BENCHMARK_DATA = {
           27913,
           27920,
           27913,
-          27920
+          27920,
+          27908
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18409,7 +18456,8 @@ window.BENCHMARK_DATA = {
           551.0309460322062,
           882.6512820879618,
           496.5624360402425,
-          835.9793972651164
+          835.9793972651164,
+          576.4046561559041
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -18782,6 +18830,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
+          1520,
           1520,
           1520,
           1520,
@@ -19180,7 +19229,8 @@ window.BENCHMARK_DATA = {
           8643.227873738606,
           13131.234243265788,
           7644.169829813639,
-          12019.427974446615
+          12019.427974446615,
+          8963.341986083984
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -19564,7 +19614,8 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24761,
-          24761
+          24761,
+          24760
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -21840,6 +21891,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 17 22:24:05 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#488)"
+      },
+      {
+        "sha": "0ac72d4b0d0e526f927070408c1e63487b466d83",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 22:31:45 2026 \u002B0000",
+        "message": "chore: Bump @types/react from 19.3.0 to 19.3.4 in /Docs/site in the react group across 1 directory (#479)"
       }
     ],
     "labels": [
@@ -22219,7 +22276,8 @@ window.BENCHMARK_DATA = {
       "df4e1a77",
       "4e9876ab",
       "d3eee75f",
-      "4c5e6358"
+      "4c5e6358",
+      "0ac72d4b"
     ],
     "datasets": [
       {
@@ -22602,7 +22660,8 @@ window.BENCHMARK_DATA = {
           111.34171067816871,
           153.92174082142967,
           97.56346463362375,
-          170.63797904650372
+          170.63797904650372,
+          186.94344879786175
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -22874,6 +22933,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -23381,7 +23441,8 @@ window.BENCHMARK_DATA = {
           10358.442356654576,
           15328.481022135416,
           8707.450063069662,
-          14442.457703908285
+          14442.457703908285,
+          10660.914692179362
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -23393,6 +23454,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -24160,7 +24222,8 @@ window.BENCHMARK_DATA = {
           606498.390764509,
           796979.6667829241,
           470025.13274739584,
-          710063.8000325521
+          710063.8000325521,
+          401716.43961588544
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -24548,7 +24611,8 @@ window.BENCHMARK_DATA = {
           679974,
           659665,
           679619,
-          678491
+          678491,
+          680335
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -24935,7 +24999,8 @@ window.BENCHMARK_DATA = {
           35999.518607584636,
           54371.154329740086,
           29316.860461425782,
-          50826.13883056641
+          50826.13883056641,
+          35305.22442626953
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -25319,7 +25384,8 @@ window.BENCHMARK_DATA = {
           75222,
           74897,
           73502,
-          73324
+          73324,
+          73645
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -25706,7 +25772,8 @@ window.BENCHMARK_DATA = {
           262376.2232747396,
           392517.9632324219,
           232279.67651367188,
-          358804.95384114585
+          358804.95384114585,
+          257745.7538311298
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -26090,7 +26157,8 @@ window.BENCHMARK_DATA = {
           573155,
           573025,
           573118,
-          573075
+          573075,
+          571217
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -28342,6 +28410,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 17 22:24:05 2026 \u002B0000",
         "message": "chore: Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#488)"
+      },
+      {
+        "sha": "0ac72d4b0d0e526f927070408c1e63487b466d83",
+        "author": "dependabot[bot]",
+        "date": "Thu Dec 17 22:31:45 2026 \u002B0000",
+        "message": "chore: Bump @types/react from 19.3.0 to 19.3.4 in /Docs/site in the react group across 1 directory (#479)"
       }
     ],
     "labels": [
@@ -28717,7 +28791,8 @@ window.BENCHMARK_DATA = {
       "df4e1a77",
       "4e9876ab",
       "d3eee75f",
-      "4c5e6358"
+      "4c5e6358",
+      "0ac72d4b"
     ],
     "datasets": [
       {
@@ -29096,7 +29171,8 @@ window.BENCHMARK_DATA = {
           439.8674305166517,
           180.23894160134452,
           158.4595424277442,
-          286.0195156977727
+          286.0195156977727,
+          217.34845791544234
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -29131,6 +29207,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -29867,7 +29944,8 @@ window.BENCHMARK_DATA = {
           613.0042394491343,
           425.8466020266215,
           400.9835946083069,
-          667.7258204778035
+          667.7258204778035,
+          477.41030810674033
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -29879,6 +29957,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -30638,7 +30717,8 @@ window.BENCHMARK_DATA = {
           4622.958634440104,
           2419.704059328352,
           2229.777771268572,
-          4601.992092677525
+          4601.992092677525,
+          3612.4826456705728
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -31017,6 +31097,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -31409,7 +31490,8 @@ window.BENCHMARK_DATA = {
           427.0363019307454,
           277.1834315572466,
           249.30886340141296,
-          444.9709516593388
+          444.9709516593388,
+          373.8634212176005
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -31782,6 +31864,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -32180,7 +32263,8 @@ window.BENCHMARK_DATA = {
           724.5893383661906,
           434.657703604017,
           424.04283252129187,
-          771.8640550466685
+          771.8640550466685,
+          585.9069916407267
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -32192,6 +32276,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
