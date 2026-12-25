@@ -2316,6 +2316,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Fri Dec 25 07:47:30 2026 \u002B0000",
         "message": "chore: Bump typescript from 7.0.2 to 7.1.2 in /Docs/site (#497)"
+      },
+      {
+        "sha": "e32fced9afdc4323f0839a09788165f8018fe1b0",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 25 10:09:00 2026 \u002B0000",
+        "message": "chore: Bump SimpleInjector from 5.6.0 to 5.7.0 (#500)"
       }
     ],
     "labels": [
@@ -2704,7 +2710,8 @@ window.BENCHMARK_DATA = {
       "db683dd2",
       "83b680c4",
       "e4eb4729",
-      "b219799c"
+      "b219799c",
+      "e32fced9"
     ],
     "datasets": [
       {
@@ -3096,7 +3103,8 @@ window.BENCHMARK_DATA = {
           5.335703215996424,
           4.611283340801795,
           3.0354003889056353,
-          4.8277892006131315
+          4.8277892006131315,
+          3.4465296998620034
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3108,6 +3116,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -3893,7 +3902,8 @@ window.BENCHMARK_DATA = {
           6.578136067589124,
           8.411952299731118,
           4.310671119888624,
-          4.900771160920461
+          4.900771160920461,
+          4.305731185774008
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3905,6 +3915,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4690,7 +4701,8 @@ window.BENCHMARK_DATA = {
           37.82899413429774,
           37.74010015909489,
           23.08208793401718,
-          29.460656034946442
+          29.460656034946442,
+          24.449402762310847
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5073,6 +5085,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5483,7 +5496,8 @@ window.BENCHMARK_DATA = {
           8.761685594916344,
           8.040101963494505,
           5.439639669160048,
-          8.235415985541684
+          8.235415985541684,
+          5.525866027061756
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5495,6 +5509,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6272,7 +6287,8 @@ window.BENCHMARK_DATA = {
           9.617648947238923,
           9.356077003479005,
           6.4907607187827425,
-          8.979114422431358
+          8.979114422431358,
+          6.601588418850532
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6284,6 +6300,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -8995,6 +9012,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Fri Dec 25 07:47:30 2026 \u002B0000",
         "message": "chore: Bump typescript from 7.0.2 to 7.1.2 in /Docs/site (#497)"
+      },
+      {
+        "sha": "e32fced9afdc4323f0839a09788165f8018fe1b0",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 25 10:09:00 2026 \u002B0000",
+        "message": "chore: Bump SimpleInjector from 5.6.0 to 5.7.0 (#500)"
       }
     ],
     "labels": [
@@ -9383,7 +9406,8 @@ window.BENCHMARK_DATA = {
       "db683dd2",
       "83b680c4",
       "e4eb4729",
-      "b219799c"
+      "b219799c",
+      "e32fced9"
     ],
     "datasets": [
       {
@@ -9775,7 +9799,8 @@ window.BENCHMARK_DATA = {
           5.74449590643247,
           5.392915577842639,
           3.2683117979994187,
-          5.1427138914664585
+          5.1427138914664585,
+          3.588442132373651
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9787,6 +9812,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10572,7 +10598,8 @@ window.BENCHMARK_DATA = {
           6.501658369104067,
           6.79561144237717,
           4.054595518857241,
-          5.035940710206827
+          5.035940710206827,
+          4.129921113069241
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10584,6 +10611,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11369,7 +11397,8 @@ window.BENCHMARK_DATA = {
           37.75858554840088,
           37.98887767962047,
           23.162054817591393,
-          28.710443850074494
+          28.710443850074494,
+          24.166535437107086
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11752,6 +11781,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -12162,7 +12192,8 @@ window.BENCHMARK_DATA = {
           8.164325560842242,
           8.202095326781272,
           5.376637159713677,
-          8.195454466342927
+          8.195454466342927,
+          5.338370981812477
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -12174,6 +12205,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -12951,7 +12983,8 @@ window.BENCHMARK_DATA = {
           9.07352549235026,
           8.307608310381571,
           6.237360114852588,
-          9.06187809889133
+          9.06187809889133,
+          6.371621620442186
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -12963,6 +12996,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -15674,6 +15708,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Fri Dec 25 07:47:30 2026 \u002B0000",
         "message": "chore: Bump typescript from 7.0.2 to 7.1.2 in /Docs/site (#497)"
+      },
+      {
+        "sha": "e32fced9afdc4323f0839a09788165f8018fe1b0",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 25 10:09:00 2026 \u002B0000",
+        "message": "chore: Bump SimpleInjector from 5.6.0 to 5.7.0 (#500)"
       }
     ],
     "labels": [
@@ -16062,7 +16102,8 @@ window.BENCHMARK_DATA = {
       "db683dd2",
       "83b680c4",
       "e4eb4729",
-      "b219799c"
+      "b219799c",
+      "e32fced9"
     ],
     "datasets": [
       {
@@ -16454,7 +16495,8 @@ window.BENCHMARK_DATA = {
           14.742520770430565,
           20.30591610868772,
           19.82403212785721,
-          15.963871366211347
+          15.963871366211347,
+          15.227718983377729
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -16726,6 +16768,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -17251,7 +17294,8 @@ window.BENCHMARK_DATA = {
           1116.4542527879987,
           1563.9986934661865,
           1460.859294128418,
-          1125.1046627589635
+          1125.1046627589635,
+          1134.4850368499756
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17263,6 +17307,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -18048,7 +18093,8 @@ window.BENCHMARK_DATA = {
           24197.818758138023,
           28910.658569335938,
           28690.451102120536,
-          16380.332689557757
+          16380.332689557757,
+          24773.9845703125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18445,7 +18491,8 @@ window.BENCHMARK_DATA = {
           27913,
           27920,
           27920,
-          27911
+          27911,
+          27913
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18841,7 +18888,8 @@ window.BENCHMARK_DATA = {
           558.0130756818331,
           833.8946926752726,
           811.9062521616618,
-          564.97705078125
+          564.97705078125,
+          586.0888088862101
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -19214,6 +19262,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
+          1520,
           1520,
           1520,
           1520,
@@ -19630,7 +19679,8 @@ window.BENCHMARK_DATA = {
           8559.288507588704,
           12167.46395670573,
           12302.899292500813,
-          8543.421489461263
+          8543.421489461263,
+          9215.533798217773
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -20023,6 +20073,7 @@ window.BENCHMARK_DATA = {
           24761,
           24760,
           24761,
+          24760,
           24760
         ],
         "borderColor": "#43A047",
@@ -22353,6 +22404,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Fri Dec 25 07:47:30 2026 \u002B0000",
         "message": "chore: Bump typescript from 7.0.2 to 7.1.2 in /Docs/site (#497)"
+      },
+      {
+        "sha": "e32fced9afdc4323f0839a09788165f8018fe1b0",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 25 10:09:00 2026 \u002B0000",
+        "message": "chore: Bump SimpleInjector from 5.6.0 to 5.7.0 (#500)"
       }
     ],
     "labels": [
@@ -22741,7 +22798,8 @@ window.BENCHMARK_DATA = {
       "db683dd2",
       "83b680c4",
       "e4eb4729",
-      "b219799c"
+      "b219799c",
+      "e32fced9"
     ],
     "datasets": [
       {
@@ -23133,7 +23191,8 @@ window.BENCHMARK_DATA = {
           110.10442958559308,
           301.6907278219859,
           165.26623291235703,
-          189.57535634040832
+          189.57535634040832,
+          110.54755233866828
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -23405,6 +23464,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -23930,7 +23990,8 @@ window.BENCHMARK_DATA = {
           10404.608085045447,
           17925.728279622395,
           14521.264397684734,
-          9774.090156555176
+          9774.090156555176,
+          11028.893603733608
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -23942,6 +24003,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -24727,7 +24789,8 @@ window.BENCHMARK_DATA = {
           606662.9438100961,
           747886.8828776042,
           731452.8595703125,
-          400015.88671875
+          400015.88671875,
+          616319.5009068081
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25124,7 +25187,8 @@ window.BENCHMARK_DATA = {
           679992,
           678353,
           681570,
-          680252
+          680252,
+          676812
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25520,7 +25584,8 @@ window.BENCHMARK_DATA = {
           35940.00123291016,
           52962.68005807059,
           50827.73106689453,
-          35748.76376546224
+          35748.76376546224,
+          35465.152994791664
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -25913,7 +25978,8 @@ window.BENCHMARK_DATA = {
           75217,
           73912,
           72851,
-          73496
+          73496,
+          73638
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26309,7 +26375,8 @@ window.BENCHMARK_DATA = {
           259955.075,
           373960.6868815104,
           368658.0967172476,
-          253030.635546875
+          253030.635546875,
+          264989.81686197914
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -26702,7 +26769,8 @@ window.BENCHMARK_DATA = {
           573138,
           573089,
           573137,
-          571203
+          571203,
+          573028
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -29008,6 +29076,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Fri Dec 25 07:47:30 2026 \u002B0000",
         "message": "chore: Bump typescript from 7.0.2 to 7.1.2 in /Docs/site (#497)"
+      },
+      {
+        "sha": "e32fced9afdc4323f0839a09788165f8018fe1b0",
+        "author": "dependabot[bot]",
+        "date": "Fri Dec 25 10:09:00 2026 \u002B0000",
+        "message": "chore: Bump SimpleInjector from 5.6.0 to 5.7.0 (#500)"
       }
     ],
     "labels": [
@@ -29392,7 +29466,8 @@ window.BENCHMARK_DATA = {
       "db683dd2",
       "83b680c4",
       "e4eb4729",
-      "b219799c"
+      "b219799c",
+      "e32fced9"
     ],
     "datasets": [
       {
@@ -29780,7 +29855,8 @@ window.BENCHMARK_DATA = {
           253.86066600254603,
           214.27714961369833,
           163.53354413692767,
-          303.8968384742737
+          303.8968384742737,
+          210.5278499921163
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -29815,6 +29891,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -30569,7 +30646,8 @@ window.BENCHMARK_DATA = {
           598.0662969589233,
           512.6939279556275,
           391.1539326349894,
-          725.9396131222064
+          725.9396131222064,
+          456.75992166201274
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -30581,6 +30659,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -31358,7 +31437,8 @@ window.BENCHMARK_DATA = {
           4349.716158940242,
           2914.483321380615,
           2345.8556838989257,
-          4202.152235921224
+          4202.152235921224,
+          3371.712694440569
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -31737,6 +31817,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -32147,7 +32228,8 @@ window.BENCHMARK_DATA = {
           409.91537443796796,
           328.8076749801636,
           247.0866226196289,
-          451.35033254623414
+          451.35033254623414,
+          344.695675611496
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -32520,6 +32602,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -32936,7 +33019,8 @@ window.BENCHMARK_DATA = {
           718.4849068323771,
           512.5011321385701,
           388.89655513029834,
-          790.2932446343558
+          790.2932446343558,
+          541.3688089370728
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -32948,6 +33032,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
