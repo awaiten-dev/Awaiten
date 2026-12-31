@@ -169,11 +169,11 @@ internal static partial class Sources
 
 	/// <summary>
 	///     Records <paramref name="target" />, just added to <c>__disposables</c>, in <c>__inheritedTracked</c> when
-	///     <paramref name="instance" /> is a registration kept for <c>[Inherited]</c> (see <see cref="EmitDisownHelpers" />).
+	///     <paramref name="instance" /> <see cref="BelongsToInherited" /> (see <see cref="EmitDisownHelpers" />).
 	/// </summary>
 	private static void EmitInheritedTracking(StringBuilder builder, int depth, InstanceModel instance, string target)
 	{
-		if (IsKeptForInherited(instance))
+		if (BelongsToInherited(instance))
 		{
 			Indent(builder, depth).Append("(__s.__inheritedTracked ??= new global::System.Collections.Generic.List<object>()).Add(").Append(target).AppendLine(");");
 		}

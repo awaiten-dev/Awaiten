@@ -286,6 +286,41 @@ public partial class InheritedRegistrationTests
 			await That(fake.Disposals).IsEqualTo(0)
 				.Because("the consumer owns the double the transient replacement returns, so the root does not dispose it");
 		}
+
+		[Test]
+		public async Task ASingletonThatServesAnotherServiceToo_IsStillDisposedByTheRoot()
+		{
+			Kettle production;
+			await using (SharedKettleShop.Root shop = new())
+			{
+				production = shop.Resolve<KettleUser>().Take();
+
+				await That(shop.Resolve<IKettle>()).IsSameAs(production);
+			}
+
+			await That(production.Disposals).IsEqualTo(1)
+				.Because("IKettle still serves the instance, so the consumer that takes it through the replacement does not own it");
+		}
+
+		[Test]
+		public async Task ATransientTakenThroughItsOtherService_IsOwnedByTheConsumer()
+		{
+			Kettle inherited;
+			Kettle owned;
+			await using (TransientKettleShop.Root shop = new())
+			{
+				await using (IAwaitenScope scope = shop.CreateScope())
+				{
+					inherited = scope.Resolve<Kettle>();
+				}
+
+				owned = (Kettle)shop.Resolve<TransientKettleUser>().Take();
+			}
+
+			await That(inherited.Disposals).IsEqualTo(1);
+			await That(owned.Disposals).IsEqualTo(0)
+				.Because("the Func over IKettle built it for the consumer, although [Inherited] takes the same registration");
+		}
 	}
 
 	public class Contexts
@@ -584,6 +619,25 @@ public partial class InheritedRegistrationTests
 		public Grinder? Grinder { get; init; }
 	}
 
+	public interface IKettle;
+
+	public sealed class Kettle : IKettle, IDisposable
+	{
+		public int Disposals { get; private set; }
+
+		public void Dispose() => Disposals++;
+	}
+
+	public sealed class KettleUser(Func<Kettle> kettles)
+	{
+		public Kettle Take() => kettles();
+	}
+
+	public sealed class TransientKettleUser(Func<IKettle> kettles)
+	{
+		public IKettle Take() => kettles();
+	}
+
 	public interface IScale;
 
 	public sealed class Scale : IScale;
@@ -788,6 +842,32 @@ public partial class InheritedRegistrationTests
 	public static partial class ConsumerOwnedStoreShop
 	{
 		private static IStore Store(StoreSettings settings, [Inherited] Func<IStore> production) => settings.Store ?? production();
+	}
+
+	[Container]
+	[Singleton<Kettle>]
+	[Singleton<Kettle, IKettle>]
+	public static partial class KettleShop;
+
+	[Container(Extends = typeof(KettleShop))]
+	[Transient<Kettle>(Factory = nameof(Create))]
+	[Singleton<KettleUser>(ConsumerOwned = [typeof(Kettle),])]
+	public static partial class SharedKettleShop
+	{
+		private static Kettle Create([Inherited] Func<Kettle> production) => production();
+	}
+
+	[Container]
+	[Transient<Kettle>]
+	[Transient<Kettle, IKettle>]
+	public static partial class FreshKettleShop;
+
+	[Container(Extends = typeof(FreshKettleShop))]
+	[Transient<Kettle>(Factory = nameof(Create))]
+	[Singleton<TransientKettleUser>(ConsumerOwned = [typeof(IKettle),])]
+	public static partial class TransientKettleShop
+	{
+		private static Kettle Create([Inherited] Func<Kettle> production) => production();
 	}
 
 	[Container(Extends = typeof(SingletonStoreShop))]
