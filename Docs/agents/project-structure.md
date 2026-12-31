@@ -44,6 +44,7 @@ The test projects sit directly under `Tests/`. The assemblies they reference but
 - `Tests/Support/Awaiten.Tests.PolyfillFreeSupport`: a net48 and netstandard2.0 consumer without the Nullable polyfills, whose generated container must compile without them.
 - `Tests/Support/CoffeeShop.Domain`: the coffee-shop domain the examples compose, in an assembly of its own so the architecture test checks it whole. Only its `CoffeeShop.Composition` namespace, a `[Module]`, references Awaiten.
 - `Tests/Awaiten.AotTests` (net10.0): a console app, not a TUnit project, that the `AotTests` target publishes with native AOT and runs; a non-zero exit code fails it. It proves the generated code, a module of another assembly and the MS.DI bridge reflection-free.
+- `Tests/Awaiten.CompilerFloorTests` (net9.0): a console app outside `Awaiten.slnx` that the oldest supported SDK builds against the generator, see [workflows.md](workflows.md#compiler-floor).
 
 ## Build settings
 

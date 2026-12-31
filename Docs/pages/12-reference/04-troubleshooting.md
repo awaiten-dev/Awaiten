@@ -16,7 +16,7 @@ Each entry names a symptom, its cause and the fix, and [frequently asked questio
 
 **Causes and fixes:**
 
-- **The compiler is too old.** The generator needs the compiler of the .NET SDK the [requirements](../01-getting-started.md#requirements) name. An older compiler does not load it and warns instead, typically with CS9057. Install that SDK or a later one, and check `global.json` if the repository pins an older one.
+- **The compiler is too old.** The generator needs the compiler of the .NET SDK 9.0.300 or Visual Studio 2022 17.14, see the [requirements](../01-getting-started.md#requirements). An older compiler does not load it and warns instead, typically with CS9057. Install that version or a later one, and check `global.json` if the repository pins an older one.
 - **The IDE compiler is older.** When `dotnet build` succeeds but the IDE shows the error, see [The IDE shows errors but `dotnet build` passes](#the-ide-shows-errors-but-dotnet-build-passes).
 - **The language version is too old.** Awaiten needs C# 11, or C# 9 or 10 when the project uses only the `typeof` forms of the attributes and no module of it declares a `[Scan]`. The examples in these docs use C# 12. Projects that target .NET Framework or netstandard2.0 default to C# 7.3. Awaiten then reports [AWT243](../09-diagnostics.md#awt243) and generates nothing. Set `<LangVersion>latest</LangVersion>` in the project file.
 - **The class is not `static partial`.** A container that is not `static` is [AWT116](../09-diagnostics.md#awt116). One that is not `partial` fails with the compiler error CS0260, because the generated file declares the other part of the class.

@@ -16,7 +16,7 @@ A code block in these docs assumes `using Awaiten;`, the implicit usings of an S
 
 ## Requirements
 
-- The .NET SDK 10.0.300 or later, for the C# compiler the source generator needs. Visual Studio and Rider bring a compiler of their own, so keep the IDE at a version that ships the compiler of that SDK, or the generator does not run there. See [Troubleshooting](./12-reference/04-troubleshooting.md).
+- The .NET SDK 9.0.300 or later, for the C# compiler (Roslyn 4.14) the source generator needs. Visual Studio and Rider bring a compiler of their own, so use Visual Studio 2022 17.14 or later, or a Rider version that ships that compiler, or the generator does not run there. See [Troubleshooting](./12-reference/04-troubleshooting.md).
 - C# 11 or later for Awaiten itself, or C# 9 with the `typeof` forms described below. The examples in these docs use C# 12 features such as primary constructors, classes without a body and collection expressions, so keep the language version at `latest`. Projects that target .NET Framework or netstandard2.0 default to C# 7.3, so set `<LangVersion>latest</LangVersion>` in the project file.
 - Any target framework from .NET Framework 4.8 and netstandard2.0 up to `net10.0`.
 
