@@ -197,24 +197,22 @@ In the strict default, an async-initialized service has no synchronous resolver 
 ```csharp no-compile
 static Scope()
 {
-    __Bucket[] __entries =
-    {
-        new __Bucket(typeof(Grinder), static __s => Root.ResolveGrinder(__s.__root), false),
-        // …
-        new __Bucket(typeof(Tab), static __s => ResolveTab(__s), false),
-        new __Bucket(typeof(Barista), static __s => ResolveBarista(__s), false),
-        // …
-        new __Bucket(typeof(IPaymentTerminal), static __s => Root.ResolveLoggingTerminal(__s.__root), false),
-        new __Bucket(typeof(Func<Grinder>), __R0, false),
-        // …
-        new __Bucket(typeof(Func<string, Task<Cup>>), __R33, false),
-        // …
-    };
+    List<__Bucket> __entries = new List<__Bucket>(…);
+    __AddService<Grinder>(__entries, new __Bucket(typeof(Grinder), static __s => Root.ResolveGrinder(__s.__root), false), true, false);
+    // …
+    __AddService<Tab>(__entries, new __Bucket(typeof(Tab), static __s => ResolveTab(__s), false), false, false);
+    __AddService<Barista>(__entries, new __Bucket(typeof(Barista), static __s => ResolveBarista(__s), false), false, false);
+    // …
+    __AddService<IPaymentTerminal>(__entries, new __Bucket(typeof(IPaymentTerminal), static __s => Root.ResolveLoggingTerminal(__s.__root), false), true, false);
+    __entries.Add(new __Bucket(typeof(Func<string, Task<Cup>>), __R0, false));
+    // …
+    __AddCollection<Grinder>(__entries, __R4, false);
+    // …
     __buckets = __BuildBuckets(__entries);
 }
 ```
 
-Each shape that has no resolver of its own, such as `Func<Grinder>` or the `Func` the barista takes, gets a small helper (`__R0`, `__R33`) that the table points to, so the table and its helpers grow with the registrations. The lookup hashes the type into a bucket of a static array and compares the few `Type` instances in that bucket by identity, so finding a service costs a hash and a short scan, not a walk over every registration, and it needs no reflection.
+A generic helper adds a service together with the shapes every service has: `__AddService<Grinder>` adds `Grinder`, `Func<Grinder>`, `Owned<Grinder>` and `Func<Owned<Grinder>>`, and `__AddCollection<Grinder>` adds the collection shapes over the array that `__R4` builds. The helpers are generic, so these shapes share their code across all services. Any other shape, such as `Lazy<Grinder>` or the `Func` the barista takes, gets a small helper (`__R0`) that the table points to. The lookup hashes the type into a bucket of a static array and compares the few `Type` instances in that bucket by identity, so finding a service costs a hash and a short scan, not a walk over every registration, and it needs no reflection.
 
 `Resolve(Type)` throws an `InvalidOperationException` when the table has no entry. For a service the container has but withholds from that call, such as the `EspressoMachine` on a synchronous `Resolve`, the message names the fix.
 

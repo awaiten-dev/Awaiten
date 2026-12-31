@@ -136,22 +136,20 @@ internal static partial class Sources
 	/// </summary>
 	private static string AwaitedCollectionExpression(ServiceKey collection, string shape, Names names, InstanceModel[] instances, bool asynchronous)
 	{
+		string array = AwaitedCollectionArray(collection, names, instances, asynchronous ? "cancellationToken" : "default");
+		return names.CollectionMemberIndices(collection).Any(member => instances[member].IsAsyncTainted)
+			? $"((global::System.Func<global::System.Threading.Tasks.Task<{shape}>>)(async () => ({shape}){array}))()"
+			: $"global::System.Threading.Tasks.Task.FromResult<{shape}>({array})";
+	}
+
+	/// <summary>
+	///     The <c>new T[] { … }</c> expression behind an awaited collection: an async-tainted member is awaited with
+	///     <paramref name="token" />, any other is resolved synchronously.
+	/// </summary>
+	private static string AwaitedCollectionArray(ServiceKey collection, Names names, InstanceModel[] instances, string token)
+	{
 		string[] resolvers = names.CollectionResolvers(collection);
 		int[] indices = names.CollectionMemberIndices(collection);
-
-		bool anyAsync = false;
-		for (int m = 0; m < indices.Length; m++)
-		{
-			anyAsync |= instances[indices[m]].IsAsyncTainted;
-		}
-
-		if (!anyAsync)
-		{
-			string syncItems = string.Join(", ", resolvers.Select((resolver, m) => ResolveCall(resolver, IsRootOwned(instances[indices[m]]))));
-			return $"global::System.Threading.Tasks.Task.FromResult<{shape}>(new {collection.Service}[] {{ {syncItems} }})";
-		}
-
-		string token = asynchronous ? "cancellationToken" : "default";
 		string[] items = new string[resolvers.Length];
 		for (int m = 0; m < resolvers.Length; m++)
 		{
@@ -161,8 +159,7 @@ internal static partial class Sources
 				: ResolveCall(resolvers[m], rootOwned);
 		}
 
-		string array = $"({shape})new {collection.Service}[] {{ {string.Join(", ", items)} }}";
-		return $"((global::System.Func<global::System.Threading.Tasks.Task<{shape}>>)(async () => {array}))()";
+		return $"new {collection.Service}[] {{ {string.Join(", ", items)} }}";
 	}
 
 	/// <summary>

@@ -67,6 +67,19 @@ public static class Program
 		bool namesFactory = guidance.Contains("System.Func<int, Awaiten.AotTests.Domain.Ticket>");
 		Console.WriteLine($"miss names the factory: {namesFactory}");
 
-		return rendered == "Awaiten on AOT @ 2026-06-24" && warmup.Ready && reply == "pong" && receipt.Amount == 2.40m && emptySequence && namesFactory ? 0 : 1;
+		// The shapes over a service are closed only by the generic helpers that fill the dispatch table, so resolving
+		// each by a type known at run time proves that native AOT has generated them.
+		Type[] shapes =
+		[
+			typeof(Func<IClock>), typeof(Owned<IClock>), typeof(Func<Owned<IClock>>), typeof(IEnumerable<IClock>),
+			typeof(IAsyncEnumerable<IClock>), typeof(Task<IReadOnlyList<IClock>>), typeof(Func<Task<Warmup>>),
+			typeof(Task<Owned<Warmup>>),
+		];
+#pragma warning disable S6966 // the check covers the synchronous by-type dispatch
+		bool sharedShapes = shapes.All(shape => shape.IsInstanceOfType(root.Resolve(shape)));
+#pragma warning restore S6966
+		Console.WriteLine($"shapes from the shared helpers: {sharedShapes}");
+
+		return rendered == "Awaiten on AOT @ 2026-06-24" && warmup.Ready && reply == "pong" && receipt.Amount == 2.40m && emptySequence && namesFactory && sharedShapes ? 0 : 1;
 	}
 }

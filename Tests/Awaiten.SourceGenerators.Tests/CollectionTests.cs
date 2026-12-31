@@ -40,9 +40,9 @@ public class CollectionTests
 		await That(source).Contains("_beta")
 			.Because("the losing registration is still built - it is reached through the collection");
 
-		await That(source).Contains("typeof(global::System.Collections.Generic.IEnumerable<global::MyCode.IPlugin>)")
+		await That(source).Contains("__AddCollection<global::MyCode.IPlugin>(__entries, __R")
 			.Because("the collection is publicly resolvable as IEnumerable<T>");
-		await That(source).Contains("typeof(global::MyCode.IPlugin[])")
+		await That(source).Contains("typeof(T[])")
 			.Because("the collection is publicly resolvable as T[]");
 		await That(source).Contains("(Scope __s) => new global::MyCode.IPlugin[] { Root.ResolveAlpha(__s.__root), Root.ResolveBeta(__s.__root) };")
 			.Because("the public collection dispatch returns the same materialized array");
@@ -402,7 +402,7 @@ public class CollectionTests
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
 		// All members synchronous, so the async collection is built synchronously and wrapped in __AsyncArray<T>.
-		await That(source).Contains("new __AsyncArray<global::MyCode.IPlugin>(new global::MyCode.IPlugin[] { Root.ResolveAlpha(__s.__root), Root.ResolveBeta(__s.__root) })")
+		await That(source).Contains("__s => new __AsyncArray<T>(__array(__s))")
 			.Because("an async collection materializes every registration in registration order, wrapped as an IAsyncEnumerable<T>");
 		await That(source).Contains("private sealed class __AsyncArray<T> : global::System.Collections.Generic.IAsyncEnumerable<T>, global::System.Collections.Generic.IAsyncEnumerator<T>")
 			.Because("the __AsyncArray<T> backing type is emitted when an async collection is injected");
@@ -574,9 +574,10 @@ public class CollectionTests
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
 		// All members synchronous, so IAsyncEnumerable<T> joins the synchronous shapes in the by-type dispatch.
-		await That(source).Contains("typeof(global::System.Collections.Generic.IAsyncEnumerable<global::MyCode.IPlugin>)")
+		await That(source).Contains("__AddAsyncEnumerable<global::MyCode.IPlugin>(__entries, __R")
 			.Because("a synchronous collection is also publicly resolvable as IAsyncEnumerable<T>");
-		await That(source).Contains("new __AsyncArray<global::MyCode.IPlugin>(new global::MyCode.IPlugin[] { Root.ResolveAlpha(__s.__root), Root.ResolveBeta(__s.__root) })")
+		await That(source).Contains("__s => new __AsyncArray<T>(__array(__s))")
+			.And.Contains("(Scope __s) => new global::MyCode.IPlugin[] { Root.ResolveAlpha(__s.__root), Root.ResolveBeta(__s.__root) };")
 			.Because("the IAsyncEnumerable<T> dispatch wraps the synchronously materialized members");
 	}
 
@@ -1088,11 +1089,13 @@ public class CollectionTests
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
 		// Every Task<C> shape gets a by-type dispatch slot, so Resolve<Task<IReadOnlyList<T>>>() and every sibling works.
-		await That(source).Contains("typeof(global::System.Threading.Tasks.Task<global::System.Collections.Generic.IReadOnlyList<global::MyCode.IPlugin>>)")
+		await That(source).Contains("__AddAwaitedCollection<global::MyCode.IPlugin>(__entries, __R")
+			.Because("the awaited shapes of the collection are registered together");
+		await That(source).Contains("typeof(global::System.Threading.Tasks.Task<global::System.Collections.Generic.IReadOnlyList<T>>)")
 			.Because("the awaited IReadOnlyList<T> shape is publicly resolvable by type");
-		await That(source).Contains("typeof(global::System.Threading.Tasks.Task<global::System.Collections.Generic.IEnumerable<global::MyCode.IPlugin>>)")
+		await That(source).Contains("typeof(global::System.Threading.Tasks.Task<global::System.Collections.Generic.IEnumerable<T>>)")
 			.Because("the awaited IEnumerable<T> shape is publicly resolvable by type");
-		await That(source).Contains("typeof(global::System.Threading.Tasks.Task<global::MyCode.IPlugin[]>)")
+		await That(source).Contains("typeof(global::System.Threading.Tasks.Task<T[]>)")
 			.Because("the awaited array shape is publicly resolvable by type");
 	}
 
@@ -1131,7 +1134,7 @@ public class CollectionTests
 		// Unlike the synchronous shapes and IAsyncEnumerable<T>, the awaited collection stays on the synchronous
 		// by-type dispatch even with an async-tainted member: its forwarder hands back an already-started task
 		// (default token) that awaits the async member behind it.
-		await That(source).Contains("typeof(global::System.Threading.Tasks.Task<global::System.Collections.Generic.IReadOnlyList<global::MyCode.IPlugin>>), __R")
+		await That(source).Contains("__AddAwaitedAsyncCollection<global::MyCode.IPlugin>(__entries, __R")
 			.Because("the awaited collection is a synchronous by-type dispatch entry even with an async member");
 		await That(source).Contains("await Root.ResolveAsyncPluginAsync(__s.__root, default).ConfigureAwait(false)")
 			.Because("the by-type awaited collection awaits its async member with the default token");
