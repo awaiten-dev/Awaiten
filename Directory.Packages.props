@@ -50,7 +50,7 @@
 	</ItemGroup>
 	<ItemGroup>
 		<!-- Reference DI containers compared against Awaiten in the resolution benchmarks. -->
-		<PackageVersion Include="Autofac" Version="9.3.5"/>
+		<PackageVersion Include="Autofac" Version="10.1.0"/>
 		<PackageVersion Include="DryIoc.dll" Version="6.0.1"/>
 		<PackageVersion Include="SimpleInjector" Version="5.7.0"/>
 	</ItemGroup>
