@@ -2394,6 +2394,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:15:33 2026 \u002B0100",
         "message": "refactor!: build AwaitenRegistration through one constructor with flags (#512)"
+      },
+      {
+        "sha": "2bba457d6cbf830f439c5a7025f264a30c996d83",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:20:22 2026 \u002B0100",
+        "message": "feat: support the compiler of .NET SDK 9.0.300 and Visual Studio 2022 17.14 (#509)"
       }
     ],
     "labels": [
@@ -2795,7 +2801,8 @@ window.BENCHMARK_DATA = {
       "ce5860f7",
       "5a0562b3",
       "fab631c7",
-      "61abcf34"
+      "61abcf34",
+      "2bba457d"
     ],
     "datasets": [
       {
@@ -3200,7 +3207,8 @@ window.BENCHMARK_DATA = {
           6.455254810055097,
           4.8281813899676,
           6.741715384523074,
-          5.25886531067746
+          5.25886531067746,
+          6.414552406622813
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3212,6 +3220,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4023,7 +4032,8 @@ window.BENCHMARK_DATA = {
           7.347171847025553,
           6.8872345924377445,
           7.364631479978561,
-          5.012651556304523
+          5.012651556304523,
+          7.420545619513307
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4035,6 +4045,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4846,7 +4857,8 @@ window.BENCHMARK_DATA = {
           56.4731199328716,
           43.32266664505005,
           56.74776975597654,
-          30.909750970204673
+          30.909750970204673,
+          55.8587770819664
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5229,6 +5241,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5665,7 +5678,8 @@ window.BENCHMARK_DATA = {
           9.843298541506131,
           8.463559292829954,
           9.492953254708222,
-          8.626058731760297
+          8.626058731760297,
+          9.888372695446014
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5677,6 +5691,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6480,7 +6495,8 @@ window.BENCHMARK_DATA = {
           10.98134816189607,
           9.28016487721886,
           11.220432934852747,
-          9.235497100154559
+          9.235497100154559,
+          10.678746740023294
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6492,6 +6508,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9294,6 +9311,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:15:33 2026 \u002B0100",
         "message": "refactor!: build AwaitenRegistration through one constructor with flags (#512)"
+      },
+      {
+        "sha": "2bba457d6cbf830f439c5a7025f264a30c996d83",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:20:22 2026 \u002B0100",
+        "message": "feat: support the compiler of .NET SDK 9.0.300 and Visual Studio 2022 17.14 (#509)"
       }
     ],
     "labels": [
@@ -9695,7 +9718,8 @@ window.BENCHMARK_DATA = {
       "ce5860f7",
       "5a0562b3",
       "fab631c7",
-      "61abcf34"
+      "61abcf34",
+      "2bba457d"
     ],
     "datasets": [
       {
@@ -10100,7 +10124,8 @@ window.BENCHMARK_DATA = {
           7.445011334759848,
           5.348189502954483,
           7.44222195148468,
-          6.239701775213082
+          6.239701775213082,
+          8.005678658684095
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10112,6 +10137,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10923,7 +10949,8 @@ window.BENCHMARK_DATA = {
           7.308570459485054,
           6.588062004248301,
           7.24819296172687,
-          5.276519713657243
+          5.276519713657243,
+          7.427522429823876
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10935,6 +10962,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11746,7 +11774,8 @@ window.BENCHMARK_DATA = {
           56.30088379383087,
           39.68611761927605,
           56.81058337688446,
-          31.079826491219656
+          31.079826491219656,
+          56.32291670356478
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12129,6 +12158,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -12565,7 +12595,8 @@ window.BENCHMARK_DATA = {
           9.735474066932996,
           8.194219213724136,
           9.480871869126956,
-          8.749180429180463
+          8.749180429180463,
+          9.848793291797241
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -12577,6 +12608,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -13380,7 +13412,8 @@ window.BENCHMARK_DATA = {
           14.641000173489253,
           8.706539980570476,
           14.670367970069249,
-          9.182369956374169
+          9.182369956374169,
+          14.157772802313168
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -13392,6 +13425,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -16194,6 +16228,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:15:33 2026 \u002B0100",
         "message": "refactor!: build AwaitenRegistration through one constructor with flags (#512)"
+      },
+      {
+        "sha": "2bba457d6cbf830f439c5a7025f264a30c996d83",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:20:22 2026 \u002B0100",
+        "message": "feat: support the compiler of .NET SDK 9.0.300 and Visual Studio 2022 17.14 (#509)"
       }
     ],
     "labels": [
@@ -16595,7 +16635,8 @@ window.BENCHMARK_DATA = {
       "ce5860f7",
       "5a0562b3",
       "fab631c7",
-      "61abcf34"
+      "61abcf34",
+      "2bba457d"
     ],
     "datasets": [
       {
@@ -17000,7 +17041,8 @@ window.BENCHMARK_DATA = {
           14.896712745938983,
           15.0089273472627,
           11.933819204568863,
-          18.0517842511336
+          18.0517842511336,
+          27.272967691932404
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17272,6 +17314,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -17823,7 +17866,8 @@ window.BENCHMARK_DATA = {
           1221.1403367996215,
           1154.1315132141112,
           801.5707593282063,
-          1263.3274037679037
+          1263.3274037679037,
+          1688.3627035958427
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17835,6 +17879,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -18646,7 +18691,8 @@ window.BENCHMARK_DATA = {
           25271.337654622395,
           24622.409803118026,
           17355.60160929362,
-          16342.149985177177
+          16342.149985177177,
+          21206.804817708333
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19056,7 +19102,8 @@ window.BENCHMARK_DATA = {
           27913,
           27913,
           27913,
-          27912
+          27912,
+          27911
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19465,7 +19512,8 @@ window.BENCHMARK_DATA = {
           537.1949390683856,
           534.3167979167058,
           398.5141003926595,
-          562.7466967264811
+          562.7466967264811,
+          746.9684194156101
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -19868,6 +19916,7 @@ window.BENCHMARK_DATA = {
           1520,
           1464,
           1520,
+          1464,
           1464,
           1464,
           1464,
@@ -20280,7 +20329,8 @@ window.BENCHMARK_DATA = {
           9075.41427905743,
           8738.42940412249,
           6742.801390075683,
-          9058.105674743652
+          9058.105674743652,
+          12178.17383219401
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -20685,6 +20735,7 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24761,
+          24760,
           24760,
           24760
         ],
@@ -23094,6 +23145,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:15:33 2026 \u002B0100",
         "message": "refactor!: build AwaitenRegistration through one constructor with flags (#512)"
+      },
+      {
+        "sha": "2bba457d6cbf830f439c5a7025f264a30c996d83",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:20:22 2026 \u002B0100",
+        "message": "feat: support the compiler of .NET SDK 9.0.300 and Visual Studio 2022 17.14 (#509)"
       }
     ],
     "labels": [
@@ -23495,7 +23552,8 @@ window.BENCHMARK_DATA = {
       "ce5860f7",
       "5a0562b3",
       "fab631c7",
-      "61abcf34"
+      "61abcf34",
+      "2bba457d"
     ],
     "datasets": [
       {
@@ -23900,7 +23958,8 @@ window.BENCHMARK_DATA = {
           110.9481268610273,
           110.14032567464389,
           85.7111025406764,
-          198.78654405048914
+          198.78654405048914,
+          352.1647529602051
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -24172,6 +24231,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -24723,7 +24783,8 @@ window.BENCHMARK_DATA = {
           12118.344927106586,
           10634.181939697266,
           7716.871832711356,
-          11125.178666178386
+          11125.178666178386,
+          14750.950470987957
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24735,6 +24796,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -25546,7 +25608,8 @@ window.BENCHMARK_DATA = {
           638428.4697916667,
           616464.6356026785,
           426883.54950420675,
-          394883.96714564733
+          394883.96714564733,
+          501384.72105189733
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25956,7 +26019,8 @@ window.BENCHMARK_DATA = {
           679223,
           660069,
           658868,
-          680670
+          680670,
+          680469
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26365,7 +26429,8 @@ window.BENCHMARK_DATA = {
           38569.469220842635,
           37301.64627278646,
           26377.117817470007,
-          35340.92271205357
+          35340.92271205357,
+          46010.57710618239
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26771,7 +26836,8 @@ window.BENCHMARK_DATA = {
           74683,
           74334,
           74327,
-          73607
+          73607,
+          74671
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -27180,7 +27246,8 @@ window.BENCHMARK_DATA = {
           308349.5973307292,
           264541.1586425781,
           203681.65006510416,
-          249756.53448016828
+          249756.53448016828,
+          340419.5687825521
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -27586,7 +27653,8 @@ window.BENCHMARK_DATA = {
           573136,
           573076,
           572992,
-          571209
+          571209,
+          571193
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -29970,6 +30038,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:15:33 2026 \u002B0100",
         "message": "refactor!: build AwaitenRegistration through one constructor with flags (#512)"
+      },
+      {
+        "sha": "2bba457d6cbf830f439c5a7025f264a30c996d83",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:20:22 2026 \u002B0100",
+        "message": "feat: support the compiler of .NET SDK 9.0.300 and Visual Studio 2022 17.14 (#509)"
       }
     ],
     "labels": [
@@ -30367,7 +30441,8 @@ window.BENCHMARK_DATA = {
       "ce5860f7",
       "5a0562b3",
       "fab631c7",
-      "61abcf34"
+      "61abcf34",
+      "2bba457d"
     ],
     "datasets": [
       {
@@ -30768,7 +30843,8 @@ window.BENCHMARK_DATA = {
           252.11513948440552,
           223.78107862472535,
           267.79472630818685,
-          242.46711029325212
+          242.46711029325212,
+          434.58848231633505
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -30803,6 +30879,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -31583,7 +31660,8 @@ window.BENCHMARK_DATA = {
           594.2766182763236,
           512.0077698389689,
           624.366297517504,
-          534.6905027389527
+          534.6905027389527,
+          604.6606118520101
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -31595,6 +31673,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -32398,7 +32477,8 @@ window.BENCHMARK_DATA = {
           4488.721785227458,
           2779.414085642497,
           4551.605820719401,
-          2978.2455693562824
+          2978.2455693562824,
+          4470.3685546875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -32777,6 +32857,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -33213,7 +33294,8 @@ window.BENCHMARK_DATA = {
           421.5724713961283,
           356.1978763580322,
           427.1459584236145,
-          356.6977400779724
+          356.6977400779724,
+          405.48829355239866
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -33586,6 +33668,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -34028,7 +34111,8 @@ window.BENCHMARK_DATA = {
           698.292254961454,
           553.4914440155029,
           758.2156116485596,
-          615.4278379849026
+          615.4278379849026,
+          730.0540178934733
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -34040,6 +34124,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
