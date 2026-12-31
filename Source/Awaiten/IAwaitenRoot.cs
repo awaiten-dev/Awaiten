@@ -17,8 +17,8 @@ namespace Awaiten;
 ///     what it expects from an external provider, without reflection. The
 ///     <c>Awaiten.Extensions.DependencyInjection</c> companion uses it to project the container into a
 ///     Microsoft.Extensions.DependencyInjection service collection and to wire the container's external
-///     dependencies to the host's provider. The generator implements this interface, so it may gain members as the
-///     container learns to advertise more about itself. Consume it; do not implement it.
+///     dependencies to the host's provider. The generator implements this interface, so its members do not change within
+///     a major version. A new capability arrives as an additional interface that a caller tests for with <c>is</c>.
 /// </remarks>
 public interface IAwaitenRoot : IAwaitenScope, IAwaitenExternalResolverHost
 {
