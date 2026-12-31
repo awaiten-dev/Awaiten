@@ -179,6 +179,7 @@ partial class AwaitenGenerator
 			.Where(group => kept.ContainsKey(group.Key) && group.Select(registration => (registration.ImplementationType, registration.ProductionMember)).Distinct().Count() > 1)
 			.Select(group => group.Key));
 		HashSet<ServiceKey> found = new();
+		HashSet<ServiceKey> met = new();
 
 		for (int index = result.Count - 1; index >= 0; index--)
 		{
@@ -193,6 +194,7 @@ partial class AwaitenGenerator
 			if (!ownImports.Contains(registration.ServiceType) && kept.ContainsKey(serviceKey) && !several.Contains(serviceKey))
 			{
 				found.Add(serviceKey);
+				met.Add(serviceKey);
 				// Kept for the replacement's [Inherited] parameter under a key nothing else names; the replacement
 				// decides startup, so its Eager and EagerWhen go.
 				result[index] = registration with { Key = InheritedKey(effectiveKey), WhenInjectedInto = null, Eager = false, EagerWhen = null, };
@@ -200,6 +202,17 @@ partial class AwaitenGenerator
 			else if (ownImports.Contains(registration.ServiceType) || replaced.Contains(serviceKey))
 			{
 				result.RemoveAt(index);
+				met.Add(serviceKey);
+			}
+		}
+
+		for (int index = 0; index < result.Count; index++)
+		{
+			RawRegistration registration = result[index];
+			if (registration is { Origin: null, Weak: false, IsScan: false, }
+			    && met.Contains(new ServiceKey(registration.ServiceType, EffectiveKey(registration.Key, registration.WhenInjectedInto))))
+			{
+				result[index] = registration with { ReplacesInherited = true, };
 			}
 		}
 

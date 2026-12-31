@@ -115,6 +115,30 @@ public partial class InheritedRegistrationTests
 		private static IStore Inner(IStore store) => ((LoggingStore)store).Inner;
 	}
 
+	public class ConcreteServices
+	{
+		[Test]
+		public async Task WithoutADouble_TheFactoryReturnsTheInstanceTheBaseConstructs()
+		{
+			await using TestGrinderShop.Root shop = new(new SettingsResolver(new GrinderSettings()));
+
+			Grinder grinder = shop.Resolve<Grinder>();
+
+			await That(shop.Resolve<IGrinder>()).IsSameAs(grinder)
+				.Because("the kept registration still shares its instance with the other services of the implementation");
+		}
+
+		[Test]
+		public async Task WithADouble_TheOtherServicesStayOnTheProductionInstance()
+		{
+			Grinder fake = new();
+			await using TestGrinderShop.Root shop = new(new SettingsResolver(new GrinderSettings { Grinder = fake, }));
+
+			await That(shop.Resolve<Grinder>()).IsSameAs(fake);
+			await That(shop.Resolve<IGrinder>()).IsNotSameAs(fake);
+		}
+	}
+
 	public class Disposal
 	{
 		[Test]
@@ -530,6 +554,15 @@ public partial class InheritedRegistrationTests
 		public IHookStore? Store { get; init; }
 	}
 
+	public interface IGrinder;
+
+	public sealed class Grinder : IGrinder;
+
+	public sealed class GrinderSettings
+	{
+		public Grinder? Grinder { get; init; }
+	}
+
 	private sealed class SettingsResolver(object settings) : IExternalResolver
 	{
 		public bool TryResolve(Type serviceType, object? key, [NotNullWhen(true)] out object? instance)
@@ -537,6 +570,19 @@ public partial class InheritedRegistrationTests
 			instance = serviceType == settings.GetType() ? settings : null;
 			return instance is not null;
 		}
+	}
+
+	[Container]
+	[Singleton<Grinder>]
+	[Singleton<Grinder, IGrinder>]
+	public static partial class GrinderShop;
+
+	[Container(Extends = typeof(GrinderShop))]
+	[ImportService<GrinderSettings>]
+	[Singleton<Grinder>(Factory = nameof(Create))]
+	public static partial class TestGrinderShop
+	{
+		private static Grinder Create(GrinderSettings settings, [Inherited] Func<Grinder> production) => settings.Grinder ?? production();
 	}
 
 	[Container]

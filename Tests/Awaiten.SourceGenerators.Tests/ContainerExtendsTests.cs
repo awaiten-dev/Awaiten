@@ -249,6 +249,67 @@ public class ContainerExtendsTests
 		}
 
 		[Test]
+		public async Task AFactoryReplacingAConcreteService_RaisesNoCollisionWithItsOtherServices()
+		{
+			GeneratorResult result = Generator.Run("""
+			                                       using Awaiten;
+
+			                                       namespace MyCode;
+
+			                                       public interface IClock { }
+			                                       public sealed class SystemClock : IClock { }
+
+			                                       [Container]
+			                                       [Singleton<SystemClock>]
+			                                       [Singleton<SystemClock, IClock>]
+			                                       public static partial class Shop
+			                                       {
+			                                       }
+
+			                                       [Container(Extends = typeof(Shop))]
+			                                       [Singleton<SystemClock>(Factory = nameof(CreateClock))]
+			                                       public static partial class TestShop
+			                                       {
+			                                           private static SystemClock CreateClock() => new();
+			                                       }
+			                                       """);
+
+			await That(result.Diagnostics).IsEmpty()
+				.Because("IClock stays on the production clock, which the base constructs, so the factory is no second way to produce it (AWT111)");
+		}
+
+		[Test]
+		public async Task AFactoryReplacingAService_StillConflictsWithAConstructorOfTheContainerItself()
+		{
+			GeneratorResult result = Generator.Run("""
+			                                       using Awaiten;
+
+			                                       namespace MyCode;
+
+			                                       public interface IClock { }
+			                                       public sealed class SystemClock : IClock { }
+
+			                                       [Container]
+			                                       [Singleton<SystemClock>]
+			                                       public static partial class Shop
+			                                       {
+			                                       }
+
+			                                       [Container(Extends = typeof(Shop))]
+			                                       [Singleton<SystemClock>(Factory = nameof(CreateClock))]
+			                                       [Singleton<SystemClock, IClock>]
+			                                       public static partial class TestShop
+			                                       {
+			                                           private static SystemClock CreateClock() => new();
+			                                       }
+			                                       """);
+
+			await That(result.Diagnostics).HasCount(1);
+			await That(result.Diagnostics[0]).Contains("AWT111")
+				.Because("both registrations of the extending container name the clock, so they must produce it the same way");
+		}
+
+		[Test]
 		public async Task ARegistrationAndAnImportServiceReplaceEachOther()
 		{
 			GeneratorResult result = Generator.Run("""
