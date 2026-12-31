@@ -37,6 +37,9 @@ updates:
         versions: [">= 11"]
       - dependency-name: "Microsoft.Extensions.Hosting*"
         versions: [">= 11"]
+      # Keep it on the line of Microsoft.Extensions 10; version 11 no longer supports .NET 8.
+      - dependency-name: "Microsoft.Bcl.AsyncInterfaces"
+        versions: [">= 11"]
 
   - package-ecosystem: "npm"
     directory: "/Docs/site"
