@@ -2382,6 +2382,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:02:12 2026 \u002B0100",
         "message": "feat: stamp generated module metadata with a format version (#508)"
+      },
+      {
+        "sha": "fab631c73d7787596cc2b046353afa24c5c7b518",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:38 2026 \u002B0100",
+        "message": "refactor!: rename [ImportServices] to [ImportUnregisteredServices] (#511)"
       }
     ],
     "labels": [
@@ -2781,7 +2787,8 @@ window.BENCHMARK_DATA = {
       "932762ca",
       "c93924a6",
       "ce5860f7",
-      "5a0562b3"
+      "5a0562b3",
+      "fab631c7"
     ],
     "datasets": [
       {
@@ -3184,7 +3191,8 @@ window.BENCHMARK_DATA = {
           5.113753830393155,
           4.634064030188781,
           6.455254810055097,
-          4.8281813899676
+          4.8281813899676,
+          6.741715384523074
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3196,6 +3204,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4003,7 +4012,8 @@ window.BENCHMARK_DATA = {
           4.9693613171577455,
           6.525967223303659,
           7.347171847025553,
-          6.8872345924377445
+          6.8872345924377445,
+          7.364631479978561
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4015,6 +4025,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4822,7 +4833,8 @@ window.BENCHMARK_DATA = {
           29.35362435976664,
           39.96789387294224,
           56.4731199328716,
-          43.32266664505005
+          43.32266664505005,
+          56.74776975597654
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5205,6 +5217,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5637,7 +5650,8 @@ window.BENCHMARK_DATA = {
           8.89098124106725,
           9.271161620433514,
           9.843298541506131,
-          8.463559292829954
+          8.463559292829954,
+          9.492953254708222
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5649,6 +5663,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6448,7 +6463,8 @@ window.BENCHMARK_DATA = {
           9.312506485978762,
           9.209992555471567,
           10.98134816189607,
-          9.28016487721886
+          9.28016487721886,
+          11.220432934852747
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6460,6 +6476,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9248,6 +9265,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:02:12 2026 \u002B0100",
         "message": "feat: stamp generated module metadata with a format version (#508)"
+      },
+      {
+        "sha": "fab631c73d7787596cc2b046353afa24c5c7b518",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:38 2026 \u002B0100",
+        "message": "refactor!: rename [ImportServices] to [ImportUnregisteredServices] (#511)"
       }
     ],
     "labels": [
@@ -9647,7 +9670,8 @@ window.BENCHMARK_DATA = {
       "932762ca",
       "c93924a6",
       "ce5860f7",
-      "5a0562b3"
+      "5a0562b3",
+      "fab631c7"
     ],
     "datasets": [
       {
@@ -10050,7 +10074,8 @@ window.BENCHMARK_DATA = {
           6.252264739076296,
           5.377855421258853,
           7.445011334759848,
-          5.348189502954483
+          5.348189502954483,
+          7.44222195148468
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10062,6 +10087,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10869,7 +10895,8 @@ window.BENCHMARK_DATA = {
           4.965977855523428,
           6.497885516711643,
           7.308570459485054,
-          6.588062004248301
+          6.588062004248301,
+          7.24819296172687
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10881,6 +10908,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11688,7 +11716,8 @@ window.BENCHMARK_DATA = {
           29.074633681774138,
           39.75848947252546,
           56.30088379383087,
-          39.68611761927605
+          39.68611761927605,
+          56.81058337688446
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12071,6 +12100,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -12503,7 +12533,8 @@ window.BENCHMARK_DATA = {
           8.77682671546936,
           10.740208849310875,
           9.735474066932996,
-          8.194219213724136
+          8.194219213724136,
+          9.480871869126956
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -12515,6 +12546,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -13314,7 +13346,8 @@ window.BENCHMARK_DATA = {
           9.397080291310946,
           8.24978796499116,
           14.641000173489253,
-          8.706539980570476
+          8.706539980570476,
+          14.670367970069249
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -13326,6 +13359,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -16114,6 +16148,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:02:12 2026 \u002B0100",
         "message": "feat: stamp generated module metadata with a format version (#508)"
+      },
+      {
+        "sha": "fab631c73d7787596cc2b046353afa24c5c7b518",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:38 2026 \u002B0100",
+        "message": "refactor!: rename [ImportServices] to [ImportUnregisteredServices] (#511)"
       }
     ],
     "labels": [
@@ -16513,7 +16553,8 @@ window.BENCHMARK_DATA = {
       "932762ca",
       "c93924a6",
       "ce5860f7",
-      "5a0562b3"
+      "5a0562b3",
+      "fab631c7"
     ],
     "datasets": [
       {
@@ -16916,7 +16957,8 @@ window.BENCHMARK_DATA = {
           19.525634638468425,
           18.283422935009003,
           14.896712745938983,
-          15.0089273472627
+          15.0089273472627,
+          11.933819204568863
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17188,6 +17230,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -17735,7 +17778,8 @@ window.BENCHMARK_DATA = {
           1503.8512080510457,
           1487.970353571574,
           1221.1403367996215,
-          1154.1315132141112
+          1154.1315132141112,
+          801.5707593282063
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17747,6 +17791,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -18554,7 +18599,8 @@ window.BENCHMARK_DATA = {
           28139.841446940103,
           27840.530851236977,
           25271.337654622395,
-          24622.409803118026
+          24622.409803118026,
+          17355.60160929362
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18961,6 +19007,7 @@ window.BENCHMARK_DATA = {
           27909,
           27920,
           27920,
+          27913,
           27913,
           27913
         ],
@@ -19369,7 +19416,8 @@ window.BENCHMARK_DATA = {
           803.5582532246907,
           722.0209836959839,
           537.1949390683856,
-          534.3167979167058
+          534.3167979167058,
+          398.5141003926595
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -19772,6 +19820,7 @@ window.BENCHMARK_DATA = {
           1520,
           1464,
           1520,
+          1464,
           1464,
           1464
         ],
@@ -20180,7 +20229,8 @@ window.BENCHMARK_DATA = {
           12203.483773803711,
           11140.602219645183,
           9075.41427905743,
-          8738.42940412249
+          8738.42940412249,
+          6742.801390075683
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -20584,7 +20634,8 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24760,
-          24761
+          24761,
+          24760
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -22980,6 +23031,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:02:12 2026 \u002B0100",
         "message": "feat: stamp generated module metadata with a format version (#508)"
+      },
+      {
+        "sha": "fab631c73d7787596cc2b046353afa24c5c7b518",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:38 2026 \u002B0100",
+        "message": "refactor!: rename [ImportServices] to [ImportUnregisteredServices] (#511)"
       }
     ],
     "labels": [
@@ -23379,7 +23436,8 @@ window.BENCHMARK_DATA = {
       "932762ca",
       "c93924a6",
       "ce5860f7",
-      "5a0562b3"
+      "5a0562b3",
+      "fab631c7"
     ],
     "datasets": [
       {
@@ -23782,7 +23840,8 @@ window.BENCHMARK_DATA = {
           195.24551504453024,
           164.22099860509238,
           110.9481268610273,
-          110.14032567464389
+          110.14032567464389,
+          85.7111025406764
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -24054,6 +24113,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -24601,7 +24661,8 @@ window.BENCHMARK_DATA = {
           14624.851990919848,
           14360.446200561524,
           12118.344927106586,
-          10634.181939697266
+          10634.181939697266,
+          7716.871832711356
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24613,6 +24674,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -25420,7 +25482,8 @@ window.BENCHMARK_DATA = {
           710283.8180989583,
           711969.2399088541,
           638428.4697916667,
-          616464.6356026785
+          616464.6356026785,
+          426883.54950420675
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25828,7 +25891,8 @@ window.BENCHMARK_DATA = {
           679123,
           680759,
           679223,
-          660069
+          660069,
+          658868
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26235,7 +26299,8 @@ window.BENCHMARK_DATA = {
           51931.65666910807,
           47947.412959507536,
           38569.469220842635,
-          37301.64627278646
+          37301.64627278646,
+          26377.117817470007
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26639,7 +26704,8 @@ window.BENCHMARK_DATA = {
           74492,
           74536,
           74683,
-          74334
+          74334,
+          74327
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -27046,7 +27112,8 @@ window.BENCHMARK_DATA = {
           363386.2066894531,
           336560.04938616074,
           308349.5973307292,
-          264541.1586425781
+          264541.1586425781,
+          203681.65006510416
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -27450,7 +27517,8 @@ window.BENCHMARK_DATA = {
           573077,
           573075,
           573136,
-          573076
+          573076,
+          572992
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -29822,6 +29890,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:02:12 2026 \u002B0100",
         "message": "feat: stamp generated module metadata with a format version (#508)"
+      },
+      {
+        "sha": "fab631c73d7787596cc2b046353afa24c5c7b518",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:38 2026 \u002B0100",
+        "message": "refactor!: rename [ImportServices] to [ImportUnregisteredServices] (#511)"
       }
     ],
     "labels": [
@@ -30217,7 +30291,8 @@ window.BENCHMARK_DATA = {
       "932762ca",
       "c93924a6",
       "ce5860f7",
-      "5a0562b3"
+      "5a0562b3",
+      "fab631c7"
     ],
     "datasets": [
       {
@@ -30616,7 +30691,8 @@ window.BENCHMARK_DATA = {
           237.5757298787435,
           310.8379391670227,
           252.11513948440552,
-          223.78107862472535
+          223.78107862472535,
+          267.79472630818685
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -30651,6 +30727,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -31427,7 +31504,8 @@ window.BENCHMARK_DATA = {
           566.7207988592295,
           446.99331164360046,
           594.2766182763236,
-          512.0077698389689
+          512.0077698389689,
+          624.366297517504
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -31439,6 +31517,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -32238,7 +32317,8 @@ window.BENCHMARK_DATA = {
           2815.903964996338,
           3529.187957763672,
           4488.721785227458,
-          2779.414085642497
+          2779.414085642497,
+          4551.605820719401
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -32617,6 +32697,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -33049,7 +33130,8 @@ window.BENCHMARK_DATA = {
           362.4912923812866,
           344.25217905044553,
           421.5724713961283,
-          356.1978763580322
+          356.1978763580322,
+          427.1459584236145
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -33422,6 +33504,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -33860,7 +33943,8 @@ window.BENCHMARK_DATA = {
           562.5177364985149,
           549.47920190371,
           698.292254961454,
-          553.4914440155029
+          553.4914440155029,
+          758.2156116485596
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -33872,6 +33956,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
