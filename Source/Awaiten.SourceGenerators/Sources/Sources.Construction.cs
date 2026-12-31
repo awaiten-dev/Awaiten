@@ -312,6 +312,15 @@ internal static partial class Sources
 	private static bool IsKeptForInherited(InstanceModel instance)
 		=> instance.Services.AsArray() is { Length: > 0, } services && services.All(service => AwaitenGenerator.IsInheritedKey(service.Key));
 
+	/// <summary>
+	///     Whether no consumer can own <paramref name="instance" />, since a registration kept for <c>[Inherited]</c> builds
+	///     it: it serves only such parameters, or it is shared, so a consumer gets it only through a replacement. One built
+	///     per call that serves another service too may be built for the consumer that takes it through that service.
+	/// </summary>
+	private static bool BelongsToInherited(InstanceModel instance)
+		=> IsKeptForInherited(instance)
+		   || (instance is { Lifetime: not Lifetime.Transient, IsParameterized: false, } && instance.Services.AsArray().Any(service => AwaitenGenerator.IsInheritedKey(service.Key)));
+
 	/// <summary>Whether any instance <see cref="TakesInherited" />, so the <c>Scope</c> needs <c>__InheritedSlot</c>.</summary>
 	private static bool HasInheritedParameters(InstanceModel[] instances) => instances.Any(TakesInherited);
 

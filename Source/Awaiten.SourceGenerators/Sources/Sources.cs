@@ -115,8 +115,8 @@ internal static partial class Sources
 		/// <summary>Whether a factory takes an <c>[Inherited]</c> parameter, so the <c>Scope</c> needs <c>__InheritedSlot</c>.</summary>
 		public bool Inherited { get; } = HasInheritedParameters(Instances);
 
-		/// <summary>Whether a registration is kept for <c>[Inherited]</c>, so the <c>Scope</c> needs <c>__inheritedTracked</c>.</summary>
-		public bool KeptInherited { get; } = Instances.Any(IsKeptForInherited);
+		/// <summary>Whether an instance <see cref="BelongsToInherited" />, so the <c>Scope</c> needs <c>__inheritedTracked</c>.</summary>
+		public bool KeptInherited { get; } = Instances.Any(BelongsToInherited);
 	}
 
 	/// <summary>
