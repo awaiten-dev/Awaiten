@@ -53,8 +53,9 @@ partial class Build
 	/// </summary>
 	/// <remarks>
 	///     <c>global.json</c> runs <c>dotnet test</c> on the Microsoft.Testing.Platform, which takes the project
-	///     through <c>--project</c> and passes the TRX and coverage options on to the TUnit test application. The slow
-	///     tests of a project run in a separate leg after its regular tests.
+	///     through <c>--project</c> and passes the TRX options and, when <see cref="CollectCoverage" />, the coverage
+	///     options on to the TUnit test application. The slow tests of a project run in a separate leg after its
+	///     regular tests.
 	/// </remarks>
 	void RunUnitTests(Project[] projects)
 	{
@@ -81,12 +82,12 @@ partial class Build
 					(settings, testRun) => settings
 						.SetFramework(testRun.Framework)
 						.SetProcessAdditionalArguments(TestArguments(testRun.Project, testRun.Framework,
-							testRun.IsSlow))
+							testRun.IsSlow, CollectCoverage))
 				), completeOnFailure: true
 		);
 	}
 
-	static string[] TestArguments(Project project, string framework, bool isSlow)
+	static string[] TestArguments(Project project, string framework, bool isSlow, bool collectCoverage)
 	{
 		string name = isSlow
 			? $"{project.Name}_{framework}_Slow"
@@ -98,14 +99,17 @@ partial class Build
 			arguments.AddRange([$"--treenode-filter \"{SlowTestsFilter}\"", "--minimum-expected-tests 1",]);
 		}
 
-		arguments.AddRange(
-		[
-			"--report-trx",
-			$"--report-trx-filename {name}.trx",
-			"--coverage",
-			"--coverage-output-format cobertura",
-			$"--coverage-output {name}.cobertura.xml",
-		]);
+		arguments.AddRange(["--report-trx", $"--report-trx-filename {name}.trx",]);
+		if (collectCoverage)
+		{
+			arguments.AddRange(
+			[
+				"--coverage",
+				"--coverage-output-format cobertura",
+				$"--coverage-output {name}.cobertura.xml",
+			]);
+		}
+
 		return arguments.ToArray();
 	}
 }

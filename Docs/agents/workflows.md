@@ -58,7 +58,7 @@ Always run in Release and compare before and after on the same machine.
 | Target | What it does |
 |---|---|
 | `Compile` | Clean `Artifacts/` and `TestResults/`, restore, compute the version with GitVersion and build the solution. |
-| `UnitTests` | `dotnet test` for `Awaiten.Tests`, `Awaiten.Extensions.DependencyInjection.Tests`, `Awaiten.SourceGenerators.Tests` and `Awaiten.ExampleTests` per framework (net48 only on Windows), with `<project>_<framework>.trx` and `.cobertura.xml` in `TestResults/`, then the explicit `Slow` tests of the projects in `ProjectsWithSlowTests` in a separate leg (`<project>_<framework>_Slow`). |
+| `UnitTests` | `dotnet test` for `Awaiten.Tests`, `Awaiten.Extensions.DependencyInjection.Tests`, `Awaiten.SourceGenerators.Tests` and `Awaiten.ExampleTests` per framework (net48 only on Windows), with `<project>_<framework>.trx` (and `.cobertura.xml` when `CodeCoverage` is scheduled) in `TestResults/`, then the explicit `Slow` tests of the projects in `ProjectsWithSlowTests` in a separate leg (`<project>_<framework>_Slow`). |
 | `CodeCoverage` | `UnitTests`, then ReportGenerator to the generic coverage report of SonarQube. |
 | `CodeAnalysis` | SonarCloud scan around `Compile` and `CodeCoverage` (needs `SONAR_TOKEN`). |
 | `ApiChecks` | Runs `Awaiten.Api.Tests`. |
@@ -72,7 +72,7 @@ Always run in Release and compare before and after on the same machine.
 
 ## CI workflows (`.github/workflows`)
 
-- `ci.yml` (pull requests to `main`): unit tests via `CodeCoverage` on Ubuntu, Windows and macOS, `ApiChecks` and `DocsTests`, the three benchmark classes, `AotTests` (Windows), a build of the docs site in `Docs/site`, SonarCloud (not for Dependabot or forks) and published test results.
+- `ci.yml` (pull requests to `main`): unit tests via `CodeCoverage` on Ubuntu and Windows and via `UnitTests` on macOS (without coverage, because the coverage profiler has crashed the test host there), `ApiChecks` and `DocsTests`, the three benchmark classes, `AotTests` (Windows), a build of the docs site in `Docs/site`, SonarCloud (not for Dependabot or forks) and published test results.
 - `ci-analysis.yml` (after `CI` completes): `BenchmarkComment` on the PR.
 - `build.yml` (push to `main`, `v*` tags, manual): the same jobs plus `Pack`, `PublishBenchmarkReport` on `main`, and on a tag `Push` to nuget.org (gated on the test, AOT, analysis and pack jobs), a GitHub release for non-prerelease tags and release comments on the linked issues and PRs. Actions are pinned to commit SHAs here.
 - `pages.yml` (after a successful `Build` on `main` or a `v*` tag, manual): `DocsData`, builds `Docs/site` and deploys it to GitHub Pages. After a tag it first waits until the release is listed on NuGet, because the install instructions show the latest version.
