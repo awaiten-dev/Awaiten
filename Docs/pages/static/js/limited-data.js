@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=8)": {
     "commits": [
       {
-        "sha": "6c6390926ec9bb1960163a2ccf76f865b41fb96a",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 08:41:47 2026 \u002B0100",
-        "message": "fix: resolve Sonar findings and the regex timeout in the tests (#451)"
-      },
-      {
         "sha": "8f6fc0110e691d915f092c70dd89f2db62fa8996",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 15 11:30:19 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:41:08 2026 \u002B0100",
         "message": "fix: keep the hooks of an instance when an extending container replaces the registration that names them (#504)"
+      },
+      {
+        "sha": "ce5860f7628fb74397bdb319fcebc616a57080d5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:00 2026 \u002B0100",
+        "message": "feat: accept closed types in the typeof forms of [Decorate] and [Composite] (#507)"
       }
     ],
     "labels": [
-      "6c639092",
       "8f6fc011",
       "1f2dd297",
       "dc3ec857",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "abe4b39c",
       "3d7a2112",
       "932762ca",
-      "c93924a6"
+      "c93924a6",
+      "ce5860f7"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          3.1309515833854675,
           3.2094251200556756,
           4.496221236884594,
           4.8665497452020645,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           6.6427088936169945,
           6.410094561321395,
           5.113753830393155,
-          4.634064030188781
+          4.634064030188781,
+          6.455254810055097
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          3.8676047133547917,
           4.491474976906409,
           7.093025511928967,
           6.562765183930214,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           6.977567662795384,
           6.813438800970713,
           4.9693613171577455,
-          6.525967223303659
+          6.525967223303659,
+          7.347171847025553
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,7 +609,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          55.290693807601926,
           56.73686396224158,
           85.39519882202148,
           83.25525436951564,
@@ -658,7 +657,8 @@ window.BENCHMARK_DATA = {
           36.79485116096643,
           35.36129492521286,
           29.35362435976664,
-          39.96789387294224
+          39.96789387294224,
+          56.4731199328716
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -695,7 +695,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
-          656,
+          24,
           24,
           24,
           24,
@@ -734,7 +734,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          4.885108144581318,
           4.944731956223647,
           6.525771235426267,
           6.958725513021151,
@@ -783,7 +782,8 @@ window.BENCHMARK_DATA = {
           10.577952746550242,
           9.369069663683574,
           8.89098124106725,
-          9.271161620433514
+          9.271161620433514,
+          9.843298541506131
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -859,7 +859,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          6.4760489123208185,
           5.953073079387347,
           8.219523332439936,
           8.225537696055003,
@@ -908,7 +907,8 @@ window.BENCHMARK_DATA = {
           11.62905735373497,
           11.5657161290829,
           9.312506485978762,
-          9.209992555471567
+          9.209992555471567,
+          10.98134816189607
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -985,12 +985,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=256)": {
     "commits": [
       {
-        "sha": "6c6390926ec9bb1960163a2ccf76f865b41fb96a",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 08:41:47 2026 \u002B0100",
-        "message": "fix: resolve Sonar findings and the regex timeout in the tests (#451)"
-      },
-      {
         "sha": "8f6fc0110e691d915f092c70dd89f2db62fa8996",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 15 11:30:19 2026 \u002B0100",
@@ -1283,10 +1277,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:41:08 2026 \u002B0100",
         "message": "fix: keep the hooks of an instance when an extending container replaces the registration that names them (#504)"
+      },
+      {
+        "sha": "ce5860f7628fb74397bdb319fcebc616a57080d5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:00 2026 \u002B0100",
+        "message": "feat: accept closed types in the typeof forms of [Decorate] and [Composite] (#507)"
       }
     ],
     "labels": [
-      "6c639092",
       "8f6fc011",
       "1f2dd297",
       "dc3ec857",
@@ -1335,14 +1334,14 @@ window.BENCHMARK_DATA = {
       "abe4b39c",
       "3d7a2112",
       "932762ca",
-      "c93924a6"
+      "c93924a6",
+      "ce5860f7"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          3.012202424498705,
           3.2518424868583677,
           5.779097292820612,
           5.133004271735747,
@@ -1391,7 +1390,8 @@ window.BENCHMARK_DATA = {
           7.096784649292628,
           7.120411221797649,
           6.252264739076296,
-          5.377855421258853
+          5.377855421258853,
+          7.445011334759848
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1467,7 +1467,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          3.849089041352272,
           3.882897440592448,
           6.769792049058846,
           6.5658314436674114,
@@ -1516,7 +1515,8 @@ window.BENCHMARK_DATA = {
           7.136464926600456,
           6.838261889417966,
           4.965977855523428,
-          6.497885516711643
+          6.497885516711643,
+          7.308570459485054
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1592,7 +1592,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          54.32514867385228,
           55.94136485031673,
           84.79647532304128,
           82.37858533859253,
@@ -1641,7 +1640,8 @@ window.BENCHMARK_DATA = {
           36.77066023647785,
           35.32965341210365,
           29.074633681774138,
-          39.75848947252546
+          39.75848947252546,
+          56.30088379383087
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -1678,7 +1678,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
-          656,
+          24,
           24,
           24,
           24,
@@ -1717,7 +1717,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          4.6546314691503845,
           4.525096282362938,
           6.420308065414429,
           7.134467657407125,
@@ -1766,7 +1765,8 @@ window.BENCHMARK_DATA = {
           10.556918098529179,
           9.388667022188505,
           8.77682671546936,
-          10.740208849310875
+          10.740208849310875,
+          9.735474066932996
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -1842,7 +1842,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          7.715936244527499,
           8.027398418386777,
           11.210276978520247,
           11.229386969254566,
@@ -1891,7 +1890,8 @@ window.BENCHMARK_DATA = {
           11.68953153292338,
           11.600201959793385,
           9.397080291310946,
-          8.24978796499116
+          8.24978796499116,
+          14.641000173489253
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -1968,12 +1968,6 @@ window.BENCHMARK_DATA = {
   "Build (Size=8)": {
     "commits": [
       {
-        "sha": "6c6390926ec9bb1960163a2ccf76f865b41fb96a",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 08:41:47 2026 \u002B0100",
-        "message": "fix: resolve Sonar findings and the regex timeout in the tests (#451)"
-      },
-      {
         "sha": "8f6fc0110e691d915f092c70dd89f2db62fa8996",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 15 11:30:19 2026 \u002B0100",
@@ -2266,10 +2260,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:41:08 2026 \u002B0100",
         "message": "fix: keep the hooks of an instance when an extending container replaces the registration that names them (#504)"
+      },
+      {
+        "sha": "ce5860f7628fb74397bdb319fcebc616a57080d5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:00 2026 \u002B0100",
+        "message": "feat: accept closed types in the typeof forms of [Decorate] and [Composite] (#507)"
       }
     ],
     "labels": [
-      "6c639092",
       "8f6fc011",
       "1f2dd297",
       "dc3ec857",
@@ -2318,14 +2317,14 @@ window.BENCHMARK_DATA = {
       "abe4b39c",
       "3d7a2112",
       "932762ca",
-      "c93924a6"
+      "c93924a6",
+      "ce5860f7"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          24.267798242966332,
           15.387274567570005,
           13.187077821365424,
           18.33202973008156,
@@ -2374,7 +2373,8 @@ window.BENCHMARK_DATA = {
           13.04479619661967,
           27.780620531241098,
           19.525634638468425,
-          18.283422935009003
+          18.283422935009003,
+          14.896712745938983
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2450,7 +2450,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          1695.9831771850586,
           1268.205707359314,
           905.0568009058635,
           1283.8252174377442,
@@ -2499,7 +2498,8 @@ window.BENCHMARK_DATA = {
           866.3866713841757,
           1667.2919709341866,
           1503.8512080510457,
-          1487.970353571574
+          1487.970353571574,
+          1221.1403367996215
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2575,7 +2575,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          30882.25197753906,
           26501.176461356026,
           18901.194083077567,
           19590.879669189453,
@@ -2624,7 +2623,8 @@ window.BENCHMARK_DATA = {
           17759.914816720146,
           21837.06241280692,
           28139.841446940103,
-          27840.530851236977
+          27840.530851236977,
+          25271.337654622395
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2636,7 +2636,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac memory",
         "unit": "b",
         "data": [
-          32482,
           32477,
           32478,
           32474,
@@ -2685,7 +2684,8 @@ window.BENCHMARK_DATA = {
           27913,
           27909,
           27920,
-          27920
+          27920,
+          27913
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2700,7 +2700,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          781.2806811650594,
           566.1717166900635,
           442.0327991417476,
           528.2075997034709,
@@ -2749,7 +2748,8 @@ window.BENCHMARK_DATA = {
           432.9996006011963,
           873.1988572438557,
           803.5582532246907,
-          722.0209836959839
+          722.0209836959839,
+          537.1949390683856
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -2761,7 +2761,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
-          1528,
           1528,
           1528,
           1528,
@@ -2810,7 +2809,8 @@ window.BENCHMARK_DATA = {
           1520,
           1520,
           1464,
-          1520
+          1520,
+          1464
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -2825,7 +2825,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          13596.654512532552,
           9249.794694010418,
           7086.59296299861,
           8623.416878836495,
@@ -2874,7 +2873,8 @@ window.BENCHMARK_DATA = {
           7565.786763117863,
           12547.66907610212,
           12203.483773803711,
-          11140.602219645183
+          11140.602219645183,
+          9075.41427905743
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -2887,7 +2887,6 @@ window.BENCHMARK_DATA = {
         "unit": "b",
         "data": [
           24761,
-          24761,
           24760,
           24760,
           24760,
@@ -2934,6 +2933,7 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24761,
+          24760,
           24760,
           24760
         ],
@@ -2950,12 +2950,6 @@ window.BENCHMARK_DATA = {
   },
   "Build (Size=256)": {
     "commits": [
-      {
-        "sha": "6c6390926ec9bb1960163a2ccf76f865b41fb96a",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 08:41:47 2026 \u002B0100",
-        "message": "fix: resolve Sonar findings and the regex timeout in the tests (#451)"
-      },
       {
         "sha": "8f6fc0110e691d915f092c70dd89f2db62fa8996",
         "author": "Valentin Breu\u00DF",
@@ -3249,10 +3243,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:41:08 2026 \u002B0100",
         "message": "fix: keep the hooks of an instance when an extending container replaces the registration that names them (#504)"
+      },
+      {
+        "sha": "ce5860f7628fb74397bdb319fcebc616a57080d5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:00 2026 \u002B0100",
+        "message": "feat: accept closed types in the typeof forms of [Decorate] and [Composite] (#507)"
       }
     ],
     "labels": [
-      "6c639092",
       "8f6fc011",
       "1f2dd297",
       "dc3ec857",
@@ -3301,14 +3300,14 @@ window.BENCHMARK_DATA = {
       "abe4b39c",
       "3d7a2112",
       "932762ca",
-      "c93924a6"
+      "c93924a6",
+      "ce5860f7"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          225.2023660024007,
           115.26911681890488,
           87.05249939646039,
           195.91406992503576,
@@ -3357,7 +3356,8 @@ window.BENCHMARK_DATA = {
           93.07440532048544,
           269.1869246482849,
           195.24551504453024,
-          164.22099860509238
+          164.22099860509238,
+          110.9481268610273
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3433,7 +3433,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          16643.872123209636,
           10583.517529078892,
           7792.027885437012,
           10767.154841831752,
@@ -3482,7 +3481,8 @@ window.BENCHMARK_DATA = {
           8102.202472141811,
           14541.913955688477,
           14624.851990919848,
-          14360.446200561524
+          14360.446200561524,
+          12118.344927106586
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3558,7 +3558,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          776785.7880208333,
           645570.0091471354,
           453261.9762995793,
           455469.7250600961,
@@ -3607,7 +3606,8 @@ window.BENCHMARK_DATA = {
           426725.04935128347,
           559730.1751302084,
           710283.8180989583,
-          711969.2399088541
+          711969.2399088541,
+          638428.4697916667
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3619,7 +3619,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac memory",
         "unit": "b",
         "data": [
-          741734,
           742570,
           736435,
           741067,
@@ -3668,7 +3667,8 @@ window.BENCHMARK_DATA = {
           675251,
           677253,
           679123,
-          680759
+          680759,
+          679223
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3683,7 +3683,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          45804.29245867048,
           34909.81332397461,
           24311.871470133465,
           31148.041365403395,
@@ -3732,7 +3731,8 @@ window.BENCHMARK_DATA = {
           25828.399629865373,
           49790.01657976423,
           51931.65666910807,
-          47947.412959507536
+          47947.412959507536,
+          38569.469220842635
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3744,7 +3744,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
-          80304,
           80972,
           79362,
           80292,
@@ -3793,7 +3792,8 @@ window.BENCHMARK_DATA = {
           72861,
           72859,
           74492,
-          74536
+          74536,
+          74683
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3808,7 +3808,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          385335.5640950521,
           266748.7948811849,
           206306.20056966145,
           256280.64750976564,
@@ -3857,7 +3856,8 @@ window.BENCHMARK_DATA = {
           228113.6188639323,
           378063.11689453124,
           363386.2066894531,
-          336560.04938616074
+          336560.04938616074,
+          308349.5973307292
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3869,7 +3869,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
-          573058,
           573025,
           572961,
           571221,
@@ -3918,7 +3917,8 @@ window.BENCHMARK_DATA = {
           573040,
           572232,
           573077,
-          573075
+          573075,
+          573136
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3933,12 +3933,6 @@ window.BENCHMARK_DATA = {
   },
   "Realistic": {
     "commits": [
-      {
-        "sha": "6c6390926ec9bb1960163a2ccf76f865b41fb96a",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 08:41:47 2026 \u002B0100",
-        "message": "fix: resolve Sonar findings and the regex timeout in the tests (#451)"
-      },
       {
         "sha": "8f6fc0110e691d915f092c70dd89f2db62fa8996",
         "author": "Valentin Breu\u00DF",
@@ -4232,10 +4226,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:41:08 2026 \u002B0100",
         "message": "fix: keep the hooks of an instance when an extending container replaces the registration that names them (#504)"
+      },
+      {
+        "sha": "ce5860f7628fb74397bdb319fcebc616a57080d5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:00 2026 \u002B0100",
+        "message": "feat: accept closed types in the typeof forms of [Decorate] and [Composite] (#507)"
       }
     ],
     "labels": [
-      "6c639092",
       "8f6fc011",
       "1f2dd297",
       "dc3ec857",
@@ -4284,14 +4283,14 @@ window.BENCHMARK_DATA = {
       "abe4b39c",
       "3d7a2112",
       "932762ca",
-      "c93924a6"
+      "c93924a6",
+      "ce5860f7"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          251.07527208328247,
           268.7091848373413,
           216.3019554535548,
           214.00994461377462,
@@ -4340,7 +4339,8 @@ window.BENCHMARK_DATA = {
           311.57937761942543,
           215.71645307540894,
           237.5757298787435,
-          310.8379391670227
+          310.8379391670227,
+          252.11513948440552
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -4416,7 +4416,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          563.6497727907621,
           628.1399805886405,
           460.0785423687526,
           458.0163222789764,
@@ -4465,7 +4464,8 @@ window.BENCHMARK_DATA = {
           684.710682800838,
           487.65742038091025,
           566.7207988592295,
-          446.99331164360046
+          446.99331164360046,
+          594.2766182763236
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -4541,7 +4541,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          4161.550901285807,
           6596.507446543375,
           4857.840915425619,
           4929.094286600749,
@@ -4590,7 +4589,8 @@ window.BENCHMARK_DATA = {
           3607.053878490741,
           3584.595659383138,
           2815.903964996338,
-          3529.187957763672
+          3529.187957763672,
+          4488.721785227458
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4627,7 +4627,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
-          10784,
+          5312,
           5312,
           5312,
           5312,
@@ -4666,7 +4666,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          360.19007431666057,
           422.04404945373534,
           332.94369614919026,
           343.6696006774902,
@@ -4715,7 +4714,8 @@ window.BENCHMARK_DATA = {
           478.9555324145726,
           357.0364482879639,
           362.4912923812866,
-          344.25217905044553
+          344.25217905044553,
+          421.5724713961283
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -4746,7 +4746,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
-          944,
+          936,
           936,
           936,
           936,
@@ -4791,7 +4791,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          560.2264629364014,
           712.1413963953654,
           546.4219949086507,
           536.8448115666707,
@@ -4840,7 +4839,8 @@ window.BENCHMARK_DATA = {
           778.0980480057852,
           553.5130688803537,
           562.5177364985149,
-          549.47920190371
+          549.47920190371,
+          698.292254961454
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
