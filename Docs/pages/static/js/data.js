@@ -2436,6 +2436,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 19:58:00 2026 \u002B0100",
         "message": "build: add package tags and drop the unused SourceLink version (#519)"
+      },
+      {
+        "sha": "319c04e80e9f1be0393dbc4721a599e70b511c03",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 20:00:49 2026 \u002B0100",
+        "message": "docs: correct the Factory docs of the generic lifetime attributes (#521)"
       }
     ],
     "labels": [
@@ -2844,7 +2850,8 @@ window.BENCHMARK_DATA = {
       "b151e3bf",
       "58e2f6c5",
       "a65fcb82",
-      "f0621b52"
+      "f0621b52",
+      "319c04e8"
     ],
     "datasets": [
       {
@@ -3256,7 +3263,8 @@ window.BENCHMARK_DATA = {
           6.4505282537295265,
           4.807132254999417,
           7.310173238699253,
-          6.441446412886892
+          6.441446412886892,
+          6.514771754542987
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3268,6 +3276,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4093,7 +4102,8 @@ window.BENCHMARK_DATA = {
           6.484237892287118,
           6.76570284047297,
           7.762206976967199,
-          7.4153075920684
+          7.4153075920684,
+          7.371806802352269
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4105,6 +4115,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4930,7 +4941,8 @@ window.BENCHMARK_DATA = {
           35.441401524203165,
           37.701440980801216,
           37.62540957927704,
-          66.22971397638321
+          66.22971397638321,
+          56.79927540676935
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5313,6 +5325,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5763,7 +5776,8 @@ window.BENCHMARK_DATA = {
           10.612121802568435,
           8.152740488258692,
           9.533736803134282,
-          10.154396562774975
+          10.154396562774975,
+          9.521070393232199
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5775,6 +5789,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6592,7 +6607,8 @@ window.BENCHMARK_DATA = {
           12.043120501438777,
           8.822256962458292,
           11.473327574630579,
-          10.701490553525778
+          10.701490553525778,
+          10.856444816176708
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6604,6 +6620,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9455,6 +9472,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 19:58:00 2026 \u002B0100",
         "message": "build: add package tags and drop the unused SourceLink version (#519)"
+      },
+      {
+        "sha": "319c04e80e9f1be0393dbc4721a599e70b511c03",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 20:00:49 2026 \u002B0100",
+        "message": "docs: correct the Factory docs of the generic lifetime attributes (#521)"
       }
     ],
     "labels": [
@@ -9863,7 +9886,8 @@ window.BENCHMARK_DATA = {
       "b151e3bf",
       "58e2f6c5",
       "a65fcb82",
-      "f0621b52"
+      "f0621b52",
+      "319c04e8"
     ],
     "datasets": [
       {
@@ -10275,7 +10299,8 @@ window.BENCHMARK_DATA = {
           6.771921581029892,
           5.132161259651184,
           6.509214769516673,
-          7.415095650724003
+          7.415095650724003,
+          7.7669747104247415
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10287,6 +10312,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11112,7 +11138,8 @@ window.BENCHMARK_DATA = {
           6.461570643461668,
           6.453669658074012,
           7.666679009795189,
-          7.28571259478728
+          7.28571259478728,
+          7.380940974752108
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11124,6 +11151,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11949,7 +11977,8 @@ window.BENCHMARK_DATA = {
           35.63721073099545,
           37.33155925915791,
           44.44109760522842,
-          66.26729449204036
+          66.26729449204036,
+          56.113197835286456
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12332,6 +12361,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -12782,7 +12812,8 @@ window.BENCHMARK_DATA = {
           10.090626377325792,
           8.24284504254659,
           9.354665767153104,
-          9.883425479488713
+          9.883425479488713,
+          9.495890853802363
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -12794,6 +12825,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -13611,7 +13643,8 @@ window.BENCHMARK_DATA = {
           12.173381788390023,
           8.523671873410542,
           14.02092228256739,
-          14.20932346979777
+          14.20932346979777,
+          14.104279315471649
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -13623,6 +13656,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -16474,6 +16508,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 19:58:00 2026 \u002B0100",
         "message": "build: add package tags and drop the unused SourceLink version (#519)"
+      },
+      {
+        "sha": "319c04e80e9f1be0393dbc4721a599e70b511c03",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 20:00:49 2026 \u002B0100",
+        "message": "docs: correct the Factory docs of the generic lifetime attributes (#521)"
       }
     ],
     "labels": [
@@ -16882,7 +16922,8 @@ window.BENCHMARK_DATA = {
       "b151e3bf",
       "58e2f6c5",
       "a65fcb82",
-      "f0621b52"
+      "f0621b52",
+      "319c04e8"
     ],
     "datasets": [
       {
@@ -17294,7 +17335,8 @@ window.BENCHMARK_DATA = {
           18.555257586496218,
           15.528456873127393,
           20.091666555404665,
-          22.225078703959785
+          22.225078703959785,
+          22.267319093147915
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17566,6 +17608,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -18131,7 +18174,8 @@ window.BENCHMARK_DATA = {
           1441.5773148854573,
           1113.3169725963048,
           1477.0578038533529,
-          1604.1647658030192
+          1604.1647658030192,
+          1567.271403948466
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18143,6 +18187,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -18968,7 +19013,8 @@ window.BENCHMARK_DATA = {
           27391.33345249721,
           16004.640720621745,
           28438.56126185826,
-          28393.340436662947
+          28393.340436662947,
+          28583.048941476005
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19384,6 +19430,7 @@ window.BENCHMARK_DATA = {
           27913,
           27920,
           27908,
+          27920,
           27920,
           27920
         ],
@@ -19801,7 +19848,8 @@ window.BENCHMARK_DATA = {
           783.5578853743417,
           558.9901230885432,
           727.7895124299185,
-          822.8211788449969
+          822.8211788449969,
+          844.5851193110149
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -20204,6 +20252,7 @@ window.BENCHMARK_DATA = {
           1520,
           1464,
           1520,
+          1464,
           1464,
           1464,
           1464,
@@ -20630,7 +20679,8 @@ window.BENCHMARK_DATA = {
           11811.393373929537,
           9106.559719848632,
           11787.302727254231,
-          12001.52349308559
+          12001.52349308559,
+          12747.337673950195
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -21043,7 +21093,8 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24760,
-          24760
+          24760,
+          24761
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -23493,6 +23544,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 19:58:00 2026 \u002B0100",
         "message": "build: add package tags and drop the unused SourceLink version (#519)"
+      },
+      {
+        "sha": "319c04e80e9f1be0393dbc4721a599e70b511c03",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 20:00:49 2026 \u002B0100",
+        "message": "docs: correct the Factory docs of the generic lifetime attributes (#521)"
       }
     ],
     "labels": [
@@ -23901,7 +23958,8 @@ window.BENCHMARK_DATA = {
       "b151e3bf",
       "58e2f6c5",
       "a65fcb82",
-      "f0621b52"
+      "f0621b52",
+      "319c04e8"
     ],
     "datasets": [
       {
@@ -24313,7 +24371,8 @@ window.BENCHMARK_DATA = {
           174.89875498839788,
           175.75346767107646,
           172.40876432565543,
-          180.32968488761358
+          180.32968488761358,
+          211.78849513190133
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -24585,6 +24644,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -25150,7 +25210,8 @@ window.BENCHMARK_DATA = {
           14921.131205240885,
           9367.276771036784,
           14430.831364440917,
-          14780.83748626709
+          14780.83748626709,
+          16103.97798055013
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -25162,6 +25223,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -25987,7 +26049,8 @@ window.BENCHMARK_DATA = {
           705027.4402901785,
           378386.49668666295,
           707083.0033854167,
-          730746.2591145834
+          730746.2591145834,
+          706418.0583147322
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26404,7 +26467,8 @@ window.BENCHMARK_DATA = {
           680020,
           661081,
           675367,
-          678693
+          678693,
+          659249
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26820,7 +26884,8 @@ window.BENCHMARK_DATA = {
           50977.386826735274,
           34534.92641194662,
           48158.32973632812,
-          57121.01502685547
+          57121.01502685547,
+          53764.450884137834
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -27233,7 +27298,8 @@ window.BENCHMARK_DATA = {
           73609,
           74709,
           74005,
-          72964
+          72964,
+          74720
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -27649,7 +27715,8 @@ window.BENCHMARK_DATA = {
           358981.969921875,
           260893.8566080729,
           347205.15120442706,
-          364067.9998697917
+          364067.9998697917,
+          377955.6141075721
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -28062,7 +28129,8 @@ window.BENCHMARK_DATA = {
           573155,
           571194,
           573059,
-          573073
+          573073,
+          572978
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -30488,6 +30556,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 19:58:00 2026 \u002B0100",
         "message": "build: add package tags and drop the unused SourceLink version (#519)"
+      },
+      {
+        "sha": "319c04e80e9f1be0393dbc4721a599e70b511c03",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 20:00:49 2026 \u002B0100",
+        "message": "docs: correct the Factory docs of the generic lifetime attributes (#521)"
       }
     ],
     "labels": [
@@ -30892,7 +30966,8 @@ window.BENCHMARK_DATA = {
       "b151e3bf",
       "58e2f6c5",
       "a65fcb82",
-      "f0621b52"
+      "f0621b52",
+      "319c04e8"
     ],
     "datasets": [
       {
@@ -31300,7 +31375,8 @@ window.BENCHMARK_DATA = {
           296.67390133539834,
           223.6107135931651,
           212.32536764328296,
-          255.56617401440937
+          255.56617401440937,
+          272.47687567983354
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -31335,6 +31411,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -32129,7 +32206,8 @@ window.BENCHMARK_DATA = {
           706.3635314061091,
           538.7369211832682,
           467.62956104278567,
-          585.4790571757725
+          585.4790571757725,
+          576.2619097783015
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -32141,6 +32219,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -32958,7 +33037,8 @@ window.BENCHMARK_DATA = {
           4099.636100769043,
           3166.460263824463,
           3409.6681427001954,
-          4610.229042561849
+          4610.229042561849,
+          4403.418847910563
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -33337,6 +33417,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -33787,7 +33868,8 @@ window.BENCHMARK_DATA = {
           443.1259638150533,
           346.8643586794535,
           358.56077632904055,
-          417.51809113820394
+          417.51809113820394,
+          415.75486380259196
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -34160,6 +34242,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -34616,7 +34699,8 @@ window.BENCHMARK_DATA = {
           773.4749411265055,
           531.3349238713582,
           540.0212707519531,
-          729.0282971700033
+          729.0282971700033,
+          772.445739882333
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -34628,6 +34712,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
