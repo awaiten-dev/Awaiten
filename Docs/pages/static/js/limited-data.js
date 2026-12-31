@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=8)": {
     "commits": [
       {
-        "sha": "a3e031046ad0cb2619b42ee028b86304c1d9c6bb",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 12:43:28 2026 \u002B0100",
-        "message": "docs: let readers apply the fix of a diagnostic in place (#458)"
-      },
-      {
         "sha": "01d88b94a44bc85bf15c346c60e25336bf2f0d21",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 15 13:54:28 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:15:33 2026 \u002B0100",
         "message": "refactor!: build AwaitenRegistration through one constructor with flags (#512)"
+      },
+      {
+        "sha": "2bba457d6cbf830f439c5a7025f264a30c996d83",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:20:22 2026 \u002B0100",
+        "message": "feat: support the compiler of .NET SDK 9.0.300 and Visual Studio 2022 17.14 (#509)"
       }
     ],
     "labels": [
-      "a3e03104",
       "01d88b94",
       "7f28496a",
       "b2989a3f",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "ce5860f7",
       "5a0562b3",
       "fab631c7",
-      "61abcf34"
+      "61abcf34",
+      "2bba457d"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          4.607786413530508,
           6.093704267271927,
           6.45959644416968,
           5.493897254977908,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           6.455254810055097,
           4.8281813899676,
           6.741715384523074,
-          5.25886531067746
+          5.25886531067746,
+          6.414552406622813
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          6.70681179372164,
           7.420413282513619,
           7.381175364057223,
           7.676724751408283,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           7.347171847025553,
           6.8872345924377445,
           7.364631479978561,
-          5.012651556304523
+          5.012651556304523,
+          7.420545619513307
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,7 +609,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          111.45567421913147,
           114.69360857350486,
           116.61729702949523,
           153.60318970680237,
@@ -658,7 +657,8 @@ window.BENCHMARK_DATA = {
           56.4731199328716,
           43.32266664505005,
           56.74776975597654,
-          30.909750970204673
+          30.909750970204673,
+          55.8587770819664
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -691,7 +691,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
-          656,
+          24,
           24,
           24,
           24,
@@ -734,7 +734,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          6.852937843402227,
           8.79134801030159,
           8.560977884133656,
           7.058628069857757,
@@ -783,7 +782,8 @@ window.BENCHMARK_DATA = {
           9.843298541506131,
           8.463559292829954,
           9.492953254708222,
-          8.626058731760297
+          8.626058731760297,
+          9.888372695446014
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -859,7 +859,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          8.497764383043561,
           11.214144220948219,
           10.695165998169355,
           10.011832524091005,
@@ -908,7 +907,8 @@ window.BENCHMARK_DATA = {
           10.98134816189607,
           9.28016487721886,
           11.220432934852747,
-          9.235497100154559
+          9.235497100154559,
+          10.678746740023294
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -985,12 +985,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=256)": {
     "commits": [
       {
-        "sha": "a3e031046ad0cb2619b42ee028b86304c1d9c6bb",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 12:43:28 2026 \u002B0100",
-        "message": "docs: let readers apply the fix of a diagnostic in place (#458)"
-      },
-      {
         "sha": "01d88b94a44bc85bf15c346c60e25336bf2f0d21",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 15 13:54:28 2026 \u002B0100",
@@ -1283,10 +1277,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:15:33 2026 \u002B0100",
         "message": "refactor!: build AwaitenRegistration through one constructor with flags (#512)"
+      },
+      {
+        "sha": "2bba457d6cbf830f439c5a7025f264a30c996d83",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:20:22 2026 \u002B0100",
+        "message": "feat: support the compiler of .NET SDK 9.0.300 and Visual Studio 2022 17.14 (#509)"
       }
     ],
     "labels": [
-      "a3e03104",
       "01d88b94",
       "7f28496a",
       "b2989a3f",
@@ -1335,14 +1334,14 @@ window.BENCHMARK_DATA = {
       "ce5860f7",
       "5a0562b3",
       "fab631c7",
-      "61abcf34"
+      "61abcf34",
+      "2bba457d"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          5.772331357995669,
           7.111666173736254,
           7.446444692356246,
           6.119948010891676,
@@ -1391,7 +1390,8 @@ window.BENCHMARK_DATA = {
           7.445011334759848,
           5.348189502954483,
           7.44222195148468,
-          6.239701775213082
+          6.239701775213082,
+          8.005678658684095
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1467,7 +1467,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          6.7797162511519025,
           7.3016666024923325,
           7.260914143174887,
           7.735215707619985,
@@ -1516,7 +1515,8 @@ window.BENCHMARK_DATA = {
           7.308570459485054,
           6.588062004248301,
           7.24819296172687,
-          5.276519713657243
+          5.276519713657243,
+          7.427522429823876
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1592,7 +1592,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          90.15753780092511,
           115.12882250944773,
           115.50207410653432,
           149.07192371686298,
@@ -1641,7 +1640,8 @@ window.BENCHMARK_DATA = {
           56.30088379383087,
           39.68611761927605,
           56.81058337688446,
-          31.079826491219656
+          31.079826491219656,
+          56.32291670356478
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -1674,7 +1674,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
-          656,
+          24,
           24,
           24,
           24,
@@ -1717,7 +1717,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          6.711707663536072,
           8.808945283293724,
           8.69056950722422,
           7.1305940470525195,
@@ -1766,7 +1765,8 @@ window.BENCHMARK_DATA = {
           9.735474066932996,
           8.194219213724136,
           9.480871869126956,
-          8.749180429180463
+          8.749180429180463,
+          9.848793291797241
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -1842,7 +1842,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          11.473200420183796,
           14.658022839824358,
           14.414421653747558,
           13.234943156441053,
@@ -1891,7 +1890,8 @@ window.BENCHMARK_DATA = {
           14.641000173489253,
           8.706539980570476,
           14.670367970069249,
-          9.182369956374169
+          9.182369956374169,
+          14.157772802313168
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -1968,12 +1968,6 @@ window.BENCHMARK_DATA = {
   "Build (Size=8)": {
     "commits": [
       {
-        "sha": "a3e031046ad0cb2619b42ee028b86304c1d9c6bb",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 12:43:28 2026 \u002B0100",
-        "message": "docs: let readers apply the fix of a diagnostic in place (#458)"
-      },
-      {
         "sha": "01d88b94a44bc85bf15c346c60e25336bf2f0d21",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 15 13:54:28 2026 \u002B0100",
@@ -2266,10 +2260,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:15:33 2026 \u002B0100",
         "message": "refactor!: build AwaitenRegistration through one constructor with flags (#512)"
+      },
+      {
+        "sha": "2bba457d6cbf830f439c5a7025f264a30c996d83",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:20:22 2026 \u002B0100",
+        "message": "feat: support the compiler of .NET SDK 9.0.300 and Visual Studio 2022 17.14 (#509)"
       }
     ],
     "labels": [
-      "a3e03104",
       "01d88b94",
       "7f28496a",
       "b2989a3f",
@@ -2318,14 +2317,14 @@ window.BENCHMARK_DATA = {
       "ce5860f7",
       "5a0562b3",
       "fab631c7",
-      "61abcf34"
+      "61abcf34",
+      "2bba457d"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          20.02487032688581,
           26.091725317637124,
           28.964905460675556,
           16.942977609237037,
@@ -2374,7 +2373,8 @@ window.BENCHMARK_DATA = {
           14.896712745938983,
           15.0089273472627,
           11.933819204568863,
-          18.0517842511336
+          18.0517842511336,
+          27.272967691932404
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2450,7 +2450,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          1446.0559182848249,
           1744.8394143031194,
           1428.8253724416097,
           1235.0869812284197,
@@ -2499,7 +2498,8 @@ window.BENCHMARK_DATA = {
           1221.1403367996215,
           1154.1315132141112,
           801.5707593282063,
-          1263.3274037679037
+          1263.3274037679037,
+          1688.3627035958427
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2575,7 +2575,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          29914.16717936198,
           24527.711933680945,
           19679.38916015625,
           21158.49082438151,
@@ -2624,7 +2623,8 @@ window.BENCHMARK_DATA = {
           25271.337654622395,
           24622.409803118026,
           17355.60160929362,
-          16342.149985177177
+          16342.149985177177,
+          21206.804817708333
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2636,7 +2636,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac memory",
         "unit": "b",
         "data": [
-          32482,
           32476,
           32474,
           32476,
@@ -2685,7 +2684,8 @@ window.BENCHMARK_DATA = {
           27913,
           27913,
           27913,
-          27912
+          27912,
+          27911
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2700,7 +2700,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          717.1185344696045,
           702.3361131032308,
           558.6419350941976,
           587.2011609395345,
@@ -2749,7 +2748,8 @@ window.BENCHMARK_DATA = {
           537.1949390683856,
           534.3167979167058,
           398.5141003926595,
-          562.7466967264811
+          562.7466967264811,
+          746.9684194156101
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -2776,7 +2776,6 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
-          1528,
           1520,
           1520,
           1520,
@@ -2807,6 +2806,7 @@ window.BENCHMARK_DATA = {
           1520,
           1464,
           1520,
+          1464,
           1464,
           1464,
           1464,
@@ -2825,7 +2825,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          12071.343186442058,
           12632.519585745675,
           9534.123675755092,
           9429.258019002278,
@@ -2874,7 +2873,8 @@ window.BENCHMARK_DATA = {
           9075.41427905743,
           8738.42940412249,
           6742.801390075683,
-          9058.105674743652
+          9058.105674743652,
+          12178.17383219401
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -2891,7 +2891,6 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24760,
-          24760,
           24761,
           24761,
           24760,
@@ -2934,6 +2933,7 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24761,
+          24760,
           24760,
           24760
         ],
@@ -2950,12 +2950,6 @@ window.BENCHMARK_DATA = {
   },
   "Build (Size=256)": {
     "commits": [
-      {
-        "sha": "a3e031046ad0cb2619b42ee028b86304c1d9c6bb",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 12:43:28 2026 \u002B0100",
-        "message": "docs: let readers apply the fix of a diagnostic in place (#458)"
-      },
       {
         "sha": "01d88b94a44bc85bf15c346c60e25336bf2f0d21",
         "author": "Valentin Breu\u00DF",
@@ -3249,10 +3243,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:15:33 2026 \u002B0100",
         "message": "refactor!: build AwaitenRegistration through one constructor with flags (#512)"
+      },
+      {
+        "sha": "2bba457d6cbf830f439c5a7025f264a30c996d83",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:20:22 2026 \u002B0100",
+        "message": "feat: support the compiler of .NET SDK 9.0.300 and Visual Studio 2022 17.14 (#509)"
       }
     ],
     "labels": [
-      "a3e03104",
       "01d88b94",
       "7f28496a",
       "b2989a3f",
@@ -3301,14 +3300,14 @@ window.BENCHMARK_DATA = {
       "ce5860f7",
       "5a0562b3",
       "fab631c7",
-      "61abcf34"
+      "61abcf34",
+      "2bba457d"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          193.98084578514099,
           231.84851010640463,
           212.54042260987418,
           181.63950233459474,
@@ -3357,7 +3356,8 @@ window.BENCHMARK_DATA = {
           110.9481268610273,
           110.14032567464389,
           85.7111025406764,
-          198.78654405048914
+          198.78654405048914,
+          352.1647529602051
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3433,7 +3433,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          14795.455138070243,
           14595.544774373373,
           12413.500618489583,
           10251.407950846355,
@@ -3482,7 +3481,8 @@ window.BENCHMARK_DATA = {
           12118.344927106586,
           10634.181939697266,
           7716.871832711356,
-          11125.178666178386
+          11125.178666178386,
+          14750.950470987957
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3558,7 +3558,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          727184.6685546875,
           580111.6348031851,
           469993.2900390625,
           498750.82163783483,
@@ -3607,7 +3606,8 @@ window.BENCHMARK_DATA = {
           638428.4697916667,
           616464.6356026785,
           426883.54950420675,
-          394883.96714564733
+          394883.96714564733,
+          501384.72105189733
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3619,7 +3619,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac memory",
         "unit": "b",
         "data": [
-          739888,
           735966,
           737382,
           741732,
@@ -3668,7 +3667,8 @@ window.BENCHMARK_DATA = {
           679223,
           660069,
           658868,
-          680670
+          680670,
+          680469
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3683,7 +3683,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          44390.18093167819,
           44402.54018961589,
           33226.94885253906,
           32516.71357014974,
@@ -3732,7 +3731,8 @@ window.BENCHMARK_DATA = {
           38569.469220842635,
           37301.64627278646,
           26377.117817470007,
-          35340.92271205357
+          35340.92271205357,
+          46010.57710618239
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3744,7 +3744,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
-          79600,
           79669,
           79924,
           80293,
@@ -3793,7 +3792,8 @@ window.BENCHMARK_DATA = {
           74683,
           74334,
           74327,
-          73607
+          73607,
+          74671
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3808,7 +3808,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          366986.8137044271,
           364932.3745768229,
           270459.9739583333,
           278026.8831705729,
@@ -3857,7 +3856,8 @@ window.BENCHMARK_DATA = {
           308349.5973307292,
           264541.1586425781,
           203681.65006510416,
-          249756.53448016828
+          249756.53448016828,
+          340419.5687825521
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3869,7 +3869,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
-          573105,
           572254,
           571190,
           571206,
@@ -3918,7 +3917,8 @@ window.BENCHMARK_DATA = {
           573136,
           573076,
           572992,
-          571209
+          571209,
+          571193
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3933,12 +3933,6 @@ window.BENCHMARK_DATA = {
   },
   "Realistic": {
     "commits": [
-      {
-        "sha": "a3e031046ad0cb2619b42ee028b86304c1d9c6bb",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 12:43:28 2026 \u002B0100",
-        "message": "docs: let readers apply the fix of a diagnostic in place (#458)"
-      },
       {
         "sha": "01d88b94a44bc85bf15c346c60e25336bf2f0d21",
         "author": "Valentin Breu\u00DF",
@@ -4232,10 +4226,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:15:33 2026 \u002B0100",
         "message": "refactor!: build AwaitenRegistration through one constructor with flags (#512)"
+      },
+      {
+        "sha": "2bba457d6cbf830f439c5a7025f264a30c996d83",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:20:22 2026 \u002B0100",
+        "message": "feat: support the compiler of .NET SDK 9.0.300 and Visual Studio 2022 17.14 (#509)"
       }
     ],
     "labels": [
-      "a3e03104",
       "01d88b94",
       "7f28496a",
       "b2989a3f",
@@ -4284,14 +4283,14 @@ window.BENCHMARK_DATA = {
       "ce5860f7",
       "5a0562b3",
       "fab631c7",
-      "61abcf34"
+      "61abcf34",
+      "2bba457d"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          304.4780270258586,
           292.2314308166504,
           269.4216096242269,
           301.0997473512377,
@@ -4340,7 +4339,8 @@ window.BENCHMARK_DATA = {
           252.11513948440552,
           223.78107862472535,
           267.79472630818685,
-          242.46711029325212
+          242.46711029325212,
+          434.58848231633505
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -4416,7 +4416,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          479.9282199382782,
           693.1580897649129,
           718.6849763576801,
           723.7802462211022,
@@ -4465,7 +4464,8 @@ window.BENCHMARK_DATA = {
           594.2766182763236,
           512.0077698389689,
           624.366297517504,
-          534.6905027389527
+          534.6905027389527,
+          604.6606118520101
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -4541,7 +4541,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          5024.044424947103,
           6613.568184443882,
           6547.482480367024,
           6705.375603812082,
@@ -4590,7 +4589,8 @@ window.BENCHMARK_DATA = {
           4488.721785227458,
           2779.414085642497,
           4551.605820719401,
-          2978.2455693562824
+          2978.2455693562824,
+          4470.3685546875
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4623,7 +4623,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
-          10784,
+          5312,
           5312,
           5312,
           5312,
@@ -4666,7 +4666,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          344.24076855977376,
           423.65775464375815,
           414.79872903823855,
           449.1674390939566,
@@ -4715,7 +4714,8 @@ window.BENCHMARK_DATA = {
           421.5724713961283,
           356.1978763580322,
           427.1459584236145,
-          356.6977400779724
+          356.6977400779724,
+          405.48829355239866
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -4742,7 +4742,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
-          944,
+          936,
           936,
           936,
           936,
@@ -4791,7 +4791,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          557.6261625971113,
           778.0527131398519,
           723.7572080748422,
           778.219951248169,
@@ -4840,7 +4839,8 @@ window.BENCHMARK_DATA = {
           698.292254961454,
           553.4914440155029,
           758.2156116485596,
-          615.4278379849026
+          615.4278379849026,
+          730.0540178934733
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
