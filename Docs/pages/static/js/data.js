@@ -2370,6 +2370,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:41:08 2026 \u002B0100",
         "message": "fix: keep the hooks of an instance when an extending container replaces the registration that names them (#504)"
+      },
+      {
+        "sha": "ce5860f7628fb74397bdb319fcebc616a57080d5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:00 2026 \u002B0100",
+        "message": "feat: accept closed types in the typeof forms of [Decorate] and [Composite] (#507)"
       }
     ],
     "labels": [
@@ -2767,7 +2773,8 @@ window.BENCHMARK_DATA = {
       "abe4b39c",
       "3d7a2112",
       "932762ca",
-      "c93924a6"
+      "c93924a6",
+      "ce5860f7"
     ],
     "datasets": [
       {
@@ -3168,7 +3175,8 @@ window.BENCHMARK_DATA = {
           6.6427088936169945,
           6.410094561321395,
           5.113753830393155,
-          4.634064030188781
+          4.634064030188781,
+          6.455254810055097
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3180,6 +3188,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -3983,7 +3992,8 @@ window.BENCHMARK_DATA = {
           6.977567662795384,
           6.813438800970713,
           4.9693613171577455,
-          6.525967223303659
+          6.525967223303659,
+          7.347171847025553
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3995,6 +4005,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4798,7 +4809,8 @@ window.BENCHMARK_DATA = {
           36.79485116096643,
           35.36129492521286,
           29.35362435976664,
-          39.96789387294224
+          39.96789387294224,
+          56.4731199328716
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5181,6 +5193,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5609,7 +5622,8 @@ window.BENCHMARK_DATA = {
           10.577952746550242,
           9.369069663683574,
           8.89098124106725,
-          9.271161620433514
+          9.271161620433514,
+          9.843298541506131
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5621,6 +5635,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6416,7 +6431,8 @@ window.BENCHMARK_DATA = {
           11.62905735373497,
           11.5657161290829,
           9.312506485978762,
-          9.209992555471567
+          9.209992555471567,
+          10.98134816189607
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6428,6 +6444,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9202,6 +9219,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:41:08 2026 \u002B0100",
         "message": "fix: keep the hooks of an instance when an extending container replaces the registration that names them (#504)"
+      },
+      {
+        "sha": "ce5860f7628fb74397bdb319fcebc616a57080d5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:00 2026 \u002B0100",
+        "message": "feat: accept closed types in the typeof forms of [Decorate] and [Composite] (#507)"
       }
     ],
     "labels": [
@@ -9599,7 +9622,8 @@ window.BENCHMARK_DATA = {
       "abe4b39c",
       "3d7a2112",
       "932762ca",
-      "c93924a6"
+      "c93924a6",
+      "ce5860f7"
     ],
     "datasets": [
       {
@@ -10000,7 +10024,8 @@ window.BENCHMARK_DATA = {
           7.096784649292628,
           7.120411221797649,
           6.252264739076296,
-          5.377855421258853
+          5.377855421258853,
+          7.445011334759848
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10012,6 +10037,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10815,7 +10841,8 @@ window.BENCHMARK_DATA = {
           7.136464926600456,
           6.838261889417966,
           4.965977855523428,
-          6.497885516711643
+          6.497885516711643,
+          7.308570459485054
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10827,6 +10854,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11630,7 +11658,8 @@ window.BENCHMARK_DATA = {
           36.77066023647785,
           35.32965341210365,
           29.074633681774138,
-          39.75848947252546
+          39.75848947252546,
+          56.30088379383087
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12013,6 +12042,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -12441,7 +12471,8 @@ window.BENCHMARK_DATA = {
           10.556918098529179,
           9.388667022188505,
           8.77682671546936,
-          10.740208849310875
+          10.740208849310875,
+          9.735474066932996
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -12453,6 +12484,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -13248,7 +13280,8 @@ window.BENCHMARK_DATA = {
           11.68953153292338,
           11.600201959793385,
           9.397080291310946,
-          8.24978796499116
+          8.24978796499116,
+          14.641000173489253
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -13260,6 +13293,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -16034,6 +16068,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:41:08 2026 \u002B0100",
         "message": "fix: keep the hooks of an instance when an extending container replaces the registration that names them (#504)"
+      },
+      {
+        "sha": "ce5860f7628fb74397bdb319fcebc616a57080d5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:00 2026 \u002B0100",
+        "message": "feat: accept closed types in the typeof forms of [Decorate] and [Composite] (#507)"
       }
     ],
     "labels": [
@@ -16431,7 +16471,8 @@ window.BENCHMARK_DATA = {
       "abe4b39c",
       "3d7a2112",
       "932762ca",
-      "c93924a6"
+      "c93924a6",
+      "ce5860f7"
     ],
     "datasets": [
       {
@@ -16832,7 +16873,8 @@ window.BENCHMARK_DATA = {
           13.04479619661967,
           27.780620531241098,
           19.525634638468425,
-          18.283422935009003
+          18.283422935009003,
+          14.896712745938983
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17104,6 +17146,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -17647,7 +17690,8 @@ window.BENCHMARK_DATA = {
           866.3866713841757,
           1667.2919709341866,
           1503.8512080510457,
-          1487.970353571574
+          1487.970353571574,
+          1221.1403367996215
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17659,6 +17703,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -18462,7 +18507,8 @@ window.BENCHMARK_DATA = {
           17759.914816720146,
           21837.06241280692,
           28139.841446940103,
-          27840.530851236977
+          27840.530851236977,
+          25271.337654622395
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18868,7 +18914,8 @@ window.BENCHMARK_DATA = {
           27913,
           27909,
           27920,
-          27920
+          27920,
+          27913
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19273,7 +19320,8 @@ window.BENCHMARK_DATA = {
           432.9996006011963,
           873.1988572438557,
           803.5582532246907,
-          722.0209836959839
+          722.0209836959839,
+          537.1949390683856
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -19675,7 +19723,8 @@ window.BENCHMARK_DATA = {
           1520,
           1520,
           1464,
-          1520
+          1520,
+          1464
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -20080,7 +20129,8 @@ window.BENCHMARK_DATA = {
           7565.786763117863,
           12547.66907610212,
           12203.483773803711,
-          11140.602219645183
+          11140.602219645183,
+          9075.41427905743
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -20481,6 +20531,7 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24761,
+          24760,
           24760,
           24760
         ],
@@ -22866,6 +22917,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:41:08 2026 \u002B0100",
         "message": "fix: keep the hooks of an instance when an extending container replaces the registration that names them (#504)"
+      },
+      {
+        "sha": "ce5860f7628fb74397bdb319fcebc616a57080d5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:00 2026 \u002B0100",
+        "message": "feat: accept closed types in the typeof forms of [Decorate] and [Composite] (#507)"
       }
     ],
     "labels": [
@@ -23263,7 +23320,8 @@ window.BENCHMARK_DATA = {
       "abe4b39c",
       "3d7a2112",
       "932762ca",
-      "c93924a6"
+      "c93924a6",
+      "ce5860f7"
     ],
     "datasets": [
       {
@@ -23664,7 +23722,8 @@ window.BENCHMARK_DATA = {
           93.07440532048544,
           269.1869246482849,
           195.24551504453024,
-          164.22099860509238
+          164.22099860509238,
+          110.9481268610273
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -23936,6 +23995,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -24479,7 +24539,8 @@ window.BENCHMARK_DATA = {
           8102.202472141811,
           14541.913955688477,
           14624.851990919848,
-          14360.446200561524
+          14360.446200561524,
+          12118.344927106586
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24491,6 +24552,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -25294,7 +25356,8 @@ window.BENCHMARK_DATA = {
           426725.04935128347,
           559730.1751302084,
           710283.8180989583,
-          711969.2399088541
+          711969.2399088541,
+          638428.4697916667
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25700,7 +25763,8 @@ window.BENCHMARK_DATA = {
           675251,
           677253,
           679123,
-          680759
+          680759,
+          679223
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26105,7 +26169,8 @@ window.BENCHMARK_DATA = {
           25828.399629865373,
           49790.01657976423,
           51931.65666910807,
-          47947.412959507536
+          47947.412959507536,
+          38569.469220842635
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26507,7 +26572,8 @@ window.BENCHMARK_DATA = {
           72861,
           72859,
           74492,
-          74536
+          74536,
+          74683
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26912,7 +26978,8 @@ window.BENCHMARK_DATA = {
           228113.6188639323,
           378063.11689453124,
           363386.2066894531,
-          336560.04938616074
+          336560.04938616074,
+          308349.5973307292
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -27314,7 +27381,8 @@ window.BENCHMARK_DATA = {
           573040,
           572232,
           573077,
-          573075
+          573075,
+          573136
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -29674,6 +29742,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:41:08 2026 \u002B0100",
         "message": "fix: keep the hooks of an instance when an extending container replaces the registration that names them (#504)"
+      },
+      {
+        "sha": "ce5860f7628fb74397bdb319fcebc616a57080d5",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 18:02:00 2026 \u002B0100",
+        "message": "feat: accept closed types in the typeof forms of [Decorate] and [Composite] (#507)"
       }
     ],
     "labels": [
@@ -30067,7 +30141,8 @@ window.BENCHMARK_DATA = {
       "abe4b39c",
       "3d7a2112",
       "932762ca",
-      "c93924a6"
+      "c93924a6",
+      "ce5860f7"
     ],
     "datasets": [
       {
@@ -30464,7 +30539,8 @@ window.BENCHMARK_DATA = {
           311.57937761942543,
           215.71645307540894,
           237.5757298787435,
-          310.8379391670227
+          310.8379391670227,
+          252.11513948440552
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -30499,6 +30575,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -31271,7 +31348,8 @@ window.BENCHMARK_DATA = {
           684.710682800838,
           487.65742038091025,
           566.7207988592295,
-          446.99331164360046
+          446.99331164360046,
+          594.2766182763236
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -31283,6 +31361,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -32078,7 +32157,8 @@ window.BENCHMARK_DATA = {
           3607.053878490741,
           3584.595659383138,
           2815.903964996338,
-          3529.187957763672
+          3529.187957763672,
+          4488.721785227458
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -32457,6 +32537,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -32885,7 +32966,8 @@ window.BENCHMARK_DATA = {
           478.9555324145726,
           357.0364482879639,
           362.4912923812866,
-          344.25217905044553
+          344.25217905044553,
+          421.5724713961283
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -33258,6 +33340,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -33692,7 +33775,8 @@ window.BENCHMARK_DATA = {
           778.0980480057852,
           553.5130688803537,
           562.5177364985149,
-          549.47920190371
+          549.47920190371,
+          698.292254961454
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -33704,6 +33788,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
