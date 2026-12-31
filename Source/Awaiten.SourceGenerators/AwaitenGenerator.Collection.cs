@@ -1330,9 +1330,9 @@ partial class AwaitenGenerator
 		// there (its own output), so the skew check below excludes it.
 		bool declaresScan = HasAwaitenAttribute(moduleAttributes, "ScanAttribute");
 
-		// AWT154: the metadata carries a [Scan] but no expansion marker, so the module assembly was built without
-		// the Awaiten generator (or a version predating self-compiled scans) and the scan would silently
-		// contribute nothing. The marker is emitted even for a scan that matched nothing, so its absence is
+		// AWT154: the metadata carries a [Scan] but no expansion marker, so the module's own build suppressed the
+		// error that kept the generator from expanding it (or never ran the generator, which ReportUnreadableFormats
+		// turns into AWT266), and the scan would silently contribute nothing. The marker is emitted even for a scan that matched nothing, so its absence is
 		// conclusive, not a maybe.
 		if (!sameCompilation && declaresScan && !moduleAttributes.Any(attribute =>
 			    attribute.AttributeClass is { Name: "GeneratedScanExpansionAttribute", } attributeClass

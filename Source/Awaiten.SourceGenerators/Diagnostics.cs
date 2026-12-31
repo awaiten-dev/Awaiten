@@ -991,9 +991,9 @@ internal static class Diagnostics
 	///     <em>(Repurposed.)</em> An imported module needs code its own build generates, but its assembly carries
 	///     none: its metadata declares a <c>[Scan]</c> without the generated expansion marker
 	///     (<c>[GeneratedScanExpansion]</c>), or it registers an implementation this container cannot construct
-	///     without the generated factory that constructs it. The module assembly was compiled without the Awaiten
-	///     source generator, or with a version predating self-compiled modules (whose AWT154 rejected a module
-	///     <c>[Scan]</c> outright). The scan or registration would silently contribute nothing, or fail as a
+	///     without the generated factory that constructs it. The module's own build reported an error that kept the
+	///     generator from emitting it, and the error was suppressed; an assembly built without the generator is
+	///     <see cref="MissingFormatVersion">AWT266</see> instead. The scan or registration would silently contribute nothing, or fail as a
 	///     misleading AWT104, so this is an error, reported at the consumer's <c>[Import]</c>. Not applicable to a
 	///     same-compilation module, which the container expands and constructs directly (the generator cannot see
 	///     its own output).
@@ -1001,7 +1001,7 @@ internal static class Diagnostics
 	public static readonly DiagnosticDescriptor ModuleScanNotExpanded = new(
 		"AWT154",
 		"Module has no generated code the container can read",
-		"The imported module '{0}' {1}, but its assembly carries no code generated for it; it was compiled without the Awaiten source generator (or with a version predating self-compiled modules), so the container cannot use it; rebuild the module's assembly with the Awaiten generator referenced",
+		"The imported module '{0}' {1}, but its assembly carries no code generated for it, so the container cannot use it; this happens when an error of the module's own build, such as AWT194, is suppressed; fix that error and rebuild the module's assembly",
 		"Awaiten",
 		DiagnosticSeverity.Error,
 		isEnabledByDefault: true,
@@ -2961,4 +2961,35 @@ internal static class Diagnostics
 		DiagnosticSeverity.Error,
 		isEnabledByDefault: true,
 		helpLinkUri: HelpLink("AWT265"));
+
+	/// <summary>
+	///     An imported module or an extended base container of another assembly carries no
+	///     <c>[GeneratedFormatVersion]</c>: its assembly was built without the Awaiten generator, or with a version older
+	///     than 1.0, so what the container reads from its generated code may be missing or mean something else.
+	///     <c>{0}</c> is the kind of the declaration, <c>{1}</c> its name and <c>{2}</c> its assembly. Reported at the
+	///     container's <c>[Import]</c> or <c>Extends</c>.
+	/// </summary>
+	public static readonly DiagnosticDescriptor MissingFormatVersion = new(
+		"AWT266",
+		"Library built without Awaiten or with a version older than 1.0",
+		"The {0} '{1}' carries no generated format version, so its assembly '{2}' was built without the Awaiten source generator or with a version older than 1.0, and the container cannot read its generated code; rebuild '{2}' with the Awaiten version this project uses",
+		"Awaiten",
+		DiagnosticSeverity.Error,
+		isEnabledByDefault: true,
+		helpLinkUri: HelpLink("AWT266"));
+
+	/// <summary>
+	///     An imported module or an extended base container of another assembly carries a <c>[GeneratedFormatVersion]</c>
+	///     newer than this generator writes, so the container would misread its generated code. <c>{0}</c> to <c>{2}</c>
+	///     are those of <see cref="MissingFormatVersion" />, <c>{3}</c> is the version it carries and <c>{4}</c> the newest
+	///     one this generator reads. Reported at the container's <c>[Import]</c> or <c>Extends</c>.
+	/// </summary>
+	public static readonly DiagnosticDescriptor NewerFormatVersion = new(
+		"AWT267",
+		"Library built with a newer Awaiten version",
+		"The {0} '{1}' carries the generated format version {3}, but this project's Awaiten version reads only up to {4}, because the assembly '{2}' was built with a newer Awaiten version; update the Awaiten package of this project to at least the version '{2}' was built with",
+		"Awaiten",
+		DiagnosticSeverity.Error,
+		isEnabledByDefault: true,
+		helpLinkUri: HelpLink("AWT267"));
 }

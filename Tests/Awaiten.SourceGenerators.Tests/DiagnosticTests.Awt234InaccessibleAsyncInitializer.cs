@@ -216,7 +216,7 @@ public partial class DiagnosticTests
 		}
 
 		[Test]
-		public async Task ReportsAnInternalConventionMethodOfABaseContainerBuiltWithoutTheGenerator()
+		public async Task ReportsAnInternalConventionMethodOfABaseContainerWithoutGeneratedCode()
 		{
 			GeneratorResult result = Generator.RunWithReferencedAssembly("""
 				using Awaiten;

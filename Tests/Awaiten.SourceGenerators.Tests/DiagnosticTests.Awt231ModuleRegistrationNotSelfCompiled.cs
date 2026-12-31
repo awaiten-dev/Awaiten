@@ -86,12 +86,12 @@ public partial class DiagnosticTests
 		}
 
 		[Test]
-		public async Task ModuleBuiltWithoutTheGenerator_StillReportsAwt154()
+		public async Task ModuleWithoutGeneratedCode_StillReportsAwt154()
 		{
 			GeneratorResult result = Generator.RunWithReferencedAssembly(Library("Lib.Tests"), Consumer);
 
 			await That(result.Diagnostics).Contains("*AWT154*GreetingModule*").AsWildcard()
-				.Because("without the generator the module carries no record of a skip, so it was never expanded");
+				.Because("without generated code the module carries no record of a skip, so it was never expanded");
 			await That(result.Diagnostics).DoesNotContain("*AWT231*").AsWildcard();
 		}
 

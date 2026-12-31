@@ -745,7 +745,7 @@ public class ModuleInternalMemberTests
 			GeneratorResult library = Generator.Run(NonPartial("[Singleton<IGrinder>(Factory = nameof(CreateGrinder))]", "public static IGrinder CreateGrinder() => new Grinder(new BeanStore());"));
 
 			await That(library.Diagnostics).IsEmpty();
-			await That(library.Sources.Keys).IsEmpty()
+			await That(library.Sources.Keys).HasSingle().Which.StartsWith("Awaiten.ModuleFormat.")
 				.Because("a container in any assembly calls the public factory, so nothing needs to record that the module is not partial");
 		}
 	}

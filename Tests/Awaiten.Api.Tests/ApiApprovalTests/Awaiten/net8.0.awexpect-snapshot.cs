@@ -460,6 +460,13 @@ namespace Awaiten.Internals
     {
         public static System.Threading.Tasks.Task<T> AsTask<T>(System.Threading.Tasks.Task<object> resolution) { }
     }
+    [System.AttributeUsage(System.AttributeTargets.Class, Inherited = false)]
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public sealed class GeneratedFormatVersionAttribute : System.Attribute
+    {
+        public GeneratedFormatVersionAttribute(int version) { }
+        public int Version { get; }
+    }
     [System.AttributeUsage(System.AttributeTargets.Assembly, AllowMultiple = true, Inherited = false)]
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
     public sealed class GeneratedHiddenInjectedPropertyAttribute : System.Attribute

@@ -106,7 +106,7 @@ public class SelfCompiledModuleRegistrationTests
 		}
 
 		[Test]
-		public async Task ModuleOfPublicTypes_GeneratesNothing()
+		public async Task ModuleOfPublicTypes_GeneratesOnlyTheFormatVersion()
 		{
 			(_, Microsoft.CodeAnalysis.GeneratorDriverRunResult run) = Generator.RunGenerator("""
 				using Awaiten;
@@ -128,13 +128,13 @@ public class SelfCompiledModuleRegistrationTests
 				}
 				""", [], []);
 
-			await That(run.Results.SelectMany(r => r.GeneratedSources)).IsEmpty()
+			await That(run.Results.SelectMany(r => r.GeneratedSources).Select(source => source.HintName)).HasSingle().Which.StartsWith("Awaiten.ModuleFormat.")
 				.Because("a public implementation and a service another assembly cannot name need no self-compiled factory, so nothing changes for them");
 			await That(run.Diagnostics).IsEmpty();
 		}
 
 		[Test]
-		public async Task InternalModule_GeneratesNothing()
+		public async Task InternalModule_GeneratesOnlyTheFormatVersion()
 		{
 			(_, Microsoft.CodeAnalysis.GeneratorDriverRunResult run) = Generator.RunGenerator("""
 				using Awaiten;
@@ -149,7 +149,7 @@ public class SelfCompiledModuleRegistrationTests
 				internal static class GreetingModule { }
 				""", [], []);
 
-			await That(run.Results.SelectMany(r => r.GeneratedSources)).IsEmpty()
+			await That(run.Results.SelectMany(r => r.GeneratedSources).Select(source => source.HintName)).HasSingle().Which.StartsWith("Awaiten.ModuleFormat.")
 				.Because("another assembly cannot import an internal module without InternalsVisibleTo, which also lets it construct the implementation");
 			await That(run.Diagnostics).IsEmpty()
 				.Because("an internal module need not be partial");
@@ -228,7 +228,7 @@ public class SelfCompiledModuleRegistrationTests
 		}
 
 		[Test]
-		public async Task ReportsAwt154WhenTheModuleWasBuiltWithoutTheGenerator()
+		public async Task ReportsAwt154WhenTheModuleWithoutGeneratedCode()
 		{
 			GeneratorResult result = Generator.RunWithReferencedAssembly(LibrarySource.Replace("partial ", ""), ConsumerSource);
 

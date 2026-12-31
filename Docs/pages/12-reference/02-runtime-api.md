@@ -153,7 +153,7 @@ Its constructors and the `AsyncTaskType` and `AsyncTaskConverter` properties ser
 These public types exist for the generated code and are hidden from IntelliSense. Do not call or implement them.
 
 - `IAwaitenResolver<T>` and `IAwaitenAsyncResolver<T>`: the typed paths behind `Resolve<T>()` and `ResolveAsync<T>()`.
-- The `Awaiten.Internals` namespace, such as `AwaitenOwnedProjection` and `AwaitenTaskProjection`, and the attributes the generator puts on the code of modules.
+- The `Awaiten.Internals` namespace, such as `AwaitenOwnedProjection` and `AwaitenTaskProjection`, and the attributes the generator puts on the code of modules and containers.
 
 ## MS.DI bridge
 

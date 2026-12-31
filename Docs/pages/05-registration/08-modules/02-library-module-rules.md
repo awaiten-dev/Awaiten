@@ -513,9 +513,16 @@ For services only the module uses:
 
 ## Libraries built by another Awaiten version
 
-A container reads what the generator adds to a library only in the form its own Awaiten version writes. A library built without the Awaiten generator, or with a version that writes its generated metadata differently, behaves like this in a consuming container:
+The generator stamps every module and every container with a format version, a number that changes when the generated code another assembly reads changes. A container checks it on every module it imports and on the [container it extends](../09-extending-containers.md), including the modules that container imports, when they come from another assembly:
 
-- A self-compiled scan stamps the module with a generated marker, also when the scan matched nothing. A module whose metadata carries a `[Scan]` but no marker the container reads, or no factory for an implementation the container can't construct, is an error at the `[Import]` ([AWT154](../../09-diagnostics.md#awt154)) instead of a silently missing service. So is a generated scan registration that names neither a factory nor a match the module recorded.
+| Format version of the module or base container | Result | Fix |
+|---|---|---|
+| None, because the library was built without the Awaiten generator or with a version older than 1.0 | error [AWT266](../../09-diagnostics.md#awt266) | Rebuild the library with the Awaiten version the container uses. |
+| Newer than the container's Awaiten version reads | error [AWT267](../../09-diagnostics.md#awt267) | Update the Awaiten package in the container's project. |
+
+Where the generated code of a library lacks something else a container looks for, the container behaves like this:
+
+- A self-compiled scan stamps the module with a generated marker, also when the scan matched nothing. A module with a format version whose metadata carries a `[Scan]` but no marker, or no factory for an implementation the container can't construct, is an error at the `[Import]` ([AWT154](../../09-diagnostics.md#awt154)) instead of a silently missing service. So is a generated scan registration that names neither a factory nor a match the module recorded.
 - The module's own build reports the mistakes of its `[Decorate]` attributes that are wrong for every importer, an empty `Keys` ([AWT123](../../09-diagnostics.md#awt123)), a decorator none of whose constructors takes the inner service ([AWT124](../../09-diagnostics.md#awt124)), an unsupported key type ([AWT170](../../09-diagnostics.md#awt170)) and `Keys` together with `AllKeys` ([AWT211](../../09-diagnostics.md#awt211)), and records that it did. For a module whose generated metadata lacks that record, the container reports them itself at its `[Import]`.
 - A container finds an internal `[Inject]` property of another assembly through a marker the generator emits into that assembly. For a type of an assembly that lacks the marker, the container can't find such a property, so it never reports [AWT244](../../09-diagnostics.md#awt244) for it.
 - A module records the collections its factories pass empty. For a module whose metadata lacks that record, the container doesn't report [AWT252](../../09-diagnostics.md#awt252).

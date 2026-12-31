@@ -684,9 +684,9 @@ public class CrossContainerAgreementTests
 			await That(generated).Contains("public static global::Lib.Greeter Alias_Greeter_");
 			string older = Library + "\n" + generated.Replace("public static global::Lib.Greeter Alias_Greeter_", "public static global::Lib.Greeter Renamed_Greeter_");
 
-			await That(Generator.RunWithReferencedAssembly(Library + "\n" + generated, Consumer(entry)).Diagnostics).IsEmpty()
+			await That(Generator.RunWithReferencedAssembly(Library + "\n" + generated, Consumer(entry), formatVersion: null).Diagnostics).IsEmpty()
 				.Because("the module built with the current generator returns the implementation from its handle");
-			await That(Generator.RunWithReferencedAssembly(older, Consumer(entry)).Diagnostics).HasSingle().Which
+			await That(Generator.RunWithReferencedAssembly(older, Consumer(entry), formatVersion: null).Diagnostics).HasSingle().Which
 				.Contains("*AWT178*because it is registered under the internal service 'Lib.ISecret'*, and the module was built by an older Awaiten generator, which generated no member that returns it from the handle, so its property 'Backup'*").AsWildcard()
 				.Because("without the alias the container cannot reach the implementation the handle holds");
 		}

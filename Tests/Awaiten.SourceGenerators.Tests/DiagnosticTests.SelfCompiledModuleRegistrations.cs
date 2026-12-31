@@ -26,7 +26,7 @@ public partial class DiagnosticTests
 		public class Awt154
 		{
 			[Test]
-			public async Task ReportsWhenTheModuleAssemblyWasBuiltWithoutTheGenerator()
+			public async Task ReportsWhenTheModuleAssemblyWithoutGeneratedCode()
 			{
 				GeneratorResult result = Generator.RunWithReferencedAssembly("""
 					using Awaiten;
