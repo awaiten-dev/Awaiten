@@ -940,7 +940,7 @@ partial class AwaitenGenerator
 		       || ConstructedModuleRegistrations(module, compilation, members: true).Any(registration => !IsExternallyAccessible(registration.Service) || Concealed(registration.Implementation) || TakesConcealedParameter(registration))
 		       || attributes.Any(attribute => attribute.AttributeClass is { Name: "DecorateAttribute" or "CompositeAttribute", } attributeClass
 		                                      && attributeClass.ContainingNamespace?.ToDisplayString() == AttributeNamespace
-		                                      && ContributedPair(attribute, attributeClass) is ({ } type, { } service)
+		                                      && ContributedPair(attribute, attributeClass, compilation) is ({ } type, { } service)
 		                                      && (!IsExternallyAccessible(service) || Concealed(type)));
 
 		static bool Concealed(INamedTypeSymbol type)

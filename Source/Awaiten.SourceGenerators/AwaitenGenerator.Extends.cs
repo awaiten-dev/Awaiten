@@ -574,7 +574,7 @@ partial class AwaitenGenerator
 		{
 			string definition = Display(named.OriginalDefinition.ToDisplayString(FullyQualified));
 			FactoryFault fault = new(UnsupportedPrivateShape, $"make '{definition}' internal");
-			if (ContributedPair(attribute, attributeClass) is ({ } closedType, { } service)
+			if (ContributedPair(attribute, attributeClass, inheritance.Compilation) is ({ } closedType, { } service)
 			    && inheritance.ThroughBaseContribution(ContributionFactoryName(attributeClass.Name, closedType, service), closedType, out fault) is { } call)
 			{
 				via = call;

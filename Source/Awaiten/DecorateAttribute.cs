@@ -74,7 +74,8 @@ public sealed class DecorateAttribute<TDecorator, TService> : Attribute
 ///     Decorates every closing of an open generic service with the matching closing of an open generic decorator,
 ///     so a pipeline behavior wraps all closings of <c>IHandler&lt;&gt;</c> in one attribute. Resolving
 ///     <c>IHandler&lt;Order&gt;</c> yields <c>LoggingBehavior&lt;Order&gt;(inner)</c>. Uses <see cref="Type" />
-///     arguments because an unbound generic like <c>typeof(IHandler&lt;&gt;)</c> cannot be a type argument.
+///     arguments because an unbound generic like <c>typeof(IHandler&lt;&gt;)</c> cannot be a type argument. With two
+///     closed or non-generic types it equals <see cref="DecorateAttribute{TDecorator,TService}" />.
 /// </summary>
 /// <remarks>
 ///     A closed decorator is synthesized for every closing already present in the graph (however it was registered -
@@ -89,25 +90,28 @@ public sealed class DecorateAttribute<TDecorator, TService> : Attribute
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = false)]
 public sealed class DecorateAttribute : Attribute
 {
-	/// <summary>Decorates every closing of <paramref name="service" /> with the matching closing of <paramref name="decorator" />.</summary>
-	/// <param name="decorator">The open generic decorator, e.g. <c>typeof(LoggingBehavior&lt;&gt;)</c>.</param>
-	/// <param name="service">The open generic service to decorate, e.g. <c>typeof(IHandler&lt;&gt;)</c>.</param>
+	/// <summary>
+	///     Decorates <paramref name="service" /> with <paramref name="decorator" />, or every closing of an open generic
+	///     <paramref name="service" /> with the matching closing of <paramref name="decorator" />.
+	/// </summary>
+	/// <param name="decorator">The decorator, e.g. <c>typeof(LoggingBehavior&lt;&gt;)</c>. Open generic exactly when <paramref name="service" /> is.</param>
+	/// <param name="service">The service to decorate, e.g. <c>typeof(IHandler&lt;&gt;)</c>.</param>
 	public DecorateAttribute(Type decorator, Type service)
 	{
 		Decorator = decorator;
 		Service = service;
 	}
 
-	/// <summary>The open generic decorator type, e.g. <c>typeof(LoggingBehavior&lt;&gt;)</c>.</summary>
+	/// <summary>The decorator type, e.g. <c>typeof(LoggingBehavior&lt;&gt;)</c>.</summary>
 	public Type Decorator { get; }
 
-	/// <summary>The open generic service type whose closings are decorated, e.g. <c>typeof(IHandler&lt;&gt;)</c>.</summary>
+	/// <summary>The decorated service type, or the open generic one whose closings are decorated, e.g. <c>typeof(IHandler&lt;&gt;)</c>.</summary>
 	public Type Service { get; }
 
 	/// <summary>
-	///     The decorator's position in each closing's chain (ascending, outermost last), interleaved with that
-	///     closing's explicit decorators by <see cref="Order" /> first, then declaration order. The order applies
-	///     within each key's chain.
+	///     The decorator's position in the chain of the service or of each closing (ascending, outermost last),
+	///     interleaved with the explicit decorators of the same service by <see cref="Order" /> first, then declaration
+	///     order. The order applies within each key's chain.
 	/// </summary>
 	public int Order { get; set; }
 

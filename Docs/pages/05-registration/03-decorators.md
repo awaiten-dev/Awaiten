@@ -25,6 +25,8 @@ public static partial class CoffeeShop;
 // Resolve<IPaymentTerminal>() returns LoggingTerminal(CardTerminal)
 ```
 
+`[Decorate(typeof(LoggingTerminal), typeof(IPaymentTerminal))]` is the same registration in the `typeof` form, which also works below C# 11.
+
 ## Chain several
 
 Stack decorators by declaring more than one. They chain in declaration order, and the last declared ends up outermost.
@@ -241,7 +243,8 @@ The container tracks and disposes the decorators like any transient and never di
 - The decorated service must be registered or imported ([AWT123](../09-diagnostics.md#awt123)).
 - The decorator needs a constructor parameter that accepts the decorated service, which receives the inner instance ([AWT124](../09-diagnostics.md#awt124)). Its type may be one the service converts to, such as a base interface. A `[FromKey]` parameter never receives it.
 - When several parameters accept the service, the one whose type converts to the types of all the others receives the inner instance. Without exactly one such parameter the decorator is ambiguous ([AWT124](../09-diagnostics.md#awt124)).
-- The open generic `typeof` form requires an unbound generic ([AWT127](../09-diagnostics.md#awt127)) of matching arity ([AWT125](../09-diagnostics.md#awt125)), and skips a closing whose type arguments violate the decorator's constraints with a warning ([AWT171](../09-diagnostics.md#awt171)).
+- A closed `typeof` pair names a decorator that implements the service ([AWT206](../09-diagnostics.md#awt206)).
+- When one of the two `typeof` types is an unbound generic, both must be ([AWT127](../09-diagnostics.md#awt127)), with matching arity ([AWT125](../09-diagnostics.md#awt125)). The open form skips a closing whose type arguments violate the decorator's constraints with a warning ([AWT171](../09-diagnostics.md#awt171)).
 
 :::tip[When not to reach for this]
 A conditional decorator answers one question: should this cross-cutting wrapper exist in this run? Reach for it when the answer is fixed at startup, by a command-line switch, an environment or a deployment profile, and the decorator should then cost nothing.

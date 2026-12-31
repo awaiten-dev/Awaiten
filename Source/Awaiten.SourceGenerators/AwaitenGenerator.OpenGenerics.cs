@@ -26,9 +26,9 @@ partial class AwaitenGenerator
 	private const string OpenRegistrationKind = "the open generic registration of";
 
 	/// <summary>
-	///     Reads the <c>typeof</c> arguments of a non-generic lifetime attribute: the implementation and the service,
-	///     which defaults to the implementation. Returns <see langword="false" /> when an argument is missing or does
-	///     not bind, which the compiler already reports.
+	///     Reads the <c>typeof</c> arguments of a non-generic lifetime attribute, <c>[Decorate]</c> or <c>[Composite]</c>:
+	///     the implementation (the decorator or composite) and the service, which defaults to the implementation. Returns
+	///     <see langword="false" /> when an argument is missing or does not bind, which the compiler already reports.
 	/// </summary>
 	private static bool TryReadTypeofPair(AttributeData attribute, out INamedTypeSymbol implementation, out INamedTypeSymbol service)
 	{
@@ -196,10 +196,9 @@ partial class AwaitenGenerator
 		LocationInfo? location,
 		List<DiagnosticInfo> diagnostics)
 	{
-		// AWT127: the typeof-ctor form exists for open generics and must receive unbound generics
-		// (typeof(Repository<>)). A closed generic (typeof(Repository<int>)) would otherwise be silently reduced
-		// to its open definition by ConstructedFrom below, dropping the type arguments, and a non-generic type
-		// would match no closed service, so reject both and point at the generic attribute form.
+		// AWT127: an unbound generic (typeof(Repository<>)) pairs only with another one. A closed generic
+		// (typeof(Repository<int>)) would otherwise be silently reduced to its open definition by ConstructedFrom
+		// below, dropping the type arguments, and a non-generic type would match no closed service.
 		if (!mapped.IsUnboundGenericType || !service.IsUnboundGenericType)
 		{
 			INamedTypeSymbol offending = mapped.IsUnboundGenericType ? service : mapped;

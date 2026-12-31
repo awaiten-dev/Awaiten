@@ -26,6 +26,8 @@ public sealed class CompositeReceiptChannel(IEnumerable<IReceiptChannel> channel
 public static partial class CoffeeShop;
 ```
 
+`[Composite(typeof(CompositeReceiptChannel), typeof(IReceiptChannel))]` is the same registration in the `typeof` form, which also works below C# 11.
+
 ## Asking for the service gives you the composite
 
 ```csharp
@@ -94,7 +96,8 @@ With no members registered, the composite still resolves and fans out to an empt
 - A composite is excluded from its own fan-out, so registering it also as a member of the composed service has no effect and warns ([AWT131](../09-diagnostics.md#awt131)).
 - A `Key` must match a registration ([AWT212](../09-diagnostics.md#awt212)).
 - The composite takes a collection of the composed service itself ([AWT130](../09-diagnostics.md#awt130), [AWT133](../09-diagnostics.md#awt133)).
-- The open generic `typeof` form requires an unbound generic ([AWT127](../09-diagnostics.md#awt127)) of matching arity ([AWT125](../09-diagnostics.md#awt125)), and skips a closing whose type arguments violate the composite's constraints with a warning ([AWT171](../09-diagnostics.md#awt171)).
+- A closed `typeof` pair names a composite that implements the service ([AWT206](../09-diagnostics.md#awt206)).
+- When one of the two `typeof` types is an unbound generic, both must be ([AWT127](../09-diagnostics.md#awt127)), with matching arity ([AWT125](../09-diagnostics.md#awt125)). The open form skips a closing whose type arguments violate the composite's constraints with a warning ([AWT171](../09-diagnostics.md#awt171)).
 - An unkeyed open composite that a container declares itself warns when the container's graph has no closing of the service ([AWT249](../09-diagnostics.md#awt249)).
 
 ## Where to go next

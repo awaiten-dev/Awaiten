@@ -869,13 +869,8 @@ partial class AwaitenGenerator
 
 		if (!IsAssignableRegistration(typeofImplementation, typeofService, context.Compilation))
 		{
-			context.Diagnostics.Add(new DiagnosticInfo(
-				Diagnostics.TypeofImplementationNotAssignable,
-				LocationInfo.From(attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? context.FallbackLocation),
-				new EquatableArray<string>([
-					Display(typeofImplementation.ToDisplayString(FullyQualified)),
-					Display(typeofService.ToDisplayString(FullyQualified)),
-				])));
+			context.Diagnostics.Add(TypeofNotAssignable(
+				typeofImplementation, typeofService, attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? context.FallbackLocation));
 			return false;
 		}
 
@@ -883,6 +878,16 @@ partial class AwaitenGenerator
 		service = typeofService;
 		return true;
 	}
+
+	/// <summary>AWT206 for a closed <c>typeof</c> pair that <see cref="IsAssignableRegistration" /> rejects.</summary>
+	private static DiagnosticInfo TypeofNotAssignable(INamedTypeSymbol implementation, INamedTypeSymbol service, Location? location)
+		=> new(
+			Diagnostics.TypeofImplementationNotAssignable,
+			LocationInfo.From(location),
+			new EquatableArray<string>([
+				Display(implementation.ToDisplayString(FullyQualified)),
+				Display(service.ToDisplayString(FullyQualified)),
+			]));
 
 	private static bool IsGeneratedScanRegistration(INamedTypeSymbol attributeClass)
 		=> attributeClass is { Name: "GeneratedScanRegistrationAttribute", IsGenericType: true, }
@@ -1472,6 +1477,24 @@ partial class AwaitenGenerator
 		List<DiagnosticInfo> Diagnostics);
 
 	/// <summary>
+	///     Whether a <c>[Decorate]</c> or <c>[Composite]</c> names a closed <c>typeof</c> pair whose decorator or composite
+	///     does not implement the service, after reporting AWT206. The generic form's constraint rejects such a pair.
+	/// </summary>
+	private static bool IsUnassignableContribution(ContributionContext context, AttributeData attribute)
+	{
+		if (!TryReadTypeofPair(attribute, out INamedTypeSymbol type, out INamedTypeSymbol service)
+		    || type.IsUnboundGenericType
+		    || service.IsUnboundGenericType
+		    || IsAssignableRegistration(type, service, context.Compilation))
+		{
+			return false;
+		}
+
+		context.Diagnostics.Add(TypeofNotAssignable(type, service, context.Location));
+		return true;
+	}
+
+	/// <summary>
 	///     Whether a decorator or composite that the container cannot construct is left out, after reporting why, or
 	///     finds the generated factory that builds it in <paramref name="via" />. A base container's own is resolved by
 	///     the inheritance (see <see cref="InaccessibleInheritedType" />). A module's closed one calls the factory the
@@ -1499,7 +1522,7 @@ partial class AwaitenGenerator
 			return false;
 		}
 
-		(INamedTypeSymbol? closedType, INamedTypeSymbol? service) = ContributedPair(attribute, attributeClass);
+		(INamedTypeSymbol? closedType, INamedTypeSymbol? service) = ContributedPair(attribute, attributeClass, compilation);
 		string? name = closedType is not null && service is not null ? ContributionFactoryName(attributeClass.Name, closedType, service) : null;
 		if (SymbolEqualityComparer.Default.Equals(module.ContainingAssembly, compilation.Assembly))
 		{
@@ -1620,9 +1643,9 @@ partial class AwaitenGenerator
 
 	/// <summary>
 	///     Reads the <c>[Decorate]</c> registrations on a container and its modules, in declaration order (container
-	///     first): the closed <c>[Decorate&lt;TDecorator, TService&gt;]</c> form and the open generic
-	///     <c>[Decorate(typeof(D&lt;&gt;), typeof(IService&lt;&gt;))]</c> form. Both share one declaration counter so
-	///     that, once the open form is expanded per closing, open and closed decorators of the same closed service
+	///     first): the closed <c>[Decorate&lt;TDecorator, TService&gt;]</c> form, which a closed <c>typeof</c> pair equals,
+	///     and the open generic <c>[Decorate(typeof(D&lt;&gt;), typeof(IService&lt;&gt;))]</c> form. Both share one
+	///     declaration counter so that, once the open form is expanded per closing, open and closed decorators of the same closed service
 	///     interleave by equal <c>Order</c> then declaration order. Collected apart from lifetime registrations
 	///     because a decorator wraps an existing registration after coalescing. A decorator inherited from an extended
 	///     base is marked so it stays inside the extending container's own decorators; one the extending container
@@ -1645,6 +1668,12 @@ partial class AwaitenGenerator
 
 			Location? location = attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? fallbackLocation;
 			ContributionContext contribution = new(module, inherited ? inheritance : null, location, compilation, sameCompilationModules, diagnostics);
+			if (IsUnassignableContribution(contribution, attribute))
+			{
+				declarationOrder++;
+				continue;
+			}
+
 			OpenViaOutcome openVia = ResolveOpenContributionVia(attribute, attributeClass, module, contribution, fallbackLocation, inherited);
 			OwnerFactoryCall? via = null;
 			if (openVia.Dropped || (openVia.Via is null && UnavailableContribution(contribution, attribute, attributeClass, out via)))
@@ -1672,27 +1701,22 @@ partial class AwaitenGenerator
 				continue;
 			}
 
-			if (attributeClass.IsGenericType)
+			if (ContributedPair(attribute, attributeClass, compilation) is ({ } decorator, { } service))
 			{
-				if (ContributedPair(attribute, attributeClass) is ({ } decorator, { } service))
-				{
-					// A module of another assembly builds a decorator of an internal service into the service's handle, which the chain then decorates.
-					INamedTypeSymbol? handle = HandleProducedBy(via, service, compilation);
-					INamedTypeSymbol decorated = handle ?? service;
-					closed.Add(new DecorateRegistration(
-						decorated.ToDisplayString(FullyQualified), decorated, decorator, order, declarationOrder, location, keys, inherited, via, module, handle is not null, when,
-						leftToModule && ReportsMissingInner(module!, decorator, service, compilation)));
-				}
+				// A module of another assembly builds a decorator of an internal service into the service's handle, which the chain then decorates.
+				INamedTypeSymbol? handle = HandleProducedBy(via, service, compilation);
+				INamedTypeSymbol decorated = handle ?? service;
+				closed.Add(new DecorateRegistration(
+					decorated.ToDisplayString(FullyQualified), decorated, decorator, order, declarationOrder, location, keys, inherited, via, module, handle is not null, when,
+					leftToModule && ReportsMissingInner(module!, decorator, service, compilation)));
 			}
-			else if (attribute.ConstructorArguments.Length == 2
-			         && attribute.ConstructorArguments[0].Value is INamedTypeSymbol openDecorator
-			         && attribute.ConstructorArguments[1].Value is INamedTypeSymbol openService
+			else if (TryReadTypeofPair(attribute, out INamedTypeSymbol openDecorator, out INamedTypeSymbol openService)
 			         && TryReadOpenGenericPair(openDecorator, openService, LocationInfo.From(location), diagnostics) is { } pair)
 			{
 				bool decoratesHandles = false;
-				foreach ((INamedTypeSymbol decorator, OwnerFactoryCall handleVia, INamedTypeSymbol handle, _) in HandleClosings(module, inherited, pair.Mapped, pair.Service, attributeClass.Name, compilation))
+				foreach ((INamedTypeSymbol closing, OwnerFactoryCall handleVia, INamedTypeSymbol handle, _) in HandleClosings(module, inherited, pair.Mapped, pair.Service, attributeClass.Name, compilation))
 				{
-					closed.Add(new DecorateRegistration(handle.ToDisplayString(FullyQualified), handle, decorator, order, declarationOrder, location, keys, inherited, handleVia, module, ThroughHandle: true, When: when));
+					closed.Add(new DecorateRegistration(handle.ToDisplayString(FullyQualified), handle, closing, order, declarationOrder, location, keys, inherited, handleVia, module, ThroughHandle: true, When: when));
 					decoratesHandles = true;
 				}
 
@@ -1852,7 +1876,7 @@ partial class AwaitenGenerator
 
 	/// <summary>
 	///     Reads the <c>[Composite]</c> registrations on a container and its modules: the closed
-	///     <c>[Composite&lt;TComposite, TService&gt;]</c> form and the open generic
+	///     <c>[Composite&lt;TComposite, TService&gt;]</c> form, which a closed <c>typeof</c> pair equals, and the open generic
 	///     <c>[Composite(typeof(C&lt;&gt;), typeof(IService&lt;&gt;))]</c> form, each carrying the composed service,
 	///     the composite and its lifetime (default <see cref="Lifetime.Transient" />). Collected apart from lifetime
 	///     registrations because a composite fronts an existing service after coalescing. A composite inherited from
@@ -1889,6 +1913,11 @@ partial class AwaitenGenerator
 			string? key = NamedKeyArgument(attribute);
 
 			ContributionContext contribution = new(module, inherited ? inheritance : null, location, compilation, sameCompilationModules, diagnostics);
+			if (IsUnassignableContribution(contribution, attribute))
+			{
+				continue;
+			}
+
 			OpenViaOutcome openVia = ResolveOpenContributionVia(attribute, attributeClass, module, contribution, fallbackLocation, inherited);
 			OwnerFactoryCall? via = null;
 			if (openVia.Dropped || (openVia.Via is null && UnavailableContribution(contribution, attribute, attributeClass, out via)))
@@ -1896,26 +1925,21 @@ partial class AwaitenGenerator
 				continue;
 			}
 
-			if (attributeClass.IsGenericType)
+			if (ContributedPair(attribute, attributeClass, compilation) is ({ } composite, { } service))
 			{
-				if (ContributedPair(attribute, attributeClass) is ({ } composite, { } service))
-				{
-					// A module of another assembly builds a composite of an internal service into the service's handle, which it then fronts.
-					INamedTypeSymbol? handle = HandleProducedBy(via, service, compilation);
-					INamedTypeSymbol composed = handle ?? service;
-					closed.Add(new CompositeRegistration(
-						composed.ToDisplayString(FullyQualified), composed, composite, lifetime, location, key, via, module, handle is not null, handle is not null ? service : null));
-				}
+				// A module of another assembly builds a composite of an internal service into the service's handle, which it then fronts.
+				INamedTypeSymbol? handle = HandleProducedBy(via, service, compilation);
+				INamedTypeSymbol composed = handle ?? service;
+				closed.Add(new CompositeRegistration(
+					composed.ToDisplayString(FullyQualified), composed, composite, lifetime, location, key, via, module, handle is not null, handle is not null ? service : null));
 			}
-			else if (attribute.ConstructorArguments.Length == 2
-			         && attribute.ConstructorArguments[0].Value is INamedTypeSymbol openComposite
-			         && attribute.ConstructorArguments[1].Value is INamedTypeSymbol openService
+			else if (TryReadTypeofPair(attribute, out INamedTypeSymbol openComposite, out INamedTypeSymbol openService)
 			         && TryReadOpenGenericPair(openComposite, openService, LocationInfo.From(location), diagnostics) is { } pair)
 			{
 				bool composesHandles = false;
-				foreach ((INamedTypeSymbol composite, OwnerFactoryCall handleVia, INamedTypeSymbol handle, INamedTypeSymbol service) in HandleClosings(module, inherited, pair.Mapped, pair.Service, attributeClass.Name, compilation))
+				foreach ((INamedTypeSymbol closing, OwnerFactoryCall handleVia, INamedTypeSymbol handle, INamedTypeSymbol hiddenService) in HandleClosings(module, inherited, pair.Mapped, pair.Service, attributeClass.Name, compilation))
 				{
-					closed.Add(new CompositeRegistration(handle.ToDisplayString(FullyQualified), handle, composite, lifetime, location, key, handleVia, module, ThroughHandle: true, HiddenService: service));
+					closed.Add(new CompositeRegistration(handle.ToDisplayString(FullyQualified), handle, closing, lifetime, location, key, handleVia, module, ThroughHandle: true, HiddenService: hiddenService));
 					composesHandles = true;
 				}
 

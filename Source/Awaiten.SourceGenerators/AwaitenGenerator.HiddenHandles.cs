@@ -266,10 +266,10 @@ partial class AwaitenGenerator
 		return providers;
 
 		// A closed [Composite] of the module registers its service too: its factory builds the handle, fronting no members when no module registers any.
-		static bool ComposesHandle(INamedTypeSymbol module, INamedTypeSymbol handle)
+		bool ComposesHandle(INamedTypeSymbol module, INamedTypeSymbol handle)
 			=> module.GetAttributes().Any(attribute => attribute.AttributeClass is { Name: "CompositeAttribute", } attributeClass
 			                                           && attributeClass.ContainingNamespace?.ToDisplayString() == AttributeNamespace
-			                                           && ContributedPair(attribute, attributeClass) is (not null, { } service)
+			                                           && ContributedPair(attribute, attributeClass, compilation) is (not null, { } service)
 			                                           && HiddenHandleName(service) == handle.Name);
 
 		static IEnumerable<INamedTypeSymbol> TypesOf(IMethodSymbol method)

@@ -28,7 +28,7 @@
  AWT124  | Awaiten   | Error    | A decorator has no single constructor parameter that receives the inner instance (none, or several with none converting to all the others)
  AWT125  | Awaiten   | Error    | An open generic registration's implementation and service have different arity, or one of them is nested in a generic type
  AWT126  | Awaiten   | Error    | A required closed type violates the open generic implementation's type-parameter constraints, and no other registration accepts it
- AWT127  | Awaiten   | Error    | The typeof-argument form of a lifetime attribute must receive an unbound open generic type
+ AWT127  | Awaiten   | Error    | The typeof form of a lifetime attribute, [Decorate] or [Composite] pairs an unbound generic type with a closed or non-generic one
  AWT128  | Awaiten   | Error    | An open generic implementation does not expose its service with type parameters in declaration order
  AWT129  | Awaiten   | Error    | Open generic expansion nested too deep, indicating an unbounded generic recursion
  AWT130  | Awaiten   | Error    | A [Composite] implementation has no collection parameter of the composed service to fan out to
@@ -105,7 +105,7 @@
  AWT203  | Awaiten   | Error    | A self-compiled module [Scan] or registration hook has a parameter type inaccessible outside the module's assembly, so the generated hook wrapper cannot expose it
  AWT204  | Awaiten   | Error    | A self-compiled module [Scan] or registration hook parameter carries [FromKey]/[Inject] metadata the generated hook wrapper cannot mirror
  AWT205  | Awaiten   | Warning  | User code constructs an Owned<T> disposal handle with new, although only the container should create one
- AWT206  | Awaiten   | Error    | A closed typeof registration's implementation is not a class or interface assignable to its service
+ AWT206  | Awaiten   | Error    | The implementation, decorator or composite of a closed typeof registration is not a class or interface assignable to its service
  AWT207  | Awaiten   | Error    | Eager, EagerWhen or Instance is set on an open generic typeof registration, but each needs a closed type
  AWT208  | Awaiten   | Error    | The Factory of an open generic typeof registration is not a generic method with the service's number of type parameters
  AWT209  | Awaiten   | Error    | A closing of an open generic typeof registration violates the constraints of its generic Factory, so the closing is skipped

@@ -50,7 +50,8 @@ public sealed class CompositeAttribute<TComposite, TService> : Attribute
 ///     one attribute installs a façade over all closings of <c>IHandler&lt;&gt;</c>. Resolving
 ///     <c>IHandler&lt;Order&gt;</c> yields the <c>CompositeHandler&lt;Order&gt;</c> fanning out to the other
 ///     <c>IHandler&lt;Order&gt;</c> registrations. Uses <see cref="Type" /> arguments because an unbound generic
-///     like <c>typeof(IHandler&lt;&gt;)</c> cannot be a type argument.
+///     like <c>typeof(IHandler&lt;&gt;)</c> cannot be a type argument. With two closed or non-generic types it equals
+///     <see cref="CompositeAttribute{TComposite,TService}" />.
 /// </summary>
 /// <remarks>
 ///     A closed composite is synthesized for every closing already present in the graph. The composite's arity must
@@ -63,19 +64,22 @@ public sealed class CompositeAttribute<TComposite, TService> : Attribute
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = false)]
 public sealed class CompositeAttribute : Attribute
 {
-	/// <summary>Fronts every closing of <paramref name="service" /> with the matching closing of <paramref name="composite" />.</summary>
-	/// <param name="composite">The open generic composite, e.g. <c>typeof(CompositeHandler&lt;&gt;)</c>.</param>
-	/// <param name="service">The open generic service to front, e.g. <c>typeof(IHandler&lt;&gt;)</c>.</param>
+	/// <summary>
+	///     Fronts <paramref name="service" /> with <paramref name="composite" />, or every closing of an open generic
+	///     <paramref name="service" /> with the matching closing of <paramref name="composite" />.
+	/// </summary>
+	/// <param name="composite">The composite, e.g. <c>typeof(CompositeHandler&lt;&gt;)</c>. Open generic exactly when <paramref name="service" /> is.</param>
+	/// <param name="service">The service to front, e.g. <c>typeof(IHandler&lt;&gt;)</c>.</param>
 	public CompositeAttribute(Type composite, Type service)
 	{
 		Composite = composite;
 		Service = service;
 	}
 
-	/// <summary>The open generic composite type, e.g. <c>typeof(CompositeHandler&lt;&gt;)</c>.</summary>
+	/// <summary>The composite type, e.g. <c>typeof(CompositeHandler&lt;&gt;)</c>.</summary>
 	public Type Composite { get; }
 
-	/// <summary>The open generic service type whose closings are fronted, e.g. <c>typeof(IHandler&lt;&gt;)</c>.</summary>
+	/// <summary>The fronted service type, or the open generic one whose closings are fronted, e.g. <c>typeof(IHandler&lt;&gt;)</c>.</summary>
 	public Type Service { get; }
 
 	/// <summary>
