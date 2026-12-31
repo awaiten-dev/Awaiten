@@ -185,7 +185,7 @@ public class ConditionalDecoratorTests
 
 		await That(result.Diagnostics).IsEmpty();
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
-		int creator = source.IndexOf("async global::System.Threading.Tasks.Task<global::MyCode.IClient> CreateAsyncClientAsync()", StringComparison.Ordinal);
+		int creator = source.IndexOf("async global::System.Threading.Tasks.Task<global::MyCode.IClient> __CreateAsyncClientAsync()", StringComparison.Ordinal);
 		int guard = source.IndexOf("if (!__s.__root.__when0)", StringComparison.Ordinal);
 		await That(creator).IsGreaterThan(0);
 		await That(guard).IsGreaterThan(creator)
