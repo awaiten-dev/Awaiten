@@ -1301,7 +1301,7 @@ public class ModuleHiddenServiceTests
 			string crossSource = cross.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
 			await That(sameSource).DoesNotContain("global::Awaiten.IAwaitenResolver<global::Lib.IPublic>")
-				.And.Contains("'Lib.IPublic' is withheld from by-type resolution on the container root");
+				.And.Contains("(\"Lib.IPublic\") },").And.Contains("\"Awaiten: '\" + __0 + \"' is withheld from by-type resolution on the container root");
 			await That(crossSource).DoesNotContain("global::Awaiten.IAwaitenResolver<global::Lib.IPublic>")
 				.And.Contains("'Lib.IPublic' is withheld from by-type resolution on the container root")
 				.Because("the alias builds a transient disposable through the handle, which accumulates on the root as the implementation does in the module's own assembly");

@@ -216,9 +216,10 @@ public class CollectionTests
 
 		// Root-withheld: materializing the collection by type off the Root would accumulate the transient
 		// disposables for the container's lifetime, so Resolve on the Root throws guidance; a child scope resolves it.
-		await That(source).Contains("the collection 'System.Collections.Generic.IEnumerable<MyCode.IPlugin>' has a build-on-demand disposable member")
+		await That(source).Contains("{ typeof(global::System.Collections.Generic.IEnumerable<global::MyCode.IPlugin>), __Guidance0(\"System.Collections.Generic.IEnumerable<MyCode.IPlugin>\") },")
+			.And.Contains("\"Awaiten: the collection '\" + __0 + \"' has a build-on-demand disposable member")
 			.Because("the IEnumerable<T> collection dispatch is withheld from the Root when a member is a disposable transient");
-		await That(source).Contains("the collection 'MyCode.IPlugin[]' has a build-on-demand disposable member")
+		await That(source).Contains("{ typeof(global::MyCode.IPlugin[]), __Guidance0(\"MyCode.IPlugin[]\") },")
 			.Because("the T[] collection dispatch is withheld from the Root too");
 	}
 
@@ -741,7 +742,8 @@ public class CollectionTests
 		await That(result.Diagnostics).IsEmpty();
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-		await That(source).Contains("the collection 'System.Collections.Generic.IEnumerable<MyCode.IPlugin>' has an async-tainted member")
+		await That(source).Contains("(\"System.Collections.Generic.IEnumerable<MyCode.IPlugin>\") },")
+			.And.Contains("\"Awaiten: the collection '\" + __0 + \"' has an async-tainted member")
 			.Because("a publicly requested async collection surfaces guidance instead of a generic no-registration error");
 		await That(source).DoesNotContain("new global::MyCode.IPlugin[] { ResolveAsyncPlugin() }")
 			.Because("an async-tainted member has no synchronous resolver, so no synchronous collection literal is emitted for it");
