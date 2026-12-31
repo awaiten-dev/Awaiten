@@ -66,7 +66,7 @@ public sealed partial class ImportedServiceProbeTests
 	public static partial class OpenImportContainer;
 
 	[Container]
-	[ImportServices]
+	[ImportUnregisteredServices]
 	[Singleton<TimeReporter>]
 	public static partial class ImportingContainer;
 
@@ -158,7 +158,7 @@ public sealed partial class ImportedServiceProbeTests
 			using AwaitenServiceProvider provider = new(new ImportingContainer.Root(new AwaitenServiceProviderExternalResolver(host)));
 
 			await That(provider.IsService(typeof(IClock))).IsTrue()
-				.Because("[ImportServices] routes an unregistered type to the host, which has it");
+				.Because("[ImportUnregisteredServices] routes an unregistered type to the host, which has it");
 			await That(ProbeAgreement.Disagreements(provider, [typeof(IClock), typeof(IUnregistered), typeof(TimeReporter),])).IsEmpty();
 		}
 
@@ -169,7 +169,7 @@ public sealed partial class ImportedServiceProbeTests
 			using AwaitenServiceProvider provider = new(new ImportingContainer.Root(new AwaitenServiceProviderExternalResolver(host)));
 
 			await That(provider.IsService(typeof(IUnregistered))).IsFalse()
-				.Because("[ImportServices] does not make every type a service: the host has no such service");
+				.Because("[ImportUnregisteredServices] does not make every type a service: the host has no such service");
 		}
 
 		[Test]
@@ -179,7 +179,7 @@ public sealed partial class ImportedServiceProbeTests
 			using AwaitenServiceProvider provider = new(new ImportingContainer.Root(new AwaitenServiceProviderExternalResolver(host)));
 
 			await That(provider.IsKeyedService(typeof(IClock), "utc")).IsFalse()
-				.Because("[ImportServices] routes only an unkeyed resolve to the host, so GetKeyedService answers null");
+				.Because("[ImportUnregisteredServices] routes only an unkeyed resolve to the host, so GetKeyedService answers null");
 			await That(ProbeAgreement.Disagreements(provider, [typeof(IClock),], "utc")).IsEmpty();
 		}
 

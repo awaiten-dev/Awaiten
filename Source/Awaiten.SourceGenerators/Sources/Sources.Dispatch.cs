@@ -389,7 +389,7 @@ internal static partial class Sources
 
 	/// <summary>
 	///     Emits the Root's advertised <c>ExternalDependencies</c> list (the distinct <c>[ImportService&lt;T&gt;]</c> /
-	///     <c>[ImportServices]</c> service types, empty when there are none) that <c>IAwaitenRoot</c>
+	///     <c>[ImportUnregisteredServices]</c> service types, empty when there are none) that <c>IAwaitenRoot</c>
 	///     requires. The <c>ExternalResolver</c> the container routes those dependencies through is emitted on the
 	///     base <c>Scope</c> (inherited by the Root), so a host can wire each scope independently.
 	/// </summary>
@@ -1751,7 +1751,7 @@ internal static partial class Sources
 	}
 
 	/// <summary>
-	///     Emits the <c>__ResolveExternal</c> helper that routes an <c>[ImportService&lt;T&gt;]</c> / <c>[ImportServices]</c>
+	///     Emits the <c>__ResolveExternal</c> helper that routes an <c>[ImportService&lt;T&gt;]</c> / <c>[ImportUnregisteredServices]</c>
 	///     dependency (optionally under a <c>[FromKey]</c> key) through the external resolver, throwing a clear
 	///     message when no resolver is wired or the service is unavailable. Emitted on the base <c>Scope</c> and
 	///     inherited by the <c>Root</c>. It prefers this scope's own <c>ExternalResolver</c> (a host wires each
@@ -1796,13 +1796,13 @@ internal static partial class Sources
 	///     Emits the <c>__IsImported</c> test the by-type dispatch consults once a request found no registration:
 	///     whether the host provides <c>serviceType</c> under <c>serviceKey</c>, exactly as injection routes a
 	///     dependency of that type. A declared import (<c>__IsDeclaredImport</c>: a closed <c>[ImportService]</c> type or
-	///     a closing of an open one) routes keyed or not; <c>[ImportServices]</c> routes any other unkeyed type, except
+	///     a closing of an open one) routes keyed or not; <c>[ImportUnregisteredServices]</c> routes any other unkeyed type, except
 	///     one the container has but withholds from synchronous resolution, which keeps its guidance.
 	/// </summary>
 	private static void EmitIsImported(StringBuilder builder, int depth, ContainerModel model, bool hasWithheld)
 	{
 		List<string> conditions = new();
-		if (model.ImportServices)
+		if (model.ImportUnregisteredServices)
 		{
 			conditions.Add(hasWithheld ? "(serviceKey == null && !__withheld.ContainsKey(serviceType))" : "serviceKey == null");
 		}
@@ -1871,7 +1871,7 @@ internal static partial class Sources
 	}
 
 	/// <summary>
-	///     The distinct external (<c>[ImportService&lt;T&gt;]</c> / <c>[ImportServices]</c>) service types across
+	///     The distinct external (<c>[ImportService&lt;T&gt;]</c> / <c>[ImportUnregisteredServices]</c>) service types across
 	///     every instance's constructor/factory parameters and <c>[Inject]</c> members, in first-seen order,
 	///     advertised by the Root as <c>ExternalDependencies</c> and used to decide whether the external-resolution
 	///     surface is emitted.

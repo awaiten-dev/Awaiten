@@ -107,7 +107,7 @@ public partial class DiagnosticTests
 		}
 
 		[Test]
-		public async Task ReportsARelationshipOverAnExplicitImportUnderImportServices()
+		public async Task ReportsARelationshipOverAnExplicitImportUnderImportUnregisteredServices()
 		{
 			GeneratorResult result = Generator.Run("""
 			                                       using System;
@@ -119,7 +119,7 @@ public partial class DiagnosticTests
 			                                       public sealed class Reader { public Reader(Lazy<IClock> clock) { } }
 
 			                                       [Container]
-			                                       [ImportServices]
+			                                       [ImportUnregisteredServices]
 			                                       [ImportService<IClock>]
 			                                       [Singleton<Reader>]
 			                                       public static partial class MyContainer;
@@ -395,7 +395,7 @@ public partial class DiagnosticTests
 		[Arguments("Func<Typo>")]
 		[Arguments("Owned<Typo>")]
 		[Arguments("Task<Typo>")]
-		public async Task DoesNotReportARelationshipUnderImportServicesAlone(string relationship)
+		public async Task DoesNotReportARelationshipUnderImportUnregisteredServicesAlone(string relationship)
 		{
 			GeneratorResult result = Generator.Run($$"""
 			                                         using System;
@@ -408,7 +408,7 @@ public partial class DiagnosticTests
 			                                         public sealed class Reader { public Reader({{relationship}} typo) { } }
 
 			                                         [Container]
-			                                         [ImportServices]
+			                                         [ImportUnregisteredServices]
 			                                         [Singleton<Reader>]
 			                                         public static partial class MyContainer;
 			                                         """);
@@ -419,7 +419,7 @@ public partial class DiagnosticTests
 		}
 
 		[Test]
-		public async Task DoesNotReportAParameterizedFuncUnderImportServicesAlone()
+		public async Task DoesNotReportAParameterizedFuncUnderImportUnregisteredServicesAlone()
 		{
 			GeneratorResult result = Generator.Run("""
 			                                       using System;
@@ -431,7 +431,7 @@ public partial class DiagnosticTests
 			                                       public sealed class Reader { public Reader(Func<int, Widget> widget) { } }
 
 			                                       [Container]
-			                                       [ImportServices]
+			                                       [ImportUnregisteredServices]
 			                                       [Singleton<Reader>]
 			                                       public static partial class MyContainer;
 			                                       """);
@@ -442,7 +442,7 @@ public partial class DiagnosticTests
 		}
 
 		[Test]
-		public async Task DoesNotReportAKeyedRelationshipUnderImportServices()
+		public async Task DoesNotReportAKeyedRelationshipUnderImportUnregisteredServices()
 		{
 			GeneratorResult result = Generator.Run("""
 			                                       using System;
@@ -454,18 +454,18 @@ public partial class DiagnosticTests
 			                                       public sealed class Reader { public Reader([FromKey("utc")] Lazy<IClock> clock) { } }
 
 			                                       [Container]
-			                                       [ImportServices]
+			                                       [ImportUnregisteredServices]
 			                                       [Singleton<Reader>]
 			                                       public static partial class MyContainer;
 			                                       """);
 
 			await That(result.Diagnostics).Contains("*AWT101*").AsWildcard()
-				.Because("[ImportServices] does not route a keyed direct dependency either, so the keyed service is simply missing");
+				.Because("[ImportUnregisteredServices] does not route a keyed direct dependency either, so the keyed service is simply missing");
 			await That(result.Diagnostics).DoesNotContain("*AWT242*").AsWildcard();
 		}
 
 		[Test]
-		public async Task DoesNotReportAnInjectedPropertyUnderImportServices()
+		public async Task DoesNotReportAnInjectedPropertyUnderImportUnregisteredServices()
 		{
 			GeneratorResult result = Generator.Run("""
 			                                       using System;
@@ -481,18 +481,18 @@ public partial class DiagnosticTests
 			                                       }
 
 			                                       [Container]
-			                                       [ImportServices]
+			                                       [ImportUnregisteredServices]
 			                                       [Singleton<Reader>]
 			                                       public static partial class MyContainer;
 			                                       """);
 
 			await That(result.Diagnostics).Contains("*AWT101*").AsWildcard()
-				.Because("[ImportServices] does not route an injected property even in its direct form, so the service is simply missing");
+				.Because("[ImportUnregisteredServices] does not route an injected property even in its direct form, so the service is simply missing");
 			await That(result.Diagnostics).DoesNotContain("*AWT242*").AsWildcard();
 		}
 
 		[Test]
-		public async Task DoesNotReportADeferredPropertyOfAnotherAssemblysModuleUnderImportServices()
+		public async Task DoesNotReportADeferredPropertyOfAnotherAssemblysModuleUnderImportUnregisteredServices()
 		{
 			GeneratorResult result = Generator.RunWithGeneratedReferencedAssembly(DeferredLazyClockModule, """
 			                                                                       using Awaiten;
@@ -501,12 +501,12 @@ public partial class DiagnosticTests
 
 			                                                                       [Container]
 			                                                                       [Import(typeof(Lib.GreetingModule))]
-			                                                                       [ImportServices]
+			                                                                       [ImportUnregisteredServices]
 			                                                                       public static partial class MyContainer;
 			                                                                       """);
 
 			await That(result.Diagnostics).Contains("*AWT101*").AsWildcard()
-				.Because("the generated setter fills an injected property, which [ImportServices] does not route even in its direct form");
+				.Because("the generated setter fills an injected property, which [ImportUnregisteredServices] does not route even in its direct form");
 			await That(result.Diagnostics).DoesNotContain("*AWT242*").AsWildcard();
 		}
 

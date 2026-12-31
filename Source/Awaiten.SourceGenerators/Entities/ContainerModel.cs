@@ -8,8 +8,8 @@ namespace Awaiten.SourceGenerators.Entities;
 ///     emission. <see cref="ErrorsElsewhere" /> marks a container whose graph is broken by an error another declaration
 ///     reports, its extended base, an imported module of its assembly or a module of its assembly that AWT243 skips, so
 ///     only its shell is emitted.
-///     <see cref="ImportServices" />, <see cref="ImportedServices" /> and <see cref="ImportedDefinitions" /> are the types the container leaves to
-///     the host: <c>[ImportServices]</c>, the closed <c>[ImportService]</c> types and the unbound generic
+///     <see cref="ImportUnregisteredServices" />, <see cref="ImportedServices" /> and <see cref="ImportedDefinitions" /> are the types the container leaves to
+///     the host: <c>[ImportUnregisteredServices]</c>, the closed <c>[ImportService]</c> types and the unbound generic
 ///     definitions of the open ones. <see cref="Factories" /> are the factories the container generates for its private
 ///     implementations, so a container that extends it can build them, <see cref="Wrappers" /> forward to its private
 ///     members its registrations name, and <see cref="Faults" /> record why it generates no factory for the others.
@@ -38,7 +38,7 @@ internal sealed record ContainerModel(
 	EquatableArray<string> VarianceCandidates = default,
 	EquatableArray<KeyedServiceMembers> KeyedCollections = default,
 	bool ErrorsElsewhere = false,
-	bool ImportServices = false,
+	bool ImportUnregisteredServices = false,
 	EquatableArray<string> ImportedServices = default,
 	EquatableArray<string> ImportedDefinitions = default,
 	EquatableArray<RegistrationFactory> Factories = default,
@@ -50,7 +50,7 @@ internal sealed record ContainerModel(
 	bool DeclaresNotNullWhen = false,
 	EquatableArray<ConventionWrapper> ConventionWrappers = default)
 {
-	public bool Imports => ImportServices || ImportedServices.Count > 0 || ImportedDefinitions.Count > 0;
+	public bool Imports => ImportUnregisteredServices || ImportedServices.Count > 0 || ImportedDefinitions.Count > 0;
 
 	public bool HasErrors
 	{

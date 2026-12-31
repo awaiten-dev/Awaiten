@@ -107,7 +107,7 @@ See [AWT102](../09-diagnostics.md#awt102).
 
 ### An imported service is missing at run time
 
-**Symptom:** Resolving a service that depends on an `[ImportService]` or `[ImportServices]` type throws, naming the imported service.
+**Symptom:** Resolving a service that depends on an `[ImportService]` or `[ImportUnregisteredServices]` type throws, naming the imported service.
 
 **Causes and fixes:**
 

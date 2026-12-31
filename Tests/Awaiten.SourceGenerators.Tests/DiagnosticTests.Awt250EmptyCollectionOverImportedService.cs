@@ -181,7 +181,7 @@ public partial class DiagnosticTests
 		}
 
 		[Test]
-		public async Task DoesNotReportUnderImportServicesAlone()
+		public async Task DoesNotReportUnderImportUnregisteredServicesAlone()
 		{
 			GeneratorResult result = Generator.Run("""
 			                                       using System.Collections.Generic;
@@ -193,7 +193,7 @@ public partial class DiagnosticTests
 			                                       public sealed class Reader { public Reader(IEnumerable<IClock> clocks) { } }
 
 			                                       [Container]
-			                                       [ImportServices]
+			                                       [ImportUnregisteredServices]
 			                                       [Singleton<Reader>]
 			                                       public static partial class MyContainer;
 			                                       """);

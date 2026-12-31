@@ -219,7 +219,7 @@ public class ModuleClosingOverInternalTypeTests
 		[Test]
 		public async Task TheBlanketImport_AsksTheHostWhenTheModuleRegistersNoDefinition()
 		{
-			GeneratorResult result = Generator.RunWithGeneratedReferencedAssembly(Library(registrations: ""), Consumer("[ImportServices]"));
+			GeneratorResult result = Generator.RunWithGeneratedReferencedAssembly(Library(registrations: ""), Consumer("[ImportUnregisteredServices]"));
 
 			await That(result.Diagnostics).IsEmpty();
 			await That(ContainerSource(result)).Contains($"{QualifiedHandle}.FromImport(__s.__ResolveExternal({QualifiedHandle}.ServiceType, null))");
@@ -292,7 +292,7 @@ public class ModuleClosingOverInternalTypeTests
 		[Test]
 		public async Task TheBlanketImport_KeepsTheModulesOpenRegistration()
 		{
-			GeneratorResult result = Generator.RunWithGeneratedReferencedAssembly(Library(), Consumer("[ImportServices]"));
+			GeneratorResult result = Generator.RunWithGeneratedReferencedAssembly(Library(), Consumer("[ImportUnregisteredServices]"));
 			string container = ContainerSource(result);
 
 			await That(result.Diagnostics).IsEmpty();

@@ -448,13 +448,13 @@ internal static class Diagnostics
 		helpLinkUri: HelpLink("AWT123"));
 
 	/// <summary>
-	///     <see cref="DecoratedServiceNotRegistered">AWT123</see> under <c>[ImportServices]</c>, which routes an unregistered
+	///     <see cref="DecoratedServiceNotRegistered">AWT123</see> under <c>[ImportUnregisteredServices]</c>, which routes an unregistered
 	///     service to the host but declares none imported, so a decorator does not wrap it.
 	/// </summary>
 	public static readonly DiagnosticDescriptor DecoratedServiceNotImported = new(
 		"AWT123",
 		DecoratedServiceNotRegistered.Title,
-		"'{0}' is decorated by '{1}' but has no registration to decorate, and [ImportServices] declares no service imported; register the service, or declare it with [ImportService] so the decorator wraps the instance the host provides",
+		"'{0}' is decorated by '{1}' but has no registration to decorate, and [ImportUnregisteredServices] declares no service imported; register the service, or declare it with [ImportService] so the decorator wraps the instance the host provides",
 		"Awaiten",
 		DiagnosticSeverity.Error,
 		isEnabledByDefault: true,
@@ -669,7 +669,7 @@ internal static class Diagnostics
 
 	/// <summary>
 	///     A container-side composition attribute (a lifetime registration, <c>[Scan]</c>, <c>[Decorate]</c>,
-	///     <c>[Composite]</c>, <c>[Import]</c>, <c>[ImportService]</c>/<c>[ImportServices]</c>, or
+	///     <c>[Composite]</c>, <c>[Import]</c>, <c>[ImportService]</c>/<c>[ImportUnregisteredServices]</c>, or
 	///     <c>[InjectProperty]</c>) is applied to a class in an assembly that declares no <c>[Container]</c>.
 	///     Composition belongs on the <c>[Container]</c> composition root (or an imported <c>[Module]</c>); a
 	///     domain or application assembly should stay free of Awaiten's composition attributes. The consumer-side
@@ -929,7 +929,7 @@ internal static class Diagnostics
 
 	/// <summary>
 	///     An imported <c>[Module]</c> declares no <c>[Singleton]</c>/<c>[Transient]</c>/<c>[Scoped]</c>
-	///     registration, <c>[Scan]</c>, <c>[Decorate]</c>, <c>[Composite]</c>, <c>[ImportServices]</c> or
+	///     registration, <c>[Scan]</c>, <c>[Decorate]</c>, <c>[Composite]</c>, <c>[ImportUnregisteredServices]</c> or
 	///     <c>[ImportService]</c>, so the import contributes nothing, most likely the module is incomplete or the
 	///     wrong type was named.
 	/// </summary>
@@ -2219,7 +2219,7 @@ internal static class Diagnostics
 	///     <see cref="AwaitenAnalyzer" /> at the call, where a deliberate call can be suppressed in source. A receiver typed
 	///     as an Awaiten interface, a type argument that is a type parameter, a <c>Type</c> other than a
 	///     <c>typeof</c> argument, a key other than a constant, <c>TryResolve</c>, a service left to the host
-	///     (<c>[ImportService]</c>, <c>[ImportServices]</c>) and a container from a referenced assembly are not checked.
+	///     (<c>[ImportService]</c>, <c>[ImportUnregisteredServices]</c>) and a container from a referenced assembly are not checked.
 	/// </summary>
 	public static readonly DiagnosticDescriptor TypedResolveOfUnprovidedService = new(
 		"AWT218",
@@ -2591,7 +2591,7 @@ internal static class Diagnostics
 	/// <summary>
 	///     A relationship (<c>Func&lt;T&gt;</c>, <c>Lazy&lt;T&gt;</c>, <c>Owned&lt;T&gt;</c>, <c>Task&lt;T&gt;</c> and their
 	///     combinations) over a service the container imports from its external resolver through <c>[ImportService]</c>
-	///     (the blanket <c>[ImportServices]</c> declares no service host-owned, so it keeps AWT101). Only a direct dependency is
+	///     (the blanket <c>[ImportUnregisteredServices]</c> declares no service host-owned, so it keeps AWT101). Only a direct dependency is
 	///     routed to the external resolver, which hands back an instance, so the relationship would resolve from the
 	///     graph, which has no registration of the service. Reported instead of AWT101, which would point at a
 	///     registration that AWT175 forbids.
@@ -2721,7 +2721,7 @@ internal static class Diagnostics
 	///     A collection (any sequence shape, the awaited and asynchronous ones and a keyed dictionary included) whose
 	///     element type the container imports through <c>[ImportService]</c>, closed or as a closing of an open import, and
 	///     that has no member, not even a variance match. The external resolver serves only a direct dependency, so the
-	///     collection is always empty. The blanket <c>[ImportServices]</c> declares no service host-owned, so a collection
+	///     collection is always empty. The blanket <c>[ImportUnregisteredServices]</c> declares no service host-owned, so a collection
 	///     under it alone is not reported.
 	/// </summary>
 	public static readonly DiagnosticDescriptor EmptyCollectionOverImportedService = new(

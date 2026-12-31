@@ -47,7 +47,7 @@ public static partial class CoffeeShop;
 ## Features
 
 - **Aligned lifetimes and scopes.** Awaiten lifetimes map to `ServiceLifetime`, and one Awaiten scope aligns to each MS.DI scope, such as an ASP.NET Core request.
-- **Host services in the graph.** `[ImportService<T>]` and `[ImportServices]` let the container depend on host registrations, and `VerifyAwaitenContainers()` checks at startup that they exist.
+- **Host services in the graph.** `[ImportService<T>]` and `[ImportUnregisteredServices]` let the container depend on host registrations, and `VerifyAwaitenContainers()` checks at startup that they exist.
 - **Async initialization.** An async-initialized service is projected as `Task<T>`; `WithInitialization()` warms the container on startup, and under `AsyncSafety.SyncAfterInit` consumers take the bare type.
 - **Keyed services.** Keyed registrations are projected under their key, so `[FromKeyedServices]` and `GetKeyedService` reach them.
 - **Disposal once.** Awaiten disposes everything it built exactly once, with the scope that owns it, including dependencies MS.DI never sees.

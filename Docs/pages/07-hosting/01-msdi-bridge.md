@@ -198,7 +198,7 @@ What the probe reports:
 - **Everything the container dispatches**, not merely what it advertises as a registration: a registration, the [relationship shapes](../06-resolution/02-relationships.md) over it, the synthesized [collections](../06-resolution/03-collections.md) and [keyed dictionaries](../06-resolution/04-keyed-dictionaries.md), the awaited views over those, and a [variance](../06-resolution/08-generic-variance.md)-compatible closing of a registered variant generic interface. The answer comes from the container itself, through `IAwaitenRoot.GetResolvability`.
 - **Existence, not buildability**, which is MS.DI's own semantics. A disposable transient asked on the root is reported, and so is an async-initialized service asked synchronously, as `AsyncOnly`. Resolving either throws the container's guidance naming the fix rather than returning `null`, so the failure lands at the cause instead of letting a host bind the parameter from somewhere else.
 - **Keyed async-only services.** The container serves `Task<T>` of an unkeyed async-only service itself, but no relationship shape under a key, so for a keyed async-only service the bridge adds its own keyed `Task<T>` projection, which `IsKeyedService` reports and `GetKeyedService` resolves.
-- **Imported services** are the host's to answer, because `GetService` asks the host for them. When the container's external resolver is an `AwaitenServiceProviderExternalResolver`, the probe asks that provider's own `IServiceProviderIsService`, or `IServiceProviderIsKeyedService` under a key. So `[ImportServices]` reports only the types the host has, not every type. Any other resolver, or a host provider without the probe, reports `false`.
+- **Imported services** are the host's to answer, because `GetService` asks the host for them. When the container's external resolver is an `AwaitenServiceProviderExternalResolver`, the probe asks that provider's own `IServiceProviderIsService`, or `IServiceProviderIsKeyedService` under a key. So `[ImportUnregisteredServices]` reports only the types the host has, not every type. Any other resolver, or a host provider without the probe, reports `false`.
 - **No probe without metadata.** Wrapping a bare scope rather than a `Root` leaves the provider without metadata, and it then does not offer the probe at all, so the framework keeps its own fallback.
 
 <details>
@@ -257,7 +257,7 @@ Pair this with `[Container(AsyncSafety = AsyncSafety.SyncAfterInit)]` so warmed 
 
 ## Verify external dependencies at startup
 
-An Awaiten graph can depend on host services through `[ImportService<T>]` and `[ImportServices]`. See [External services](./02-external-services.mdx). Verify they are actually registered before you serve traffic.
+An Awaiten graph can depend on host services through `[ImportService<T>]` and `[ImportUnregisteredServices]`. See [External services](./02-external-services.mdx). Verify they are actually registered before you serve traffic.
 
 ```csharp
 provider.VerifyAwaitenContainers();
@@ -293,5 +293,5 @@ With `[Singleton<SyrupShelf>]` on the container, an MS.DI consumer takes `SyrupS
 ## Where to go next
 
 - [Async initialization](../04-core-concepts/03-async-initialization.md) for the initialization the hosted service drives.
-- [External services](./02-external-services.mdx) for `[ImportService<T>]` and `[ImportServices]`.
+- [External services](./02-external-services.mdx) for `[ImportService<T>]` and `[ImportUnregisteredServices]`.
 - [Migrating from MS.DI](./03-migrate-from-msdi.md) to move an existing `IServiceCollection` setup to Awaiten, one group of services at a time.

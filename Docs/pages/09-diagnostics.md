@@ -664,7 +664,7 @@ Only a call on the generated `Root` or `Scope` that names a closed type in sourc
 - a call through `IAwaitenRoot` or another interface, because the receiver does not reveal which container answers,
 - a type parameter as the type argument, a `Type` other than a `typeof(...)` argument, or a key other than a constant string, `enum` value or `typeof(...)`,
 - `TryResolve`, which reports a missing service by returning `false`,
-- a service the host provides (`[ImportService]`, `[ImportServices]`),
+- a service the host provides (`[ImportService]`, `[ImportUnregisteredServices]`),
 - a closed variant generic interface, such as `IHandler<Cat>`, when the container registers a variant interface that the run-time variance fallback may route it to,
 - a container declared in a referenced assembly.
 
@@ -2119,7 +2119,7 @@ public static partial class CoffeeShop;
 A `[Decorate]` names a service with no registration to decorate.
 :::
 
-Without `Keys` or `AllKeys`, a decorator wraps only unkeyed registrations, so a service registered only under keys counts as not registered. A service declared with `[ImportService<T>]` is [decorated](./05-registration/03-decorators.md#decorate-an-imported-service) without a registration, except by a decorator with `AllKeys`, whose keys only the host knows, or by an open decorator over an open import, whose closings the container does not know. `[ImportServices]` declares no service imported, so it does not count. A decorator with an empty `Keys` selects nothing to decorate, so it is reported whether the service is registered, imported or an open generic. An open generic `[Decorate(typeof(D<>), typeof(IService<>))]` without `Keys` that matches no closing decorates nothing and is not reported as AWT123 but as the warning [AWT249](#awt249) when the container declares it itself rather than importing it from a module or inheriting it from a base, like an open composite.
+Without `Keys` or `AllKeys`, a decorator wraps only unkeyed registrations, so a service registered only under keys counts as not registered. A service declared with `[ImportService<T>]` is [decorated](./05-registration/03-decorators.md#decorate-an-imported-service) without a registration, except by a decorator with `AllKeys`, whose keys only the host knows, or by an open decorator over an open import, whose closings the container does not know. `[ImportUnregisteredServices]` declares no service imported, so it does not count. A decorator with an empty `Keys` selects nothing to decorate, so it is reported whether the service is registered, imported or an open generic. An open generic `[Decorate(typeof(D<>), typeof(IService<>))]` without `Keys` that matches no closing decorates nothing and is not reported as AWT123 but as the warning [AWT249](#awt249) when the container declares it itself rather than importing it from a module or inheriting it from a base, like an open composite.
 
 <ApplyFix id="AWT123">
 
@@ -5957,7 +5957,7 @@ public static partial class CoffeeShop;
 A relationship such as `Func<T>`, `Lazy<T>`, `Owned<T>` or `Task<T>` targets a service that the container imports from its external resolver with `[ImportService]`.
 :::
 
-The external resolver hands back an instance, so only a direct dependency of the imported service is routed to it. The relationship would resolve from the graph, which has no registration of the service. It is reported for an `Optional` injected property too, because nothing could ever fill it. Under `[ImportServices]` alone, which declares no type imported, an unregistered relationship is [AWT101](#awt101), as is an unregistered injected property even in its direct form.
+The external resolver hands back an instance, so only a direct dependency of the imported service is routed to it. The relationship would resolve from the graph, which has no registration of the service. It is reported for an `Optional` injected property too, because nothing could ever fill it. Under `[ImportUnregisteredServices]` alone, which declares no type imported, an unregistered relationship is [AWT101](#awt101), as is an unregistered injected property even in its direct form.
 
 <ApplyFix id="AWT242">
 
@@ -5991,7 +5991,7 @@ public static partial class CoffeeShop;
 A collection, such as `IEnumerable<T>`, `IReadOnlyList<T>`, `T[]`, `IAsyncEnumerable<T>` or a keyed dictionary, has an element type that the container imports with `[ImportService]`, as a closed type or as a closing of an open import, and no member.
 :::
 
-The external resolver serves only a direct dependency, and a collection contains only the container's own registrations, including variance matches, so the collection is always empty. Under `[ImportServices]` alone, which declares no type imported, an empty collection of an unregistered type is not reported.
+The external resolver serves only a direct dependency, and a collection contains only the container's own registrations, including variance matches, so the collection is always empty. Under `[ImportUnregisteredServices]` alone, which declares no type imported, an empty collection of an unregistered type is not reported.
 
 <ApplyFix id="AWT250">
 
@@ -6144,7 +6144,7 @@ These guard the line between your domain and the container. They are warnings, s
 ### AWT134: Composition attribute outside a composition root \{#awt134\}
 
 :::warning[Warning]
-A container-side composition attribute (a lifetime registration, `[Scan]`, `[Decorate]`, `[Composite]`, `[Import]`, `[ImportService]`, `[ImportServices]` or `[InjectProperty]`) is applied to a class in an assembly that declares no `[Container]`.
+A container-side composition attribute (a lifetime registration, `[Scan]`, `[Decorate]`, `[Composite]`, `[Import]`, `[ImportService]`, `[ImportUnregisteredServices]` or `[InjectProperty]`) is applied to a class in an assembly that declares no `[Container]`.
 :::
 
 A `[Module]` class is exempt, since it is composition code a container imports; domain code should stay free of these attributes. This is a best-effort guard: it stays silent in an assembly that also declares the `[Container]`, where the cross-assembly boundary is better enforced by an architecture test.

@@ -187,7 +187,7 @@ public static partial class CoffeeShop;
 public sealed class CheckoutCounter(IPaymentTerminal terminal);
 ```
 
-While a group is half moved, `[ImportServices]` lets every unregistered, unkeyed direct dependency fall through to the host instead of naming each one. A keyed dependency and an injected property still need an `[ImportService<T>]`. It trades away the missing-dependency check, so replace it with `[ImportService<T>]` declarations once the group is done. See [External services](./02-external-services.mdx).
+While a group is half moved, `[ImportUnregisteredServices]` lets every unregistered, unkeyed direct dependency fall through to the host instead of naming each one. A keyed dependency and an injected property still need an `[ImportService<T>]`. It trades away the missing-dependency check, so replace it with `[ImportService<T>]` declarations once the group is done. See [External services](./02-external-services.mdx).
 
 :::tip
 `LifetimeSafety.Loose` on the container lets a disposable transient resolve from the root, as MS.DI allows. It can help while code still relies on that, but the strict default with [`Owned<T>`](../04-core-concepts/06-owned.md) is the leak-free target. See [Lifetime safety](../04-core-concepts/04-lifetime-safety.md).

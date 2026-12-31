@@ -69,7 +69,7 @@ The closed entry has to change at least one of `Key`, `Optional` and `Deferred`.
 
 ## Any dependency shape works
 
-A container-side property resolves the same way a constructor parameter does: relationships, collections, and keyed registrations all work. The one difference is [`[ImportServices]`](../07-hosting/02-external-services.mdx#fall-through-everything-with-importservices): an unregistered property does not fall through to the external provider, it is a missing dependency like any other. Each entry carries its own `Optional`, `Deferred`, and `Key`.
+A container-side property resolves the same way a constructor parameter does: relationships, collections, and keyed registrations all work. The one difference is [`[ImportUnregisteredServices]`](../07-hosting/02-external-services.mdx#fall-through-everything-with-importunregisteredservices): an unregistered property does not fall through to the external provider, it is a missing dependency like any other. Each entry carries its own `Optional`, `Deferred`, and `Key`.
 
 ### Select a keyed registration with `Key`
 

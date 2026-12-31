@@ -25,6 +25,6 @@ namespace Awaiten;
 ///     </para>
 /// </remarks>
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
-public sealed class ImportServicesAttribute : Attribute
+public sealed class ImportUnregisteredServicesAttribute : Attribute
 {
 }

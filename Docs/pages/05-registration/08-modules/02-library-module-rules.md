@@ -39,7 +39,7 @@ It reads from the implementation's metadata which of the module's [async initial
 
 ### Injected properties
 
-- An `[Inject]` property becomes a factory parameter with the property's name, and the factory assigns it, an internal one too, which a container in another assembly can't even see. Such a container resolves the parameter like the property, so `[ImportServices]` doesn't take a missing service from the host for it ([AWT101](../../09-diagnostics.md#awt101)).
+- An `[Inject]` property becomes a factory parameter with the property's name, and the factory assigns it, an internal one too, which a container in another assembly can't even see. Such a container resolves the parameter like the property, so `[ImportUnregisteredServices]` doesn't take a missing service from the host for it ([AWT101](../../09-diagnostics.md#awt101)).
 - A property marked `Optional` becomes an optional parameter with a presence flag: a container that registers the service sets the flag, so the factory assigns the service even when it resolves to `null`, and a container that doesn't register it leaves the property as it is. This works for a value type such as `Owned<T>` and for up to four init-only properties of one type too, since the factory needs an object initializer for each combination of them that is present.
 - A property marked `Deferred` gets a generated setter, which a container calls after it built the instance, so it can still break a cycle.
 - A property marked both is assigned through the setter when the service is registered.
@@ -174,9 +174,9 @@ The container decides who provides the closing:
 
 | The container | What happens |
 |---|---|
-| imports the definition from its host, with `[ImportService(typeof(ILogger<>))]` or with `[ImportServices]` when nothing registers it | It asks its external resolver for the closed type the handle records and passes the host's instance on. As for any injected property, `[ImportServices]` doesn't cover an `[Inject]` property. A `[FromKey]` key is forwarded. The host owns the instance, so the container never disposes it. |
+| imports the definition from its host, with `[ImportService(typeof(ILogger<>))]` or with `[ImportUnregisteredServices]` when nothing registers it | It asks its external resolver for the closed type the handle records and passes the host's instance on. As for any injected property, `[ImportUnregisteredServices]` doesn't cover an `[Inject]` property. A `[FromKey]` key is forwarded. The host owns the instance, so the container never disposes it. |
 | keeps the module's own open registration of the definition, such as `[Singleton(typeof(Log<>), typeof(ILog<>))]` | It builds the closing through a factory the module generated from that registration. It has the registration's lifetime, and the container disposes it. Only an unkeyed closing is built this way, so a keyed one comes from the host. |
-| imports the definition with `[ImportService]` and also registers it, itself or through a module | [AWT175](../../09-diagnostics.md#awt175), as it does for a closing it can name, while `[ImportServices]` leaves the module's registration in place. |
+| imports the definition with `[ImportService]` and also registers it, itself or through a module | [AWT175](../../09-diagnostics.md#awt175), as it does for a closing it can name, while `[ImportUnregisteredServices]` leaves the module's registration in place. |
 | lives in the module's own assembly, or in one it grants `InternalsVisibleTo` | It closes the definition itself. |
 
 Anything else is [AWT253](../../09-diagnostics.md#awt253) in the container:

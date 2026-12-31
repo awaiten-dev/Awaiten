@@ -142,7 +142,7 @@ public partial class DiagnosticTests
 				registrations: "[Singleton<Service>]",
 				types: "public sealed class Service { public Service(Lib.Clock clock) { } }");
 
-			GeneratorResult result = Run(setup, first, Library("Second", registrations: ""), ImportFirst.Replace("[Container]", "[Container]\n[ImportServices]"));
+			GeneratorResult result = Run(setup, first, Library("Second", registrations: ""), ImportFirst.Replace("[Container]", "[Container]\n[ImportUnregisteredServices]"));
 
 			await That(result.Diagnostics).HasSingle().Which.IsEqualTo(Expected("First.Service", verb: "takes", line: "7"))
 				.Because("the container asks its host for the clock by naming its type");
@@ -276,7 +276,7 @@ public partial class DiagnosticTests
 		{
 			string first = Library("First", clock, registrations, types);
 
-			GeneratorResult result = Run(Setup.ImplementationAssembly, first, Library("Second", registrations: ""), ImportFirst.Replace("[Container]", "[Container]\n[ImportServices]"));
+			GeneratorResult result = Run(Setup.ImplementationAssembly, first, Library("Second", registrations: ""), ImportFirst.Replace("[Container]", "[Container]\n[ImportUnregisteredServices]"));
 
 			await That(result.Diagnostics).HasSingle().Which.IsEqualTo(Expected(needer, verb: verb, type: type, line: "7"))
 				.Because("decorators, composites, open generic closings, runtime arguments, hooks, async initializers, decorator predicates and deferred setters each make the container spell the type, here of a clock it asks its host for");

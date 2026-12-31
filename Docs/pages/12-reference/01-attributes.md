@@ -187,12 +187,12 @@ Declares a service the host provides: every direct dependency of that type, keye
 
 Goes on a container or module, any number of times. Registering the same type on the container as well is an error ([AWT175](../09-diagnostics.md#awt175)).
 
-### ImportServices
+### ImportUnregisteredServices
 
-Routes every unkeyed direct dependency that has no registration to the external resolver. It trades the compile-time missing-dependency check for flexibility, so prefer `[ImportService]` per type. It has no properties. See [External services](../07-hosting/02-external-services.mdx#fall-through-everything-with-importservices).
+Routes every unkeyed direct dependency that has no registration to the external resolver. It trades the compile-time missing-dependency check for flexibility, so prefer `[ImportService]` per type. It has no properties. See [External services](../07-hosting/02-external-services.mdx#fall-through-everything-with-importunregisteredservices).
 
 ```csharp no-compile
-[ImportServices]
+[ImportUnregisteredServices]
 ```
 
 Goes on a container or module, once. Keyed dependencies, relationships and injected properties are not routed.

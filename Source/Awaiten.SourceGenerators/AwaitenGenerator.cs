@@ -702,7 +702,7 @@ public sealed partial class AwaitenGenerator : IIncrementalGenerator
 			new EquatableArray<string>(graph.VarianceCandidates.ToArray()),
 			new EquatableArray<KeyedServiceMembers>(graph.KeyedCollections.ToArray()),
 			hasBaseErrors,
-			graph.External.ImportServices,
+			graph.External.ImportUnregisteredServices,
 			Dispatchable(graph.External.ServiceTypes, graph.External.ServiceTypes.Closed),
 			Dispatchable(graph.External.ServiceTypes, graph.External.ServiceTypes.Open),
 			new EquatableArray<RegistrationFactory>(graph.Factories.Factories.ToArray()),
@@ -805,12 +805,12 @@ public sealed partial class AwaitenGenerator : IIncrementalGenerator
 
 	/// <summary>
 	///     The container's external-resolution surface, consulted during constructor selection and open-generic/scan
-	///     seeding: the blanket <c>[ImportServices]</c> fall-through (<see cref="ImportServices" />) plus the per-type
+	///     seeding: the blanket <c>[ImportUnregisteredServices]</c> fall-through (<see cref="ImportUnregisteredServices" />) plus the per-type
 	///     <c>[ImportService]</c> declarations (<see cref="ServiceTypes" />). The two are computed together
 	///     and bundled so they travel as one through the coalescing-phase helpers that decide whether a constructor
 	///     parameter is satisfiable, keeping their parameter lists short.
 	/// </summary>
-	internal readonly record struct ExternalSurface(bool ImportServices, ExternalServiceTypes ServiceTypes);
+	internal readonly record struct ExternalSurface(bool ImportUnregisteredServices, ExternalServiceTypes ServiceTypes);
 
 	/// <summary>
 	///     The service types declared external with <c>[ImportService&lt;T&gt;]</c> or <c>[ImportService(typeof(…))]</c>:
@@ -985,11 +985,11 @@ public sealed partial class AwaitenGenerator : IIncrementalGenerator
 			factories.ConventionWrappers.AddRange(CollectConventionWrappers(containerSymbol, compilation));
 		}
 
-		// [ImportServices]: any otherwise-unresolved direct dependency falls through to the external provider
+		// [ImportUnregisteredServices]: any otherwise-unresolved direct dependency falls through to the external provider
 		// instead of AWT101. Computed up front because it widens constructor selection everywhere. A module can
 		// contribute it too.
-		bool importServices = ContainerImportsServices(containerSymbol)
-		                      || modules.Any(module => HasAwaitenAttribute(module.Symbol.GetAttributes(), "ImportServicesAttribute"));
+		bool importUnregisteredServices = ContainerImportsUnregisteredServices(containerSymbol)
+		                                   || modules.Any(module => HasAwaitenAttribute(module.Symbol.GetAttributes(), "ImportUnregisteredServicesAttribute"));
 
 		// [ImportService<T>] / [ImportService(typeof(...))]: the typed counterpart of the blanket flag above, honored on
 		// the container and any imported module. Each declared type (or every closing of a declared open generic
@@ -1007,7 +1007,7 @@ public sealed partial class AwaitenGenerator : IIncrementalGenerator
 			ReplaceInheritedImportServices(containerSymbol, externalServiceTypes);
 		}
 
-		ExternalSurface external = new(importServices, externalServiceTypes);
+		ExternalSurface external = new(importUnregisteredServices, externalServiceTypes);
 
 		// Container-side property injection: [InjectProperty<TImpl>] entries keyed by implementation type, so
 		// BuildInstance fills them wherever that implementation is constructed (including [Scan]-registered types).

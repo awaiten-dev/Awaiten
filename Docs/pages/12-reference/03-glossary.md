@@ -89,7 +89,7 @@ The concrete type the container constructs for a registration, such as `CardTerm
 
 ### Imported service
 
-A service the host provides rather than the container, declared with `[ImportService]` or `[ImportServices]`. The container resolves it through its external resolver and never disposes it. See [External services](../07-hosting/02-external-services.mdx).
+A service the host provides rather than the container, declared with `[ImportService]` or `[ImportUnregisteredServices]`. The container resolves it through its external resolver and never disposes it. See [External services](../07-hosting/02-external-services.mdx).
 
 ### Key
 

@@ -10,11 +10,11 @@ namespace Awaiten;
 ///     Declares that the <see cref="ContainerAttribute">container</see> draws the single service type
 ///     <typeparamref name="TService" /> from an external provider: every dependency of that type is satisfied
 ///     from the container's <see cref="IExternalResolver" /> instead of being reported as a missing dependency
-///     (AWT101). This is the typed counterpart of the blanket <see cref="ImportServicesAttribute" />.
+///     (AWT101). This is the typed counterpart of the blanket <see cref="ImportUnregisteredServicesAttribute" />.
 /// </summary>
 /// <remarks>
 ///     <para>
-///         Unlike the blanket <see cref="ImportServicesAttribute" /> - which routes only unkeyed <em>direct</em>
+///         Unlike the blanket <see cref="ImportUnregisteredServicesAttribute" /> - which routes only unkeyed <em>direct</em>
 ///         dependencies with no registration - an explicit <c>[ImportService&lt;T&gt;]</c> is stronger and narrower.
 ///         It routes <em>every</em> unregistered dependency of type <typeparamref name="TService" />, keyed or not,
 ///         whether a constructor parameter, a factory-method parameter, or an injected property, to the external
@@ -33,7 +33,7 @@ namespace Awaiten;
 ///     </para>
 ///     <para>
 ///         Honored on the <see cref="ContainerAttribute">container</see> and on any imported <c>[Module]</c>,
-///         symmetric with <see cref="ImportServicesAttribute" />. Combine with <see cref="FromKeyAttribute" /> at the
+///         symmetric with <see cref="ImportUnregisteredServicesAttribute" />. Combine with <see cref="FromKeyAttribute" /> at the
 ///         dependency to resolve a keyed external service; the key is forwarded to the resolver. Declaring a type both
 ///         <c>[ImportService&lt;T&gt;]</c> and registering it on the container is contradictory (AWT175), since a type
 ///         is either host-owned or Awaiten-owned, not both.

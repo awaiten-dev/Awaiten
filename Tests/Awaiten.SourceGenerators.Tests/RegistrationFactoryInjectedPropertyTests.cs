@@ -99,10 +99,10 @@ public class RegistrationFactoryInjectedPropertyTests
 		private static readonly string Module = Library("[Inject] public IClock Clock { get; set; } = null!;");
 
 		private static string ImportingServices(string source)
-			=> source.Replace("[Import(typeof(GreetingModule))]", "[Import(typeof(GreetingModule))]\n[ImportServices]");
+			=> source.Replace("[Import(typeof(GreetingModule))]", "[Import(typeof(GreetingModule))]\n[ImportUnregisteredServices]");
 
 		[Test]
-		public async Task AMissingService_IsReportedEverywhereEvenUnderImportServices()
+		public async Task AMissingService_IsReportedEverywhereEvenUnderImportUnregisteredServices()
 		{
 			Containers containers = new(
 				Generator.Run(ImportingServices(WithLibraryContainer(Module, clock: false))),
@@ -170,9 +170,9 @@ public class RegistrationFactoryInjectedPropertyTests
 		public async Task AMissingService_IsNotImportedFromTheHostEverywhere()
 		{
 			Containers containers = new(
-				Generator.Run(WithLibraryContainer(Module, clock: false).Replace("[Import(typeof(GreetingModule))]", "[Import(typeof(GreetingModule))]\n[ImportServices]")),
-				Generator.RunWithGeneratedReferencedAssembly(Module, Consumer.Replace("[Import(typeof(GreetingModule))]", "[Import(typeof(GreetingModule))]\n[ImportServices]")),
-				Generator.RunWithGeneratedReferencedAssembly(Granted(Module), Consumer.Replace("[Import(typeof(GreetingModule))]", "[Import(typeof(GreetingModule))]\n[ImportServices]")));
+				Generator.Run(WithLibraryContainer(Module, clock: false).Replace("[Import(typeof(GreetingModule))]", "[Import(typeof(GreetingModule))]\n[ImportUnregisteredServices]")),
+				Generator.RunWithGeneratedReferencedAssembly(Module, Consumer.Replace("[Import(typeof(GreetingModule))]", "[Import(typeof(GreetingModule))]\n[ImportUnregisteredServices]")),
+				Generator.RunWithGeneratedReferencedAssembly(Granted(Module), Consumer.Replace("[Import(typeof(GreetingModule))]", "[Import(typeof(GreetingModule))]\n[ImportUnregisteredServices]")));
 
 			await That(containers.AllDiagnostics).IsEmpty();
 			await That(ContainerSource(containers.Other, "AppContainer")).Contains("Registration_Greeter_*(default!, default!)").AsWildcard()

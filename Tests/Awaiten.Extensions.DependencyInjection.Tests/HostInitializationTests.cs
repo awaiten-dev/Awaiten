@@ -113,7 +113,7 @@ public sealed partial class HostInitializationTests
 	public sealed class Menu;
 
 	[Container]
-	[ImportServices]
+	[ImportUnregisteredServices]
 	[Singleton<Menu>]
 	public static partial class ImportingHostContainer;
 
@@ -132,7 +132,7 @@ public sealed partial class HostInitializationTests
 		await host.StartAsync(TestContext.Current!.Execution.CancellationToken);
 
 		await That(host.Services.GetRequiredService<ImportingHostContainer.Root>().Resolve<IClock>()).IsSameAs(clock)
-			.Because("warm-up wires the root to the host although its graph injects no import, so a direct resolve under [ImportServices] reaches the host");
+			.Because("warm-up wires the root to the host although its graph injects no import, so a direct resolve under [ImportUnregisteredServices] reaches the host");
 
 		await host.StopAsync(TestContext.Current!.Execution.CancellationToken);
 	}
