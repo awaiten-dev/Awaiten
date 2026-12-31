@@ -2352,6 +2352,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
         "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
+      },
+      {
+        "sha": "3d7a21122b4031d30e71b0b0da7058fc4700034f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
+        "message": "ci: run the macOS unit tests without coverage (#505)"
       }
     ],
     "labels": [
@@ -2746,7 +2752,8 @@ window.BENCHMARK_DATA = {
       "24ecfd59",
       "d203dc52",
       "7e1b8ccd",
-      "abe4b39c"
+      "abe4b39c",
+      "3d7a2112"
     ],
     "datasets": [
       {
@@ -3144,7 +3151,8 @@ window.BENCHMARK_DATA = {
           3.11765954097112,
           2.910617856681347,
           6.470797176162402,
-          6.6427088936169945
+          6.6427088936169945,
+          6.410094561321395
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3156,6 +3164,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -3953,7 +3962,8 @@ window.BENCHMARK_DATA = {
           4.084128789107004,
           4.187313359517318,
           7.317025466689041,
-          6.977567662795384
+          6.977567662795384,
+          6.813438800970713
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3965,6 +3975,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4762,7 +4773,8 @@ window.BENCHMARK_DATA = {
           23.047025878514564,
           21.957936351497967,
           57.11177102724711,
-          36.79485116096643
+          36.79485116096643,
+          35.36129492521286
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5145,6 +5157,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5567,7 +5580,8 @@ window.BENCHMARK_DATA = {
           5.4454761053125065,
           5.347932756443819,
           9.848394787082306,
-          10.577952746550242
+          10.577952746550242,
+          9.369069663683574
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5579,6 +5593,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6368,7 +6383,8 @@ window.BENCHMARK_DATA = {
           6.231493708491326,
           6.286661129196485,
           10.74509791036447,
-          11.62905735373497
+          11.62905735373497,
+          11.5657161290829
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6380,6 +6396,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9133,6 +9150,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
         "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
+      },
+      {
+        "sha": "3d7a21122b4031d30e71b0b0da7058fc4700034f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
+        "message": "ci: run the macOS unit tests without coverage (#505)"
       }
     ],
     "labels": [
@@ -9527,7 +9550,8 @@ window.BENCHMARK_DATA = {
       "24ecfd59",
       "d203dc52",
       "7e1b8ccd",
-      "abe4b39c"
+      "abe4b39c",
+      "3d7a2112"
     ],
     "datasets": [
       {
@@ -9925,7 +9949,8 @@ window.BENCHMARK_DATA = {
           3.2937121226319244,
           3.3100206504265466,
           7.152038469910622,
-          7.096784649292628
+          7.096784649292628,
+          7.120411221797649
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9937,6 +9962,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10734,7 +10760,8 @@ window.BENCHMARK_DATA = {
           4.059812143445015,
           3.83294440433383,
           7.2635154987757025,
-          7.136464926600456
+          7.136464926600456,
+          6.838261889417966
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10746,6 +10773,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11543,7 +11571,8 @@ window.BENCHMARK_DATA = {
           23.100851184129716,
           22.717124754190444,
           58.33364236354828,
-          36.77066023647785
+          36.77066023647785,
+          35.32965341210365
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11926,6 +11955,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -12348,7 +12378,8 @@ window.BENCHMARK_DATA = {
           5.30439454416434,
           5.241965880883591,
           9.85042076309522,
-          10.556918098529179
+          10.556918098529179,
+          9.388667022188505
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -12360,6 +12391,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -13149,7 +13181,8 @@ window.BENCHMARK_DATA = {
           6.637928731739521,
           6.2557182013988495,
           13.941770198941231,
-          11.68953153292338
+          11.68953153292338,
+          11.600201959793385
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -13161,6 +13194,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -15914,6 +15948,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
         "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
+      },
+      {
+        "sha": "3d7a21122b4031d30e71b0b0da7058fc4700034f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
+        "message": "ci: run the macOS unit tests without coverage (#505)"
       }
     ],
     "labels": [
@@ -16308,7 +16348,8 @@ window.BENCHMARK_DATA = {
       "24ecfd59",
       "d203dc52",
       "7e1b8ccd",
-      "abe4b39c"
+      "abe4b39c",
+      "3d7a2112"
     ],
     "datasets": [
       {
@@ -16706,7 +16747,8 @@ window.BENCHMARK_DATA = {
           20.33439798080004,
           15.12452764014403,
           27.32100955929075,
-          13.04479619661967
+          13.04479619661967,
+          27.780620531241098
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -16978,6 +17020,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -17515,7 +17558,8 @@ window.BENCHMARK_DATA = {
           1548.8701104482016,
           1252.5022904713949,
           1743.1082154682704,
-          866.3866713841757
+          866.3866713841757,
+          1667.2919709341866
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17527,6 +17571,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -18324,7 +18369,8 @@ window.BENCHMARK_DATA = {
           28818.386189778645,
           25049.04893391927,
           20960.01587853065,
-          17759.914816720146
+          17759.914816720146,
+          21837.06241280692
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18727,7 +18773,8 @@ window.BENCHMARK_DATA = {
           27920,
           27913,
           27911,
-          27913
+          27913,
+          27909
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19129,7 +19176,8 @@ window.BENCHMARK_DATA = {
           879.4614225387573,
           574.5045551300049,
           768.3562551498413,
-          432.9996006011963
+          432.9996006011963,
+          873.1988572438557
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -19502,6 +19550,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
+          1520,
           1520,
           1520,
           1520,
@@ -19930,7 +19979,8 @@ window.BENCHMARK_DATA = {
           12376.52907816569,
           9432.265937805176,
           12049.294261387417,
-          7565.786763117863
+          7565.786763117863,
+          12547.66907610212
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -20329,7 +20379,8 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24760,
-          24760
+          24760,
+          24761
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -22695,6 +22746,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
         "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
+      },
+      {
+        "sha": "3d7a21122b4031d30e71b0b0da7058fc4700034f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
+        "message": "ci: run the macOS unit tests without coverage (#505)"
       }
     ],
     "labels": [
@@ -23089,7 +23146,8 @@ window.BENCHMARK_DATA = {
       "24ecfd59",
       "d203dc52",
       "7e1b8ccd",
-      "abe4b39c"
+      "abe4b39c",
+      "3d7a2112"
     ],
     "datasets": [
       {
@@ -23487,7 +23545,8 @@ window.BENCHMARK_DATA = {
           196.4177432537079,
           112.95229982535044,
           215.9196300347646,
-          93.07440532048544
+          93.07440532048544,
+          269.1869246482849
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -23759,6 +23818,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -24296,7 +24356,8 @@ window.BENCHMARK_DATA = {
           14962.97011239188,
           11076.504108973912,
           15312.51280110677,
-          8102.202472141811
+          8102.202472141811,
+          14541.913955688477
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24308,6 +24369,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -25105,7 +25167,8 @@ window.BENCHMARK_DATA = {
           710635.6998948317,
           627402.9583984375,
           516734.8720703125,
-          426725.04935128347
+          426725.04935128347,
+          559730.1751302084
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25508,7 +25571,8 @@ window.BENCHMARK_DATA = {
           659687,
           682530,
           681617,
-          675251
+          675251,
+          677253
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25910,7 +25974,8 @@ window.BENCHMARK_DATA = {
           52636.16654459635,
           36704.40294538225,
           46980.51018880208,
-          25828.399629865373
+          25828.399629865373,
+          49790.01657976423
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26309,7 +26374,8 @@ window.BENCHMARK_DATA = {
           74894,
           74895,
           73495,
-          72861
+          72861,
+          72859
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26711,7 +26777,8 @@ window.BENCHMARK_DATA = {
           361575.533203125,
           282026.180452474,
           346842.36497395835,
-          228113.6188639323
+          228113.6188639323,
+          378063.11689453124
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -27110,7 +27177,8 @@ window.BENCHMARK_DATA = {
           573137,
           573055,
           571193,
-          573040
+          573040,
+          572232
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -29452,6 +29520,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
         "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
+      },
+      {
+        "sha": "3d7a21122b4031d30e71b0b0da7058fc4700034f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
+        "message": "ci: run the macOS unit tests without coverage (#505)"
       }
     ],
     "labels": [
@@ -29842,7 +29916,8 @@ window.BENCHMARK_DATA = {
       "24ecfd59",
       "d203dc52",
       "7e1b8ccd",
-      "abe4b39c"
+      "abe4b39c",
+      "3d7a2112"
     ],
     "datasets": [
       {
@@ -30236,7 +30311,8 @@ window.BENCHMARK_DATA = {
           165.31816858904702,
           167.6984257698059,
           255.63800045422144,
-          311.57937761942543
+          311.57937761942543,
+          215.71645307540894
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -30271,6 +30347,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -31037,7 +31114,8 @@ window.BENCHMARK_DATA = {
           398.8734036445618,
           406.52905573163713,
           609.2729317120144,
-          684.710682800838
+          684.710682800838,
+          487.65742038091025
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -31049,6 +31127,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -31838,7 +31917,8 @@ window.BENCHMARK_DATA = {
           2334.70347627004,
           2191.8068749564036,
           4464.226624043783,
-          3607.053878490741
+          3607.053878490741,
+          3584.595659383138
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -32217,6 +32297,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -32639,7 +32720,8 @@ window.BENCHMARK_DATA = {
           261.8616982187544,
           243.10019518778876,
           419.76028025945027,
-          478.9555324145726
+          478.9555324145726,
+          357.0364482879639
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -33012,6 +33094,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -33440,7 +33523,8 @@ window.BENCHMARK_DATA = {
           414.42995065053304,
           386.20282758076985,
           756.2399290084838,
-          778.0980480057852
+          778.0980480057852,
+          553.5130688803537
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -33452,6 +33536,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
