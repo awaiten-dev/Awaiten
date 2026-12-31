@@ -2412,6 +2412,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:40:02 2026 \u002B0100",
         "message": "perf: build the guidance of the withheld table from one method per message (#515)"
+      },
+      {
+        "sha": "b151e3bfeb2e525ac88c2a02f36790aedca1e33a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 19:31:13 2026 \u002B0100",
+        "message": "feat: add a typeof form of [AsyncInitializer] (#510)"
       }
     ],
     "labels": [
@@ -2816,7 +2822,8 @@ window.BENCHMARK_DATA = {
       "61abcf34",
       "2bba457d",
       "6d841d00",
-      "96ac4eae"
+      "96ac4eae",
+      "b151e3bf"
     ],
     "datasets": [
       {
@@ -3224,7 +3231,8 @@ window.BENCHMARK_DATA = {
           5.25886531067746,
           6.414552406622813,
           6.455495598912239,
-          5.685913416743278
+          5.685913416743278,
+          6.4505282537295265
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3236,6 +3244,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4053,7 +4062,8 @@ window.BENCHMARK_DATA = {
           5.012651556304523,
           7.420545619513307,
           9.510939009487629,
-          5.740632905409886
+          5.740632905409886,
+          6.484237892287118
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4065,6 +4075,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4882,7 +4893,8 @@ window.BENCHMARK_DATA = {
           30.909750970204673,
           55.8587770819664,
           54.62800859127726,
-          35.103722895894734
+          35.103722895894734,
+          35.441401524203165
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5265,6 +5277,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5707,7 +5720,8 @@ window.BENCHMARK_DATA = {
           8.626058731760297,
           9.888372695446014,
           9.83563498556614,
-          9.085754292209943
+          9.085754292209943,
+          10.612121802568435
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5719,6 +5733,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6528,7 +6543,8 @@ window.BENCHMARK_DATA = {
           9.235497100154559,
           10.678746740023294,
           11.23163096010685,
-          11.211282536387444
+          11.211282536387444,
+          12.043120501438777
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6540,6 +6556,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9363,6 +9380,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:40:02 2026 \u002B0100",
         "message": "perf: build the guidance of the withheld table from one method per message (#515)"
+      },
+      {
+        "sha": "b151e3bfeb2e525ac88c2a02f36790aedca1e33a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 19:31:13 2026 \u002B0100",
+        "message": "feat: add a typeof form of [AsyncInitializer] (#510)"
       }
     ],
     "labels": [
@@ -9767,7 +9790,8 @@ window.BENCHMARK_DATA = {
       "61abcf34",
       "2bba457d",
       "6d841d00",
-      "96ac4eae"
+      "96ac4eae",
+      "b151e3bf"
     ],
     "datasets": [
       {
@@ -10175,7 +10199,8 @@ window.BENCHMARK_DATA = {
           6.239701775213082,
           8.005678658684095,
           7.122539460659027,
-          6.222869969407717
+          6.222869969407717,
+          6.771921581029892
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10187,6 +10212,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11004,7 +11030,8 @@ window.BENCHMARK_DATA = {
           5.276519713657243,
           7.427522429823876,
           7.287603093187014,
-          5.802249596516291
+          5.802249596516291,
+          6.461570643461668
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11016,6 +11043,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11833,7 +11861,8 @@ window.BENCHMARK_DATA = {
           31.079826491219656,
           56.32291670356478,
           54.84845255215963,
-          35.10315948724747
+          35.10315948724747,
+          35.63721073099545
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12216,6 +12245,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -12658,7 +12688,8 @@ window.BENCHMARK_DATA = {
           8.749180429180463,
           9.848793291797241,
           9.740925350359507,
-          9.346392824252446
+          9.346392824252446,
+          10.090626377325792
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -12670,6 +12701,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -13479,7 +13511,8 @@ window.BENCHMARK_DATA = {
           9.182369956374169,
           14.157772802313168,
           14.392571247049741,
-          11.038832892974218
+          11.038832892974218,
+          12.173381788390023
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -13491,6 +13524,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -16314,6 +16348,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:40:02 2026 \u002B0100",
         "message": "perf: build the guidance of the withheld table from one method per message (#515)"
+      },
+      {
+        "sha": "b151e3bfeb2e525ac88c2a02f36790aedca1e33a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 19:31:13 2026 \u002B0100",
+        "message": "feat: add a typeof form of [AsyncInitializer] (#510)"
       }
     ],
     "labels": [
@@ -16718,7 +16758,8 @@ window.BENCHMARK_DATA = {
       "61abcf34",
       "2bba457d",
       "6d841d00",
-      "96ac4eae"
+      "96ac4eae",
+      "b151e3bf"
     ],
     "datasets": [
       {
@@ -17126,7 +17167,8 @@ window.BENCHMARK_DATA = {
           18.0517842511336,
           27.272967691932404,
           11.868884427206856,
-          11.907375784856933
+          11.907375784856933,
+          18.555257586496218
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17398,6 +17440,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -17955,7 +17998,8 @@ window.BENCHMARK_DATA = {
           1263.3274037679037,
           1688.3627035958427,
           771.3478941599528,
-          842.9360164642334
+          842.9360164642334,
+          1441.5773148854573
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17967,6 +18011,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -18784,7 +18829,8 @@ window.BENCHMARK_DATA = {
           16342.149985177177,
           21206.804817708333,
           16309.07373046875,
-          18317.928693498885
+          18317.928693498885,
+          27391.33345249721
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19197,7 +19243,8 @@ window.BENCHMARK_DATA = {
           27912,
           27911,
           27913,
-          27913
+          27913,
+          27920
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19609,7 +19656,8 @@ window.BENCHMARK_DATA = {
           562.7466967264811,
           746.9684194156101,
           379.04379625320433,
-          409.5103263537089
+          409.5103263537089,
+          783.5578853743417
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -20012,6 +20060,7 @@ window.BENCHMARK_DATA = {
           1520,
           1464,
           1520,
+          1464,
           1464,
           1464,
           1464,
@@ -20430,7 +20479,8 @@ window.BENCHMARK_DATA = {
           9058.105674743652,
           12178.17383219401,
           6614.626887512207,
-          7229.769715372721
+          7229.769715372721,
+          11811.393373929537
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -20835,6 +20885,7 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24761,
+          24760,
           24760,
           24760,
           24760,
@@ -23265,6 +23316,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:40:02 2026 \u002B0100",
         "message": "perf: build the guidance of the withheld table from one method per message (#515)"
+      },
+      {
+        "sha": "b151e3bfeb2e525ac88c2a02f36790aedca1e33a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 19:31:13 2026 \u002B0100",
+        "message": "feat: add a typeof form of [AsyncInitializer] (#510)"
       }
     ],
     "labels": [
@@ -23669,7 +23726,8 @@ window.BENCHMARK_DATA = {
       "61abcf34",
       "2bba457d",
       "6d841d00",
-      "96ac4eae"
+      "96ac4eae",
+      "b151e3bf"
     ],
     "datasets": [
       {
@@ -24077,7 +24135,8 @@ window.BENCHMARK_DATA = {
           198.78654405048914,
           352.1647529602051,
           82.49029682477315,
-          89.91090476512909
+          89.91090476512909,
+          174.89875498839788
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -24349,6 +24408,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -24906,7 +24966,8 @@ window.BENCHMARK_DATA = {
           11125.178666178386,
           14750.950470987957,
           7439.7866419474285,
-          8070.489154270717
+          8070.489154270717,
+          14921.131205240885
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24918,6 +24979,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -25735,7 +25797,8 @@ window.BENCHMARK_DATA = {
           394883.96714564733,
           501384.72105189733,
           399584.52982003347,
-          426960.17822265625
+          426960.17822265625,
+          705027.4402901785
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26148,7 +26211,8 @@ window.BENCHMARK_DATA = {
           680670,
           680469,
           676252,
-          676249
+          676249,
+          680020
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26560,7 +26624,8 @@ window.BENCHMARK_DATA = {
           35340.92271205357,
           46010.57710618239,
           26800.007274082727,
-          25700.151245117188
+          25700.151245117188,
+          50977.386826735274
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26969,7 +27034,8 @@ window.BENCHMARK_DATA = {
           73607,
           74671,
           73981,
-          73982
+          73982,
+          73609
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -27381,7 +27447,8 @@ window.BENCHMARK_DATA = {
           249756.53448016828,
           340419.5687825521,
           199506.4557779948,
-          203760.24862467448
+          203760.24862467448,
+          358981.969921875
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -27790,7 +27857,8 @@ window.BENCHMARK_DATA = {
           571209,
           571193,
           573119,
-          573008
+          573008,
+          573155
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -30192,6 +30260,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 18:40:02 2026 \u002B0100",
         "message": "perf: build the guidance of the withheld table from one method per message (#515)"
+      },
+      {
+        "sha": "b151e3bfeb2e525ac88c2a02f36790aedca1e33a",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 19:31:13 2026 \u002B0100",
+        "message": "feat: add a typeof form of [AsyncInitializer] (#510)"
       }
     ],
     "labels": [
@@ -30592,7 +30666,8 @@ window.BENCHMARK_DATA = {
       "61abcf34",
       "2bba457d",
       "6d841d00",
-      "96ac4eae"
+      "96ac4eae",
+      "b151e3bf"
     ],
     "datasets": [
       {
@@ -30996,7 +31071,8 @@ window.BENCHMARK_DATA = {
           242.46711029325212,
           434.58848231633505,
           272.10762629142175,
-          175.21108528545923
+          175.21108528545923,
+          296.67390133539834
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -31031,6 +31107,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -31817,7 +31894,8 @@ window.BENCHMARK_DATA = {
           534.6905027389527,
           604.6606118520101,
           697.015383720398,
-          407.61695483525597
+          407.61695483525597,
+          706.3635314061091
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -31829,6 +31907,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -32638,7 +32717,8 @@ window.BENCHMARK_DATA = {
           2978.2455693562824,
           4470.3685546875,
           4638.902344258627,
-          2469.8913798014323
+          2469.8913798014323,
+          4099.636100769043
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -33017,6 +33097,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -33459,7 +33540,8 @@ window.BENCHMARK_DATA = {
           356.6977400779724,
           405.48829355239866,
           413.8113867214748,
-          284.039936765035
+          284.039936765035,
+          443.1259638150533
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -33832,6 +33914,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -34280,7 +34363,8 @@ window.BENCHMARK_DATA = {
           615.4278379849026,
           730.0540178934733,
           701.6140901125394,
-          438.2445724169413
+          438.2445724169413,
+          773.4749411265055
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -34292,6 +34376,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
