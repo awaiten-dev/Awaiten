@@ -211,6 +211,16 @@ public partial class FactoryAndInstanceTests
 			.Because("a generic overload cannot produce a closed registration, so it neither competes with the non-generic factory nor is called");
 	}
 
+	[Test]
+	public async Task AsyncFactory_NamedAfterItsService_IsCalled()
+	{
+		await using AsyncFactoryNameContainer.Root container = new();
+
+		await That((await container.ResolveAsync<Widget>()).Origin).IsEqualTo("own factory");
+		await That((await container.ResolveAsync<Session>()).Origin).IsEqualTo("own factory")
+			.Because("the generated code reaches a factory by its simple name, which none of its own names may shadow");
+	}
+
 	public interface IWidget;
 
 	public sealed class Widget : IWidget
@@ -251,6 +261,17 @@ public partial class FactoryAndInstanceTests
 		private static Session MakeSession() => new(_origin);
 
 		private static Report MakeReport(Settings settings) => new(settings);
+	}
+
+	[Container]
+	[Singleton<Settings>]
+	[Singleton<Widget>(Factory = nameof(CreateWidgetAsync))]
+	[Singleton<Session>(Factory = nameof(CreateSessionAsync))]
+	public static partial class AsyncFactoryNameContainer
+	{
+		private static Task<Widget> CreateWidgetAsync() => Task.FromResult(new Widget("own factory"));
+
+		private static Task<Session> CreateSessionAsync(Settings settings) => Task.FromResult(new Session("own factory"));
 	}
 
 	[Container]

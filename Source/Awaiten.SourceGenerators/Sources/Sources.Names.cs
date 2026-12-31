@@ -98,17 +98,16 @@ internal static partial class Sources
 
 		/// <summary>
 		///     The async members are named off the synchronous resolver/field so they stay collision-safe together:
-		///     <c>ResolveFoo -&gt; ResolveFooAsync</c> / <c>CreateFooAsync</c>, <c>_foo -&gt; _fooAsyncTask</c>.
+		///     <c>ResolveFoo -&gt; ResolveFooAsync</c> / <c>__CreateFooAsync</c>, <c>_foo -&gt; _fooAsyncTask</c>.
 		/// </summary>
 		public string AsyncResolver(int index) => _resolvers[index] + "Async";
 
 		/// <summary>
-		///     The local async function inside the memoizing async resolver. Named off the resolver
-		///     (<c>ResolveFoo -&gt; CreateFooAsync</c>) rather than a fixed literal so it cannot shadow a container
-		///     factory/instance member the construction expression references by simple name (e.g. a user factory
-		///     named <c>Create</c>).
+		///     The local async function inside the memoizing async resolver: <c>ResolveFoo -&gt; __CreateFooAsync</c>, with
+		///     the double underscore of the other generated names, so it cannot shadow a container member the construction
+		///     expression references by simple name (e.g. a user factory named <c>CreateFooAsync</c>).
 		/// </summary>
-		public string AsyncCreator(int index) => "Create" + _resolvers[index].Substring("Resolve".Length) + "Async";
+		public string AsyncCreator(int index) => "__Create" + _resolvers[index].Substring("Resolve".Length) + "Async";
 
 		public string AsyncField(int index) => _fields[index] + "AsyncTask";
 
