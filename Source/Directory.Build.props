@@ -38,6 +38,10 @@
 		<Nullable>annotations</Nullable>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+		<IsAotCompatible>true</IsAotCompatible>
+	</PropertyGroup>
+
 	<ItemGroup>
 		<PackageReference Include="Nullable">
 			<PrivateAssets>all</PrivateAssets>
