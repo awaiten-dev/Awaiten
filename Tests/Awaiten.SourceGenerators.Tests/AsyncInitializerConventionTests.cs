@@ -1,3 +1,6 @@
+using System.Text.RegularExpressions;
+using Microsoft.CodeAnalysis.CSharp;
+
 namespace Awaiten.SourceGenerators.Tests;
 
 /// <summary>
@@ -847,6 +850,162 @@ public class AsyncInitializerConventionTests
 			await That(result.Diagnostics).IsEmpty();
 			await That(result.Sources["Awaiten.MyCode.MyContainer.g.cs"]).Contains("await ((global::Lib.IStartable)created).StartAsync().ConfigureAwait(false);")
 				.Because("the friend constructs the terminal itself and runs the internal convention");
+		}
+	}
+
+	public class TypeofForm
+	{
+		private const string Container = """
+		                                 using Awaiten;
+		                                 using System.Threading;
+		                                 using System.Threading.Tasks;
+
+		                                 namespace MyCode;
+
+		                                 public sealed class Clock { }
+		                                 public interface IStartable { Task StartAsync(Clock clock, CancellationToken cancellationToken); }
+		                                 public interface ICalibratable<T> { ValueTask CalibrateAsync(); }
+		                                 public abstract class Machine { public virtual Task WarmUpAsync() => Task.CompletedTask; }
+		                                 public sealed class Grinder : Machine, IStartable, ICalibratable<int>
+		                                 {
+		                                     Task IStartable.StartAsync(Clock clock, CancellationToken cancellationToken) => Task.CompletedTask;
+		                                     public ValueTask CalibrateAsync() => default;
+		                                     public override Task WarmUpAsync() => Task.CompletedTask;
+		                                 }
+		                                 public sealed class Kettle : Machine { }
+		                                 public sealed class Scale : ICalibratable<string> { public ValueTask CalibrateAsync() => default; }
+
+		                                 [Container]
+		                                 [AsyncInitializer<Machine>(nameof(Machine.WarmUpAsync))]
+		                                 [AsyncInitializer<IStartable>(nameof(IStartable.StartAsync))]
+		                                 [AsyncInitializer<ICalibratable<int>>(nameof(ICalibratable<int>.CalibrateAsync))]
+		                                 [Singleton<Clock>]
+		                                 [Singleton<Grinder>]
+		                                 [Scoped<Kettle>]
+		                                 [Singleton<Scale>]
+		                                 public static partial class MyContainer;
+		                                 """;
+
+		private const string Module = """
+		                              using Awaiten;
+		                              using System.Threading.Tasks;
+
+		                              namespace Lib;
+
+		                              internal interface IStartable { Task StartAsync(); }
+		                              public interface ICalibratable { Task CalibrateAsync(); }
+		                              public interface ITerminal { }
+		                              internal sealed class Terminal : ITerminal, IStartable, ICalibratable
+		                              {
+		                                  public Task StartAsync() => Task.CompletedTask;
+		                                  public Task CalibrateAsync() => Task.CompletedTask;
+		                              }
+		                              public interface IPlugin { }
+		                              internal sealed class Printer : IPlugin, IStartable { public Task StartAsync() => Task.CompletedTask; }
+
+		                              [Module]
+		                              [AsyncInitializer<IStartable>(nameof(IStartable.StartAsync))]
+		                              [AsyncInitializer<ICalibratable>(nameof(ICalibratable.CalibrateAsync))]
+		                              [Singleton<Terminal, ITerminal>]
+		                              [Scan<IPlugin>(As = ScanAs.Marker, Lifetime = Lifetime.Singleton)]
+		                              public static partial class TerminalModule;
+		                              """;
+
+		private const string Consumer = """
+		                                using Awaiten;
+		                                using Lib;
+
+		                                namespace MyCode;
+
+		                                [Container]
+		                                [Import(typeof(TerminalModule))]
+		                                public static partial class MyContainer;
+		                                """;
+
+		private static string WithTypeof(string source)
+			=> Regex.Replace(source, @"\[AsyncInitializer<(.+)>\(", "[AsyncInitializer(typeof($1), ");
+
+		[Test]
+		[Arguments(Container)]
+		[Arguments(Module)]
+		public async Task GeneratesTheSameCodeAsTheGenericForm(string source)
+		{
+			GeneratorResult generic = Generator.Run(source);
+			GeneratorResult result = Generator.Run(WithTypeof(source));
+
+			await That(WithTypeof(source)).DoesNotContain("AsyncInitializer<");
+			await That(result.Diagnostics).IsEmpty();
+			await That(string.Join("\n", result.Sources.Values)).Contains("StartAsync(");
+			await That(result.Sources).IsEqualTo(generic.Sources);
+		}
+
+		[Test]
+		public async Task OnAModuleInAnotherAssembly_GeneratesTheSameContainerAsTheGenericForm()
+		{
+			GeneratorResult generic = Generator.RunWithGeneratedReferenceAssembly(Module, Consumer);
+			GeneratorResult result = Generator.RunWithGeneratedReferenceAssembly(WithTypeof(Module), Consumer);
+
+			await That(result.Diagnostics).IsEmpty();
+			await That(result.Sources["Awaiten.MyCode.MyContainer.g.cs"]).Contains("((global::Lib.ICalibratable)created).CalibrateAsync()")
+				.Because("the consumer reads the convention off the module's metadata");
+			await That(result.Sources).IsEqualTo(generic.Sources)
+				.Because("the internal convention runs through the module's wrapper in both forms");
+		}
+
+		[Test]
+		public async Task BothForms_RunInDeclarationOrder_AndAMethodBothReachRunsOnce()
+		{
+			GeneratorResult generic = Generator.Run(Container.Replace("[Singleton<Clock>]", "[AsyncInitializer<Machine>(nameof(Machine.WarmUpAsync))] [Singleton<Clock>]"));
+			GeneratorResult result = Generator.Run(Container
+				.Replace("[AsyncInitializer<IStartable>(", "[AsyncInitializer(typeof(IStartable), ")
+				.Replace("[Singleton<Clock>]", "[AsyncInitializer(typeof(Machine), nameof(Machine.WarmUpAsync))] [Singleton<Clock>]"));
+
+			await That(result.Diagnostics).IsEmpty();
+			await That(result.Sources).IsEqualTo(generic.Sources);
+		}
+
+		[Test]
+		[Arguments(LanguageVersion.CSharp9)]
+		[Arguments(LanguageVersion.CSharp10)]
+		public async Task BelowCSharp11_InitializesTheServicesOfAContainerAndAModule(LanguageVersion languageVersion)
+		{
+			GeneratorResult result = Generator.RunWithGeneratedReferencedAssembly(languageVersion, """
+				using Awaiten;
+				using System.Threading.Tasks;
+
+				namespace Lib
+				{
+				    internal interface IStartable { Task StartAsync(); }
+				    public interface ITerminal { }
+				    internal sealed class Terminal : ITerminal, IStartable { public Task StartAsync() => Task.CompletedTask; }
+
+				    [Module]
+				    [AsyncInitializer(typeof(IStartable), nameof(IStartable.StartAsync))]
+				    [Singleton(typeof(Terminal), typeof(ITerminal))]
+				    public static partial class TerminalModule { }
+				}
+				""", languageVersion, """
+				using Awaiten;
+				using Lib;
+				using System.Threading.Tasks;
+
+				namespace MyCode
+				{
+				    public interface IWarmUp { Task WarmUpAsync(); }
+				    public sealed class Grinder : IWarmUp { public Task WarmUpAsync() => Task.CompletedTask; }
+
+				    [Container]
+				    [Import(typeof(TerminalModule))]
+				    [AsyncInitializer(typeof(IWarmUp), nameof(IWarmUp.WarmUpAsync))]
+				    [Singleton(typeof(Grinder))]
+				    public static partial class MyContainer { }
+				}
+				""");
+
+			await That(result.Diagnostics).IsEmpty();
+			await That(result.Sources["Awaiten.MyCode.MyContainer.g.cs"]).Contains("await ((global::MyCode.IWarmUp)created).WarmUpAsync().ConfigureAwait(false);");
+			await That(result.Sources["Awaiten.MyCode.MyContainer.g.cs"]).Contains("Initializer_IStartable_")
+				.Because("the internal convention of the module runs through its generated wrapper");
 		}
 	}
 }

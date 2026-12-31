@@ -1114,10 +1114,10 @@ public static partial class CoffeeShop;
 ### AWT233: Invalid async initializer \{#awt233\}
 
 :::danger[Error]
-An `[AsyncInitializer<T>]` names a method the container cannot await through `T`.
+An `[AsyncInitializer<T>]` or `[AsyncInitializer(typeof(T), ...)]` names a method the container cannot await through `T`.
 :::
 
-The method must be the only one of that name on `T`, its base types and interfaces. It must be an instance method that is not generic, that the container or module can access, and that returns `Task` or `ValueTask`. Its parameters are passed by value and carry no `[Arg]`, `[FromKey]` or `[Inject]`.
+The method must be the only one of that name on `T`, its base types and interfaces. It must be an instance method that is not generic, that the container or module can access, and that returns `Task` or `ValueTask`. Its parameters are passed by value and carry no `[Arg]`, `[FromKey]` or `[Inject]`. `T` itself must be a class or an interface, and closed: a convention for every closing of an unbound generic such as `typeof(IWarmUp<>)` is not supported, so declare one per closing.
 
 <ApplyFix id="AWT233">
 

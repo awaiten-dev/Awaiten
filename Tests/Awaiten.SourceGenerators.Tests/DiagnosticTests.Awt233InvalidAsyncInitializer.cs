@@ -156,5 +156,109 @@ public partial class DiagnosticTests
 			await That(result.Diagnostics).Contains("*AWT233*IStartable.Start*").AsWildcard().Exactly(1)
 				.Because("the extending container inherits the convention but the base reports it");
 		}
+
+		public class TypeofForm
+		{
+			private static GeneratorResult RunWith(string type, string argument = "typeof(IStartable)", string method = "StartAsync")
+				=> Generator.Run($$"""
+				                   using Awaiten;
+				                   using System.Threading;
+				                   using System.Threading.Tasks;
+
+				                   namespace MyCode;
+
+				                   {{type}}
+				                   public sealed class Grinder { }
+
+				                   [Container]
+				                   [AsyncInitializer({{argument}}, "{{method}}")]
+				                   [Singleton<Grinder>]
+				                   public static partial class MyContainer;
+				                   """);
+
+			[Test]
+			[Arguments("public interface IStartable { Task StartAsync(); }", "Start", "has no method 'Start'")]
+			[Arguments("public interface IStartable { Task StartAsync(); Task StartAsync(CancellationToken cancellationToken); }", "StartAsync", "overloaded")]
+			[Arguments("public abstract class IStartable { public static Task StartAsync() => Task.CompletedTask; }", "StartAsync", "static")]
+			[Arguments("public interface IStartable { Task StartAsync<T>(); }", "StartAsync", "generic")]
+			[Arguments("public interface IStartable { void StartAsync(); }", "StartAsync", "returns 'void'")]
+			[Arguments("public interface IStartable { Task StartAsync(ref int attempts); }", "StartAsync", "'attempts' is passed by reference")]
+			[Arguments("public interface IStartable { Task StartAsync([FromKey(\"utc\")] Grinder grinder); }", "StartAsync", "'grinder' is marked [FromKey]")]
+			[Arguments("public abstract class IStartable { protected abstract Task StartAsync(); }", "StartAsync", "not accessible from 'MyCode.MyContainer'")]
+			public async Task ReportsAnUnusableMethod(string type, string method, string reason)
+			{
+				GeneratorResult result = RunWith(type, method: method);
+
+				await That(result.Diagnostics).HasSingle().Which.Contains($"*AWT233*IStartable.{method}*{reason}*").AsWildcard();
+			}
+
+			[Test]
+			[Arguments("typeof(IStartable<>)", "MyCode.IStartable<>")]
+			[Arguments("typeof(Outer<>.IStartable)", "MyCode.Outer<>.IStartable")]
+			public async Task ReportsAnOpenGeneric(string argument, string display)
+			{
+				GeneratorResult result = RunWith("""
+				                                 public interface IStartable<T> { Task StartAsync(); }
+				                                 public class Outer<T> { public interface IStartable { Task StartAsync(); } }
+				                                 """, argument);
+
+				await That(result.Diagnostics).HasSingle().Which.Contains($"*AWT233*'{display}.StartAsync'*open generic*each closing*").AsWildcard()
+					.Because("a convention matches implementations of one closed type, so an open one would silently initialize nothing");
+			}
+
+			[Test]
+			[Arguments("typeof(Startable)", "MyCode.Startable")]
+			[Arguments("typeof(Grinder[])", "MyCode.Grinder[]")]
+			[Arguments("null", "null")]
+			public async Task ReportsATypeThatIsNoClassOrInterface(string argument, string display)
+			{
+				GeneratorResult result = RunWith("public struct Startable { public Task StartAsync() => Task.CompletedTask; }", argument);
+
+				await That(result.Diagnostics).HasSingle().Which.Contains($"*AWT233*'{display}.StartAsync'*not a class or an interface*").AsWildcard()
+					.Because("the typeof form has no type constraint, so the compiler does not reject the type");
+			}
+
+			[Test]
+			public async Task ReportsOnlyTheCompilerErrorForAnUnknownType()
+			{
+				GeneratorResult result = RunWith("", "typeof(IMissing)");
+
+				await That(result.Diagnostics).HasSingle().Which.Contains("*CS0246*IMissing*").AsWildcard();
+			}
+
+			[Test]
+			public async Task DoesNotReportAValidConvention()
+			{
+				GeneratorResult result = RunWith("public interface IStartable<T> { ValueTask StartAsync(CancellationToken cancellationToken); }", "typeof(IStartable<int>)");
+
+				await That(result.Diagnostics).IsEmpty();
+			}
+
+			[Test]
+			public async Task ReportsAModuleConventionOnceInTheModuleBuild()
+			{
+				GeneratorResult result = Generator.Run("""
+				                                       using Awaiten;
+				                                       using System.Threading.Tasks;
+
+				                                       namespace MyCode;
+
+				                                       public interface IStartable<T> { Task StartAsync(); }
+				                                       public sealed class Grinder { }
+
+				                                       [Module]
+				                                       [AsyncInitializer(typeof(IStartable<>), "StartAsync")]
+				                                       [Singleton<Grinder>]
+				                                       public static class GrinderModule;
+
+				                                       [Container]
+				                                       [Import(typeof(GrinderModule))]
+				                                       public static partial class MyContainer;
+				                                       """);
+
+				await That(result.Diagnostics).HasSingle().Which.Contains("*AWT233*IStartable<>.StartAsync*").AsWildcard()
+					.Because("the module's own build reports its convention, not the container that imports it");
+			}
+		}
 	}
 }

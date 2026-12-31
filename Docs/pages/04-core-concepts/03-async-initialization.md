@@ -39,6 +39,13 @@ This is an *async initializer convention*. Every service of the container whose 
 
 The convention type is an interface or a class. The container calls the method through that type, so an explicit interface implementation or an override runs.
 
+The attribute also comes in a `typeof` form, which works [below C# 11](../01-getting-started.md#requirements). The two declare the same convention:
+
+```csharp no-compile
+[AsyncInitializer<IWarmUp>(nameof(IWarmUp.WarmUpAsync))]
+[AsyncInitializer(typeof(IWarmUp), nameof(IWarmUp.WarmUpAsync))]
+```
+
 A service with asynchronous setup is *async-tainted*. So is any service that depends on one. Awaiten follows the taint through the whole graph.
 
 ```mermaid
@@ -260,7 +267,7 @@ An async service is often async-disposable too, so dispose the container and its
 
 ## Rules
 
-- An `[AsyncInitializer<T>]` must name a method the container can await through `T`: the only method of that name, an accessible instance method that is not generic, that returns `Task` or `ValueTask`, and whose parameters are passed by value without `[Arg]`, `[FromKey]` or `[Inject]` ([AWT233](../09-diagnostics.md#awt233)).
+- An `[AsyncInitializer<T>]` or `[AsyncInitializer(typeof(T), ...)]` must name a method the container can await through `T`: the only method of that name, an accessible instance method that is not generic, that returns `Task` or `ValueTask`, and whose parameters are passed by value without `[Arg]`, `[FromKey]` or `[Inject]`. `T` is a class or an interface, and an unbound generic such as `typeof(IWarmUp<>)` is not accepted ([AWT233](../09-diagnostics.md#awt233)).
 - A synchronous `Func<T>`, `Lazy<T>` or `Owned<T>` over an async-initialized service is an error ([AWT119](../09-diagnostics.md#awt119)), and so is one over a service that is only transitively tainted ([AWT120](../09-diagnostics.md#awt120)), unless the container sets `AsyncSafety.SyncAfterInit`.
 - A typed synchronous `Resolve` of an async-tainted service on the generated `Root` or `Scope` throws at run time and gets a build warning ([AWT219](../09-diagnostics.md#awt219)).
 - A synchronous factory that hides an async-initialized type behind a plainer return type is a warning, because its initializer would never run ([AWT106](../09-diagnostics.md#awt106)).

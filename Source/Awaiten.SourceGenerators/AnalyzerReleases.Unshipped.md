@@ -126,8 +126,8 @@
  AWT230  | Awaiten   | Error    | An imported module of another assembly declares a decorator, composite or open generic registration whose type the container cannot construct, and the module generated no factory for it
  AWT231  | Awaiten   | Error    | An imported module of another assembly registers an implementation, or declares a decorator or composite, that the container cannot construct, for which the module generated no factory or hook wrapper because it cannot support it
  AWT232  | Awaiten   | Error    | A lifecycle hook returns Task<T> or ValueTask<T>, or an asynchronous OnRelease hook takes a CancellationToken
- AWT233  | Awaiten   | Error    | An [AsyncInitializer<T>] names a method that is missing, overloaded, static, generic or inaccessible, does not return Task or ValueTask, or has a ref or Awaiten-attributed parameter
- AWT234  | Awaiten   | Error    | An [AsyncInitializer<T>] convention initializes an implementation, but its type or method is not accessible where the container calls it
+ AWT233  | Awaiten   | Error    | An [AsyncInitializer] names a type that is not a closed class or interface, or a method that is missing, overloaded, static, generic or inaccessible, does not return Task or ValueTask, or has a ref or Awaiten-attributed parameter
+ AWT234  | Awaiten   | Error    | An [AsyncInitializer] convention initializes an implementation, but its type or method is not accessible where the container calls it
  AWT235  | Awaiten   | Error    | A [Module] or [Container] declares a member named Internals, which is reserved for the nested class that holds its generated members
  AWT236  | Awaiten   | Error    | A self-compiled module member needs an internal service that only another module of the same assembly registers, which the module's generated handles cannot serve
  AWT237  | Awaiten   | Error    | A self-compiled module member takes an internal service the module registers in a shape its generated factory cannot pass on from the service's handle

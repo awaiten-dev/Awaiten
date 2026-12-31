@@ -2462,7 +2462,8 @@ internal static class Diagnostics
 	///     An <c>[AsyncInitializer&lt;T&gt;(method)]</c> names no method the container can await through <c>T</c>: there is
 	///     none of that name, it is overloaded, static, generic or not accessible from the declaring container or module,
 	///     it does not return <c>Task</c> or <c>ValueTask</c>, or a parameter is passed by reference or carries
-	///     <c>[Arg]</c>, <c>[FromKey]</c> or <c>[Inject]</c>, which would put Awaiten back into the domain type.
+	///     <c>[Arg]</c>, <c>[FromKey]</c> or <c>[Inject]</c>, which would put Awaiten back into the domain type. Or the
+	///     type itself, which the <c>typeof</c> form does not constrain, is not a class or interface or is an open generic.
 	/// </summary>
 	public static readonly DiagnosticDescriptor InvalidAsyncInitializer = new(
 		"AWT233",

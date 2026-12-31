@@ -202,6 +202,34 @@ public sealed partial class AsyncInitializerConventionTests
 	}
 
 	[Test]
+	public async Task ATypeofConvention_InitializesTheServicesOfAContainerAndAModule()
+	{
+		using CancellationTokenSource cancellation = new();
+		using TypeofShop.Root shop = new();
+		Journal journal = shop.Resolve<Journal>();
+
+		await That(() => shop.Resolve<Grinder>()).Throws<InvalidOperationException>()
+			.Because("the typeof form makes a service async-initialized like the generic form");
+		await shop.ResolveAsync<Grinder>(cancellation.Token);
+		await shop.ResolveAsync<Kettle>();
+
+		await That(journal.Events).IsEqualTo(["grinder connected", "grinder calibrated", "kettle warmed",])
+			.Because("both forms run in declaration order, and the module's convention initializes its kettle");
+		await That(journal.Token).IsEqualTo(cancellation.Token);
+	}
+
+	[Test]
+	public async Task ATypeofConventionOfAModuleInAnotherAssembly_InitializesItsInternalImplementation()
+	{
+		using TypeofSupportShop.Root shop = new();
+
+		ITypeofConventionDevice device = await shop.ResolveAsync<ITypeofConventionDevice>();
+
+		await That(device.Steps).IsEqualTo(["started", "calibrated",])
+			.Because("the container runs the public convention itself and the internal one through the module's wrapper");
+	}
+
+	[Test]
 	public async Task AnInstance_IsNotInitializedByAConvention()
 	{
 		using InstanceShop.Root shop = new();
@@ -418,6 +446,23 @@ public sealed partial class AsyncInitializerConventionTests
 	[Singleton<Journal>]
 	[Singleton<Scale>]
 	public static partial class ModuleShop;
+
+	[Module]
+	[AsyncInitializer(typeof(Appliance), nameof(Appliance.WarmUpAsync))]
+	[Singleton<Kettle>]
+	public static partial class TypeofKettleModule;
+
+	[Container]
+	[Import(typeof(TypeofKettleModule))]
+	[AsyncInitializer(typeof(IConnectable), nameof(IConnectable.ConnectAsync))]
+	[AsyncInitializer<ICalibratable>(nameof(ICalibratable.CalibrateAsync))]
+	[Singleton<Journal>]
+	[Singleton<Grinder>]
+	public static partial class TypeofShop;
+
+	[Container]
+	[Import(typeof(TypeofConventionModule))]
+	public static partial class TypeofSupportShop;
 
 	[Container]
 	[AsyncInitializer<Appliance>(nameof(Appliance.WarmUpAsync))]

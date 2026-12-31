@@ -162,13 +162,15 @@ Declares an async initializer convention: every service of the container or modu
 
 ```csharp no-compile
 [AsyncInitializer<IWarmUp>(nameof(IWarmUp.WarmUpAsync))]
+[AsyncInitializer(typeof(IWarmUp), nameof(IWarmUp.WarmUpAsync))]   // the same convention
 ```
 
 | Property | Type | Default | Meaning | See |
 |---|---|---|---|---|
+| `Type` | `Type` | constructor argument | `typeof` form only: the class or interface `T`. An unbound generic is not accepted ([AWT233](../09-diagnostics.md#awt233)). | [Mark a service as async](../04-core-concepts/03-async-initialization.md#mark-a-service-as-async) |
 | `Method` | `string` | constructor argument | The initializing method of `T`. | [Which conventions apply](../04-core-concepts/03-async-initialization.md#which-conventions-apply) |
 
-Generic form only. Goes on a container or module, any number of times. A convention applies to the registrations of the container or module that declares it.
+Goes on a container or module, any number of times. A convention applies to the registrations of the container or module that declares it.
 
 ## Host services
 

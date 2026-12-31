@@ -8,6 +8,13 @@ namespace Awaiten
         public ArgAttribute() { }
     }
     [System.AttributeUsage(System.AttributeTargets.Class, AllowMultiple = true, Inherited = false)]
+    public sealed class AsyncInitializerAttribute : System.Attribute
+    {
+        public AsyncInitializerAttribute(System.Type type, string method) { }
+        public string Method { get; }
+        public System.Type Type { get; }
+    }
+    [System.AttributeUsage(System.AttributeTargets.Class, AllowMultiple = true, Inherited = false)]
     public sealed class AsyncInitializerAttribute<T> : System.Attribute where T : class
     {
         public AsyncInitializerAttribute(string method) { }
