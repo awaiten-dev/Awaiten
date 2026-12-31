@@ -2014,12 +2014,12 @@ internal static class Diagnostics
 	///     it is given, so a hand-built one over the container root disposes the root, and one over any other scope
 	///     ends that scope's lifetime behind its owner's back. Only the container creates the handle, over the
 	///     throwaway scope it built the value in. Reported by <see cref="AwaitenBoundaryAnalyzer" />, which skips
-	///     generated code; a deliberate construction (a test double, for example) can be suppressed in source.
+	///     generated code. A test double comes from <c>Owned.Create</c>, which is not reported.
 	/// </summary>
 	public static readonly DiagnosticDescriptor OwnedConstructedByHand = new(
 		"AWT205",
 		"Owned<T> is constructed by hand",
-		"{0} is created by the container; resolve {0} or inject Func<{0}> instead. A handle built by hand disposes whatever scope it is given, the container root included.",
+		"{0} is created by the container; resolve {0} or inject Func<{0}> instead, or use Owned.Create for a test double. A handle built by hand disposes whatever scope it is given, the container root included.",
 		"Awaiten",
 		DiagnosticSeverity.Warning,
 		isEnabledByDefault: true,

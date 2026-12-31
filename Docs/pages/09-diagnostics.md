@@ -6258,7 +6258,7 @@ Suppress it on the adapter, never project-wide: the diagnostic is right about ev
 User code constructs an `Owned<T>` with `new`.
 :::
 
-The handle disposes the scope it is given, so one built over the container root disposes the root, and one built over any other scope ends that scope behind its owner's back. Only the container creates `Owned<T>`, over the throwaway scope it built the value in: resolve `Owned<T>` or inject `Func<Owned<T>>` instead. The generated container's own handles are not reported, and a deliberate construction, such as a test double, can suppress the warning in source.
+The handle disposes the scope it is given, so one built over the container root disposes the root, and one built over any other scope ends that scope behind its owner's back. Only the container creates `Owned<T>`, over the throwaway scope it built the value in: resolve `Owned<T>` or inject `Func<Owned<T>>` instead. The generated container's own handles are not reported, and neither is `Owned.Create`, which takes no scope and builds the handle for a test double.
 
 <ApplyFix id="AWT205">
 
@@ -6274,4 +6274,4 @@ Owned<Cup> cup = root.Resolve<Owned<Cup>>();   // the container builds the handl
 
 </ApplyFix>
 
-**Fix:** Resolve `Owned<T>`, as the fixed example does, or inject `Func<Owned<T>>`. Suppress the warning in source only for a deliberate construction, such as a test double.
+**Fix:** Resolve `Owned<T>`, as the fixed example does, or inject `Func<Owned<T>>`. In a test, create the handle with `Owned.Create`, see [Test a consumer](./04-core-concepts/06-owned.md#test-a-consumer).

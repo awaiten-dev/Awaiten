@@ -262,6 +262,11 @@ namespace Awaiten
     {
         public ModuleAttribute() { }
     }
+    public static class Owned
+    {
+        public static Awaiten.Owned<T> Create<T>(T value) { }
+        public static Awaiten.Owned<T> Create<T>(T value, System.Action onDispose) { }
+    }
     public readonly struct Owned<T> : System.IAsyncDisposable, System.IDisposable
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]

@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Awaiten;
@@ -50,4 +51,62 @@ public readonly struct Owned<T> : IAsyncDisposable, IDisposable
 
 	/// <summary>A handle over <paramref name="map" /> applied to <see cref="Value" />, owning the same scope.</summary>
 	internal Owned<TResult> Map<TResult>(Func<T, TResult> map) => new(_scope, map(Value));
+}
+
+/// <summary>
+///     Creates <see cref="Owned{T}" /> handles without a container, for a test double of a dependency such as
+///     <c>Func&lt;Owned&lt;T&gt;&gt;</c>. In an application the container creates the handles.
+/// </summary>
+public static class Owned
+{
+	/// <summary>
+	///     Creates a handle over <paramref name="value" /> whose disposal does nothing. In particular it does not
+	///     dispose <paramref name="value" />.
+	/// </summary>
+	/// <typeparam name="T">The type of the value.</typeparam>
+	/// <param name="value">The value the handle exposes.</param>
+	public static Owned<T> Create<T>(T value) => new(null!, value);
+
+	/// <summary>
+	///     Creates a handle over <paramref name="value" /> that runs <paramref name="onDispose" /> once, on the first
+	///     <see cref="Owned{T}.Dispose" /> or <see cref="Owned{T}.DisposeAsync" /> of the handle or a copy of it. The
+	///     handle does not dispose <paramref name="value" /> itself; pass its <c>Dispose</c> method as
+	///     <paramref name="onDispose" /> for that.
+	/// </summary>
+	/// <typeparam name="T">The type of the value.</typeparam>
+	/// <param name="value">The value the handle exposes.</param>
+	/// <param name="onDispose">The callback to run on the first disposal.</param>
+	/// <exception cref="ArgumentNullException"><paramref name="onDispose" /> is <see langword="null" />.</exception>
+	public static Owned<T> Create<T>(T value, Action onDispose)
+		=> new(new CallbackScope(onDispose ?? throw new ArgumentNullException(nameof(onDispose))), value);
+
+	/// <summary>A scope that only carries the disposal callback. A handle never resolves from its scope.</summary>
+	private sealed class CallbackScope(Action onDispose) : IAwaitenScope
+	{
+		private Action? _onDispose = onDispose;
+
+		public void Dispose() => Interlocked.Exchange(ref _onDispose, null)?.Invoke();
+
+		public ValueTask DisposeAsync()
+		{
+			Dispose();
+			return default;
+		}
+
+		public object Resolve(Type serviceType) => throw new NotSupportedException();
+
+		public object Resolve(Type serviceType, object? key) => throw new NotSupportedException();
+
+		public bool TryResolve(Type serviceType, [NotNullWhen(true)] out object? instance) => throw new NotSupportedException();
+
+		public bool TryResolve(Type serviceType, object? key, [NotNullWhen(true)] out object? instance) => throw new NotSupportedException();
+
+		public Task<object> ResolveAsync(Type serviceType, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+		public Task<object> ResolveAsync(Type serviceType, object? key, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+		public IAwaitenScope CreateScope() => throw new NotSupportedException();
+
+		public Task<IAwaitenScope> CreateScopeAsync(CancellationToken cancellationToken = default) => throw new NotSupportedException();
+	}
 }

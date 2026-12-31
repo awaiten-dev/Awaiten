@@ -75,12 +75,44 @@ public sealed class Counter(Func<Task<Owned<MilkSteamer>>> steamers)
 }
 ```
 
+## Test a consumer
+
+A unit test needs no container to hand a consumer its handles. `Owned.Create` wraps any value, and its optional callback runs once, when the handle is first disposed, so a test can check that the consumer returns what it rents.
+
+```csharp isolated
+public sealed class Counter(Func<Owned<BrewSession>> sessions)
+{
+    public void Serve()
+    {
+        using Owned<BrewSession> session = sessions();
+        session.Value.Brew();
+    }
+}
+
+public class CounterTests
+{
+    [Test]
+    public async Task Serve_ReturnsTheBrewSession()
+    {
+        bool returned = false;
+        // highlight-next-line
+        Counter counter = new(() => Owned.Create(new BrewSession(), onDispose: () => returned = true));
+
+        counter.Serve();
+
+        await That(returned).IsTrue();
+    }
+}
+```
+
+The handle never disposes the value itself. To have it do so, pass the value's own method: `Owned.Create(session, onDispose: session.Dispose)`. Without a callback, disposing the handle does nothing.
+
 ## Rules
 
 - A synchronous `Owned<T>` or `Func<Owned<T>>` cannot await initialization, so over an async-tainted service it is [AWT119](../09-diagnostics.md#awt119) or [AWT120](../09-diagnostics.md#awt120). Use the `Task` forms above.
 - An `Owned<T>` handle cannot be requested through a `Lazy<Owned<T>>` ([AWT121](../09-diagnostics.md#awt121)), since memoizing one handle would hand back a disposed one after the first teardown.
 - A service built by a factory with a `[RequestingType]` parameter has no `Owned<T>` form ([AWT186](../09-diagnostics.md#awt186)).
-- Only the container creates `Owned<T>`. A handle built with `new` disposes whatever scope it is given, the root included, so constructing one in your code is a warning ([AWT205](../09-diagnostics.md#awt205)).
+- In an application, only the container creates `Owned<T>`. A handle built with `new` disposes whatever scope it is given, the root included, so constructing one in your code is a warning ([AWT205](../09-diagnostics.md#awt205)). A test uses [`Owned.Create`](#test-a-consumer).
 
 ## Where to go next
 
