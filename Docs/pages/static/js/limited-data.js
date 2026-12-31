@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=8)": {
     "commits": [
       {
-        "sha": "07cfe8c25005059c80a7fec59809b39f261c9bad",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 08:16:48 2026 \u002B0100",
-        "message": "fix: do not report the closings an AWT129 recursion left unexpanded as missing (#447)"
-      },
-      {
         "sha": "05bb7e4ba88f4ef6f6390cede8f5f982668b85de",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 15 08:30:05 2026 \u002B0100",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
         "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
+      },
+      {
+        "sha": "3d7a21122b4031d30e71b0b0da7058fc4700034f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
+        "message": "ci: run the macOS unit tests without coverage (#505)"
       }
     ],
     "labels": [
-      "07cfe8c2",
       "05bb7e4b",
       "26d2b827",
       "6c639092",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "24ecfd59",
       "d203dc52",
       "7e1b8ccd",
-      "abe4b39c"
+      "abe4b39c",
+      "3d7a2112"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          4.493054451154811,
           4.885869432489077,
           5.36995926896731,
           3.1309515833854675,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           3.11765954097112,
           2.910617856681347,
           6.470797176162402,
-          6.6427088936169945
+          6.6427088936169945,
+          6.410094561321395
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          10.18953454941511,
           5.183230943481127,
           4.953431856135527,
           3.8676047133547917,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           4.084128789107004,
           4.187313359517318,
           7.317025466689041,
-          6.977567662795384
+          6.977567662795384,
+          6.813438800970713
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,7 +609,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          81.9806181532996,
           83.3758025487264,
           90.54128817717235,
           55.290693807601926,
@@ -658,7 +657,8 @@ window.BENCHMARK_DATA = {
           23.047025878514564,
           21.957936351497967,
           57.11177102724711,
-          36.79485116096643
+          36.79485116096643,
+          35.36129492521286
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -698,7 +698,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
-          656,
+          24,
           24,
           24,
           24,
@@ -734,7 +734,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          6.495318057139714,
           7.270933516323566,
           7.050607152283192,
           4.885108144581318,
@@ -783,7 +782,8 @@ window.BENCHMARK_DATA = {
           5.4454761053125065,
           5.347932756443819,
           9.848394787082306,
-          10.577952746550242
+          10.577952746550242,
+          9.369069663683574
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -859,7 +859,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          8.196108097831408,
           9.306074449419976,
           9.314715558290482,
           6.4760489123208185,
@@ -908,7 +907,8 @@ window.BENCHMARK_DATA = {
           6.231493708491326,
           6.286661129196485,
           10.74509791036447,
-          11.62905735373497
+          11.62905735373497,
+          11.5657161290829
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -985,12 +985,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=256)": {
     "commits": [
       {
-        "sha": "07cfe8c25005059c80a7fec59809b39f261c9bad",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 08:16:48 2026 \u002B0100",
-        "message": "fix: do not report the closings an AWT129 recursion left unexpanded as missing (#447)"
-      },
-      {
         "sha": "05bb7e4ba88f4ef6f6390cede8f5f982668b85de",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 15 08:30:05 2026 \u002B0100",
@@ -1283,10 +1277,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
         "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
+      },
+      {
+        "sha": "3d7a21122b4031d30e71b0b0da7058fc4700034f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
+        "message": "ci: run the macOS unit tests without coverage (#505)"
       }
     ],
     "labels": [
-      "07cfe8c2",
       "05bb7e4b",
       "26d2b827",
       "6c639092",
@@ -1335,14 +1334,14 @@ window.BENCHMARK_DATA = {
       "24ecfd59",
       "d203dc52",
       "7e1b8ccd",
-      "abe4b39c"
+      "abe4b39c",
+      "3d7a2112"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          5.643168432513873,
           5.433435425162315,
           5.4860353092352545,
           3.012202424498705,
@@ -1391,7 +1390,8 @@ window.BENCHMARK_DATA = {
           3.2937121226319244,
           3.3100206504265466,
           7.152038469910622,
-          7.096784649292628
+          7.096784649292628,
+          7.120411221797649
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1467,7 +1467,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          6.492936626076698,
           5.183690492312113,
           4.929526242117087,
           3.849089041352272,
@@ -1516,7 +1515,8 @@ window.BENCHMARK_DATA = {
           4.059812143445015,
           3.83294440433383,
           7.2635154987757025,
-          7.136464926600456
+          7.136464926600456,
+          6.838261889417966
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1592,7 +1592,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          83.60974811656135,
           91.9871676603953,
           94.22805569001606,
           54.32514867385228,
@@ -1641,7 +1640,8 @@ window.BENCHMARK_DATA = {
           23.100851184129716,
           22.717124754190444,
           58.33364236354828,
-          36.77066023647785
+          36.77066023647785,
+          35.32965341210365
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -1681,7 +1681,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
-          656,
+          24,
           24,
           24,
           24,
@@ -1717,7 +1717,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          6.304063688715299,
           7.321986206372579,
           7.042978735764821,
           4.6546314691503845,
@@ -1766,7 +1765,8 @@ window.BENCHMARK_DATA = {
           5.30439454416434,
           5.241965880883591,
           9.85042076309522,
-          10.556918098529179
+          10.556918098529179,
+          9.388667022188505
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -1842,7 +1842,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          11.190335395080703,
           9.380757914235195,
           9.431027582713536,
           7.715936244527499,
@@ -1891,7 +1890,8 @@ window.BENCHMARK_DATA = {
           6.637928731739521,
           6.2557182013988495,
           13.941770198941231,
-          11.68953153292338
+          11.68953153292338,
+          11.600201959793385
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -1968,12 +1968,6 @@ window.BENCHMARK_DATA = {
   "Build (Size=8)": {
     "commits": [
       {
-        "sha": "07cfe8c25005059c80a7fec59809b39f261c9bad",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 08:16:48 2026 \u002B0100",
-        "message": "fix: do not report the closings an AWT129 recursion left unexpanded as missing (#447)"
-      },
-      {
         "sha": "05bb7e4ba88f4ef6f6390cede8f5f982668b85de",
         "author": "Valentin Breu\u00DF",
         "date": "Sun Nov 15 08:30:05 2026 \u002B0100",
@@ -2266,10 +2260,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
         "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
+      },
+      {
+        "sha": "3d7a21122b4031d30e71b0b0da7058fc4700034f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
+        "message": "ci: run the macOS unit tests without coverage (#505)"
       }
     ],
     "labels": [
-      "07cfe8c2",
       "05bb7e4b",
       "26d2b827",
       "6c639092",
@@ -2318,14 +2317,14 @@ window.BENCHMARK_DATA = {
       "24ecfd59",
       "d203dc52",
       "7e1b8ccd",
-      "abe4b39c"
+      "abe4b39c",
+      "3d7a2112"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          16.84804885515145,
           19.739927955468495,
           20.8931482454141,
           24.267798242966332,
@@ -2374,7 +2373,8 @@ window.BENCHMARK_DATA = {
           20.33439798080004,
           15.12452764014403,
           27.32100955929075,
-          13.04479619661967
+          13.04479619661967,
+          27.780620531241098
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2450,7 +2450,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          1321.3346879323324,
           1385.9273497263591,
           1579.0168847304124,
           1695.9831771850586,
@@ -2499,7 +2498,8 @@ window.BENCHMARK_DATA = {
           1548.8701104482016,
           1252.5022904713949,
           1743.1082154682704,
-          866.3866713841757
+          866.3866713841757,
+          1667.2919709341866
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2575,7 +2575,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          26656.57560511998,
           28577.445922851562,
           23945.750130208333,
           30882.25197753906,
@@ -2624,7 +2623,8 @@ window.BENCHMARK_DATA = {
           28818.386189778645,
           25049.04893391927,
           20960.01587853065,
-          17759.914816720146
+          17759.914816720146,
+          21837.06241280692
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2636,7 +2636,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac memory",
         "unit": "b",
         "data": [
-          32478,
           32477,
           32476,
           32482,
@@ -2685,7 +2684,8 @@ window.BENCHMARK_DATA = {
           27920,
           27913,
           27911,
-          27913
+          27913,
+          27909
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2700,7 +2700,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          606.3419670422871,
           666.4399871144976,
           675.7931944773748,
           781.2806811650594,
@@ -2749,7 +2748,8 @@ window.BENCHMARK_DATA = {
           879.4614225387573,
           574.5045551300049,
           768.3562551498413,
-          432.9996006011963
+          432.9996006011963,
+          873.1988572438557
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -2783,7 +2783,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
-          1528,
+          1520,
           1520,
           1520,
           1520,
@@ -2825,7 +2825,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          9241.650056966146,
           11059.049945576986,
           11847.880068097797,
           13596.654512532552,
@@ -2874,7 +2873,8 @@ window.BENCHMARK_DATA = {
           12376.52907816569,
           9432.265937805176,
           12049.294261387417,
-          7565.786763117863
+          7565.786763117863,
+          12547.66907610212
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -2888,7 +2888,6 @@ window.BENCHMARK_DATA = {
         "data": [
           24760,
           24760,
-          24760,
           24761,
           24761,
           24760,
@@ -2935,7 +2934,8 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24760,
-          24760
+          24760,
+          24761
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -2950,12 +2950,6 @@ window.BENCHMARK_DATA = {
   },
   "Build (Size=256)": {
     "commits": [
-      {
-        "sha": "07cfe8c25005059c80a7fec59809b39f261c9bad",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 08:16:48 2026 \u002B0100",
-        "message": "fix: do not report the closings an AWT129 recursion left unexpanded as missing (#447)"
-      },
       {
         "sha": "05bb7e4ba88f4ef6f6390cede8f5f982668b85de",
         "author": "Valentin Breu\u00DF",
@@ -3249,10 +3243,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
         "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
+      },
+      {
+        "sha": "3d7a21122b4031d30e71b0b0da7058fc4700034f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
+        "message": "ci: run the macOS unit tests without coverage (#505)"
       }
     ],
     "labels": [
-      "07cfe8c2",
       "05bb7e4b",
       "26d2b827",
       "6c639092",
@@ -3301,14 +3300,14 @@ window.BENCHMARK_DATA = {
       "24ecfd59",
       "d203dc52",
       "7e1b8ccd",
-      "abe4b39c"
+      "abe4b39c",
+      "3d7a2112"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          123.00668654441833,
           176.68948692541855,
           223.20657223065695,
           225.2023660024007,
@@ -3357,7 +3356,8 @@ window.BENCHMARK_DATA = {
           196.4177432537079,
           112.95229982535044,
           215.9196300347646,
-          93.07440532048544
+          93.07440532048544,
+          269.1869246482849
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3433,7 +3433,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          11880.2013865153,
           14049.012476094564,
           13735.502510579427,
           16643.872123209636,
@@ -3482,7 +3481,8 @@ window.BENCHMARK_DATA = {
           14962.97011239188,
           11076.504108973912,
           15312.51280110677,
-          8102.202472141811
+          8102.202472141811,
+          14541.913955688477
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3558,7 +3558,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          643417.9010184152,
           677428.160295759,
           584623.1793619791,
           776785.7880208333,
@@ -3607,7 +3606,8 @@ window.BENCHMARK_DATA = {
           710635.6998948317,
           627402.9583984375,
           516734.8720703125,
-          426725.04935128347
+          426725.04935128347,
+          559730.1751302084
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3619,7 +3619,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac memory",
         "unit": "b",
         "data": [
-          719712,
           719048,
           718361,
           741734,
@@ -3668,7 +3667,8 @@ window.BENCHMARK_DATA = {
           659687,
           682530,
           681617,
-          675251
+          675251,
+          677253
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3683,7 +3683,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          37138.6849609375,
           41569.062272135416,
           42113.82793317522,
           45804.29245867048,
@@ -3732,7 +3731,8 @@ window.BENCHMARK_DATA = {
           52636.16654459635,
           36704.40294538225,
           46980.51018880208,
-          25828.399629865373
+          25828.399629865373,
+          49790.01657976423
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3744,7 +3744,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
-          80967,
           80351,
           80502,
           80304,
@@ -3793,7 +3792,8 @@ window.BENCHMARK_DATA = {
           74894,
           74895,
           73495,
-          72861
+          72861,
+          72859
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3808,7 +3808,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          291763.38636997767,
           331213.7118326823,
           352992.81865234376,
           385335.5640950521,
@@ -3857,7 +3856,8 @@ window.BENCHMARK_DATA = {
           361575.533203125,
           282026.180452474,
           346842.36497395835,
-          228113.6188639323
+          228113.6188639323,
+          378063.11689453124
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3869,7 +3869,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
-          573155,
           572979,
           572319,
           573058,
@@ -3918,7 +3917,8 @@ window.BENCHMARK_DATA = {
           573137,
           573055,
           571193,
-          573040
+          573040,
+          572232
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3933,12 +3933,6 @@ window.BENCHMARK_DATA = {
   },
   "Realistic": {
     "commits": [
-      {
-        "sha": "07cfe8c25005059c80a7fec59809b39f261c9bad",
-        "author": "Valentin Breu\u00DF",
-        "date": "Sun Nov 15 08:16:48 2026 \u002B0100",
-        "message": "fix: do not report the closings an AWT129 recursion left unexpanded as missing (#447)"
-      },
       {
         "sha": "05bb7e4ba88f4ef6f6390cede8f5f982668b85de",
         "author": "Valentin Breu\u00DF",
@@ -4232,10 +4226,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
         "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
+      },
+      {
+        "sha": "3d7a21122b4031d30e71b0b0da7058fc4700034f",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
+        "message": "ci: run the macOS unit tests without coverage (#505)"
       }
     ],
     "labels": [
-      "07cfe8c2",
       "05bb7e4b",
       "26d2b827",
       "6c639092",
@@ -4284,14 +4283,14 @@ window.BENCHMARK_DATA = {
       "24ecfd59",
       "d203dc52",
       "7e1b8ccd",
-      "abe4b39c"
+      "abe4b39c",
+      "3d7a2112"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          209.17865710258485,
           240.83710476557414,
           215.61416826248168,
           251.07527208328247,
@@ -4340,7 +4339,8 @@ window.BENCHMARK_DATA = {
           165.31816858904702,
           167.6984257698059,
           255.63800045422144,
-          311.57937761942543
+          311.57937761942543,
+          215.71645307540894
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -4416,7 +4416,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          450.5077077070872,
           537.5160094774686,
           472.11740328470864,
           563.6497727907621,
@@ -4465,7 +4464,8 @@ window.BENCHMARK_DATA = {
           398.8734036445618,
           406.52905573163713,
           609.2729317120144,
-          684.710682800838
+          684.710682800838,
+          487.65742038091025
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -4541,7 +4541,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          4643.940037536621,
           3957.097930399577,
           4959.9291056315105,
           4161.550901285807,
@@ -4590,7 +4589,8 @@ window.BENCHMARK_DATA = {
           2334.70347627004,
           2191.8068749564036,
           4464.226624043783,
-          3607.053878490741
+          3607.053878490741,
+          3584.595659383138
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4630,7 +4630,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
-          10784,
+          5312,
           5312,
           5312,
           5312,
@@ -4666,7 +4666,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          334.9437454859416,
           342.23865235646565,
           344.49069452285767,
           360.19007431666057,
@@ -4715,7 +4714,8 @@ window.BENCHMARK_DATA = {
           261.8616982187544,
           243.10019518778876,
           419.76028025945027,
-          478.9555324145726
+          478.9555324145726,
+          357.0364482879639
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -4749,7 +4749,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
-          944,
+          936,
           936,
           936,
           936,
@@ -4791,7 +4791,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          527.8662853240967,
           551.2304685592651,
           547.2115219751994,
           560.2264629364014,
@@ -4840,7 +4839,8 @@ window.BENCHMARK_DATA = {
           414.42995065053304,
           386.20282758076985,
           756.2399290084838,
-          778.0980480057852
+          778.0980480057852,
+          553.5130688803537
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
