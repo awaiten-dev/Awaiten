@@ -2358,6 +2358,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
         "message": "ci: run the macOS unit tests without coverage (#505)"
+      },
+      {
+        "sha": "932762ca95091f7971859ea8598fbf6554d6d186",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:23:22 2026 \u002B0100",
+        "message": "perf: share the by-type shapes of a service through generic helpers (#506)"
       }
     ],
     "labels": [
@@ -2753,7 +2759,8 @@ window.BENCHMARK_DATA = {
       "d203dc52",
       "7e1b8ccd",
       "abe4b39c",
-      "3d7a2112"
+      "3d7a2112",
+      "932762ca"
     ],
     "datasets": [
       {
@@ -3152,7 +3159,8 @@ window.BENCHMARK_DATA = {
           2.910617856681347,
           6.470797176162402,
           6.6427088936169945,
-          6.410094561321395
+          6.410094561321395,
+          5.113753830393155
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3164,6 +3172,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -3963,7 +3972,8 @@ window.BENCHMARK_DATA = {
           4.187313359517318,
           7.317025466689041,
           6.977567662795384,
-          6.813438800970713
+          6.813438800970713,
+          4.9693613171577455
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3975,6 +3985,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4774,7 +4785,8 @@ window.BENCHMARK_DATA = {
           21.957936351497967,
           57.11177102724711,
           36.79485116096643,
-          35.36129492521286
+          35.36129492521286,
+          29.35362435976664
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5157,6 +5169,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5581,7 +5594,8 @@ window.BENCHMARK_DATA = {
           5.347932756443819,
           9.848394787082306,
           10.577952746550242,
-          9.369069663683574
+          9.369069663683574,
+          8.89098124106725
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5593,6 +5607,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6384,7 +6399,8 @@ window.BENCHMARK_DATA = {
           6.286661129196485,
           10.74509791036447,
           11.62905735373497,
-          11.5657161290829
+          11.5657161290829,
+          9.312506485978762
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6396,6 +6412,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9156,6 +9173,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
         "message": "ci: run the macOS unit tests without coverage (#505)"
+      },
+      {
+        "sha": "932762ca95091f7971859ea8598fbf6554d6d186",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:23:22 2026 \u002B0100",
+        "message": "perf: share the by-type shapes of a service through generic helpers (#506)"
       }
     ],
     "labels": [
@@ -9551,7 +9574,8 @@ window.BENCHMARK_DATA = {
       "d203dc52",
       "7e1b8ccd",
       "abe4b39c",
-      "3d7a2112"
+      "3d7a2112",
+      "932762ca"
     ],
     "datasets": [
       {
@@ -9950,7 +9974,8 @@ window.BENCHMARK_DATA = {
           3.3100206504265466,
           7.152038469910622,
           7.096784649292628,
-          7.120411221797649
+          7.120411221797649,
+          6.252264739076296
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9962,6 +9987,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10761,7 +10787,8 @@ window.BENCHMARK_DATA = {
           3.83294440433383,
           7.2635154987757025,
           7.136464926600456,
-          6.838261889417966
+          6.838261889417966,
+          4.965977855523428
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10773,6 +10800,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11572,7 +11600,8 @@ window.BENCHMARK_DATA = {
           22.717124754190444,
           58.33364236354828,
           36.77066023647785,
-          35.32965341210365
+          35.32965341210365,
+          29.074633681774138
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11955,6 +11984,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -12379,7 +12409,8 @@ window.BENCHMARK_DATA = {
           5.241965880883591,
           9.85042076309522,
           10.556918098529179,
-          9.388667022188505
+          9.388667022188505,
+          8.77682671546936
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -12391,6 +12422,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -13182,7 +13214,8 @@ window.BENCHMARK_DATA = {
           6.2557182013988495,
           13.941770198941231,
           11.68953153292338,
-          11.600201959793385
+          11.600201959793385,
+          9.397080291310946
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -13194,6 +13227,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -15954,6 +15988,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
         "message": "ci: run the macOS unit tests without coverage (#505)"
+      },
+      {
+        "sha": "932762ca95091f7971859ea8598fbf6554d6d186",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:23:22 2026 \u002B0100",
+        "message": "perf: share the by-type shapes of a service through generic helpers (#506)"
       }
     ],
     "labels": [
@@ -16349,7 +16389,8 @@ window.BENCHMARK_DATA = {
       "d203dc52",
       "7e1b8ccd",
       "abe4b39c",
-      "3d7a2112"
+      "3d7a2112",
+      "932762ca"
     ],
     "datasets": [
       {
@@ -16748,7 +16789,8 @@ window.BENCHMARK_DATA = {
           15.12452764014403,
           27.32100955929075,
           13.04479619661967,
-          27.780620531241098
+          27.780620531241098,
+          19.525634638468425
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17020,6 +17062,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -17559,7 +17602,8 @@ window.BENCHMARK_DATA = {
           1252.5022904713949,
           1743.1082154682704,
           866.3866713841757,
-          1667.2919709341866
+          1667.2919709341866,
+          1503.8512080510457
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17571,6 +17615,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -18370,7 +18415,8 @@ window.BENCHMARK_DATA = {
           25049.04893391927,
           20960.01587853065,
           17759.914816720146,
-          21837.06241280692
+          21837.06241280692,
+          28139.841446940103
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18774,7 +18820,8 @@ window.BENCHMARK_DATA = {
           27913,
           27911,
           27913,
-          27909
+          27909,
+          27920
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19177,7 +19224,8 @@ window.BENCHMARK_DATA = {
           574.5045551300049,
           768.3562551498413,
           432.9996006011963,
-          873.1988572438557
+          873.1988572438557,
+          803.5582532246907
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -19577,7 +19625,8 @@ window.BENCHMARK_DATA = {
           1520,
           1520,
           1520,
-          1520
+          1520,
+          1464
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -19980,7 +20029,8 @@ window.BENCHMARK_DATA = {
           9432.265937805176,
           12049.294261387417,
           7565.786763117863,
-          12547.66907610212
+          12547.66907610212,
+          12203.483773803711
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -20380,7 +20430,8 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24760,
-          24761
+          24761,
+          24760
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -22752,6 +22803,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
         "message": "ci: run the macOS unit tests without coverage (#505)"
+      },
+      {
+        "sha": "932762ca95091f7971859ea8598fbf6554d6d186",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:23:22 2026 \u002B0100",
+        "message": "perf: share the by-type shapes of a service through generic helpers (#506)"
       }
     ],
     "labels": [
@@ -23147,7 +23204,8 @@ window.BENCHMARK_DATA = {
       "d203dc52",
       "7e1b8ccd",
       "abe4b39c",
-      "3d7a2112"
+      "3d7a2112",
+      "932762ca"
     ],
     "datasets": [
       {
@@ -23546,7 +23604,8 @@ window.BENCHMARK_DATA = {
           112.95229982535044,
           215.9196300347646,
           93.07440532048544,
-          269.1869246482849
+          269.1869246482849,
+          195.24551504453024
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -23818,6 +23877,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -24357,7 +24417,8 @@ window.BENCHMARK_DATA = {
           11076.504108973912,
           15312.51280110677,
           8102.202472141811,
-          14541.913955688477
+          14541.913955688477,
+          14624.851990919848
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24369,6 +24430,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -25168,7 +25230,8 @@ window.BENCHMARK_DATA = {
           627402.9583984375,
           516734.8720703125,
           426725.04935128347,
-          559730.1751302084
+          559730.1751302084,
+          710283.8180989583
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25572,7 +25635,8 @@ window.BENCHMARK_DATA = {
           682530,
           681617,
           675251,
-          677253
+          677253,
+          679123
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25975,7 +26039,8 @@ window.BENCHMARK_DATA = {
           36704.40294538225,
           46980.51018880208,
           25828.399629865373,
-          49790.01657976423
+          49790.01657976423,
+          51931.65666910807
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26375,7 +26440,8 @@ window.BENCHMARK_DATA = {
           74895,
           73495,
           72861,
-          72859
+          72859,
+          74492
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26778,7 +26844,8 @@ window.BENCHMARK_DATA = {
           282026.180452474,
           346842.36497395835,
           228113.6188639323,
-          378063.11689453124
+          378063.11689453124,
+          363386.2066894531
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -27178,7 +27245,8 @@ window.BENCHMARK_DATA = {
           573055,
           571193,
           573040,
-          572232
+          572232,
+          573077
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -29526,6 +29594,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 17:05:09 2026 \u002B0100",
         "message": "ci: run the macOS unit tests without coverage (#505)"
+      },
+      {
+        "sha": "932762ca95091f7971859ea8598fbf6554d6d186",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 17:23:22 2026 \u002B0100",
+        "message": "perf: share the by-type shapes of a service through generic helpers (#506)"
       }
     ],
     "labels": [
@@ -29917,7 +29991,8 @@ window.BENCHMARK_DATA = {
       "d203dc52",
       "7e1b8ccd",
       "abe4b39c",
-      "3d7a2112"
+      "3d7a2112",
+      "932762ca"
     ],
     "datasets": [
       {
@@ -30312,7 +30387,8 @@ window.BENCHMARK_DATA = {
           167.6984257698059,
           255.63800045422144,
           311.57937761942543,
-          215.71645307540894
+          215.71645307540894,
+          237.5757298787435
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -30347,6 +30423,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -31115,7 +31192,8 @@ window.BENCHMARK_DATA = {
           406.52905573163713,
           609.2729317120144,
           684.710682800838,
-          487.65742038091025
+          487.65742038091025,
+          566.7207988592295
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -31127,6 +31205,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -31918,7 +31997,8 @@ window.BENCHMARK_DATA = {
           2191.8068749564036,
           4464.226624043783,
           3607.053878490741,
-          3584.595659383138
+          3584.595659383138,
+          2815.903964996338
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -32297,6 +32377,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -32721,7 +32802,8 @@ window.BENCHMARK_DATA = {
           243.10019518778876,
           419.76028025945027,
           478.9555324145726,
-          357.0364482879639
+          357.0364482879639,
+          362.4912923812866
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -33094,6 +33176,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -33524,7 +33607,8 @@ window.BENCHMARK_DATA = {
           386.20282758076985,
           756.2399290084838,
           778.0980480057852,
-          553.5130688803537
+          553.5130688803537,
+          562.5177364985149
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -33536,6 +33620,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
