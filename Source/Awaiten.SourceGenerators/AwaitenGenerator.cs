@@ -63,12 +63,18 @@ public sealed partial class AwaitenGenerator : IIncrementalGenerator
 
 		// A second root: a [Module] that declares a [Scan] self-compiles it, emitting a factory + registration per
 		// match into its own partial, and a factory per registration another assembly cannot construct
-		// (BuildModuleModel returns null for a plain module, which emits nothing).
-		IncrementalValuesProvider<ModuleScanModel> moduleModels = context.SyntaxProvider
+		// (BuildModuleModel returns null for a plain module, which emits only its format version).
+		IncrementalValuesProvider<(ModuleScanModel? Model, ModuleFormatStamp? Stamp)> modules = context.SyntaxProvider
 			.ForAttributeWithMetadataName(
 				ModuleAttributeName,
 				static (node, _) => node is ClassDeclarationSyntax,
-				static (ctx, ct) => RequireLanguageVersion(BuildModuleModel(ctx, ct), ctx))
+				static (ctx, ct) =>
+				{
+					ModuleScanModel? model = RequireLanguageVersion(BuildModuleModel(ctx, ct), ctx);
+					return (Model: model, Stamp: model is { Expanded: true, } ? null : BuildFormatStamp(ctx));
+				});
+		IncrementalValuesProvider<ModuleScanModel> moduleModels = modules
+			.Select(static (module, _) => module.Model)
 			.Where(static model => model is not null)
 			.Select(static (model, _) => model!);
 
@@ -77,7 +83,7 @@ public sealed partial class AwaitenGenerator : IIncrementalGenerator
 			// An expanded module always emits, even with zero factories: the partial then carries just the
 			// [GeneratedScanExpansion] marker, which a consuming container needs to tell "the scan matched
 			// nothing" from "the scan was never expanded" (AWT154). A module rejected before expansion
-			// (AWT152/AWT194/AWT201) emits nothing; its error already fails the build.
+			// (AWT152/AWT194/AWT201) emits only its format version; its error already fails the build.
 			if (model.Expanded)
 			{
 				spc.AddSource(model.HintName, SourceText.From(Sources.EmitModule(model), Encoding.UTF8));
@@ -95,6 +101,11 @@ public sealed partial class AwaitenGenerator : IIncrementalGenerator
 		// AWT245 is reported by AwaitenAnalyzer from its own module build.
 		ReportDiagnostics(context, moduleModels.Select(static (model, _) => new EquatableArray<DiagnosticInfo>(
 			model.Diagnostics.AsArray().Where(diagnostic => !ReferenceEquals(diagnostic.Descriptor, Diagnostics.NullableProduct)).ToArray())));
+
+		// An expanded module carries its format version on the partial above; every other module gets it here.
+		context.RegisterSourceOutput(
+			modules.Select(static (module, _) => module.Stamp).Where(static stamp => stamp is not null),
+			static (spc, stamp) => spc.AddSource(stamp!.HintName, SourceText.From(Sources.EmitModuleFormatStamp(stamp), Encoding.UTF8)));
 
 		// A third root: the [Inject] properties another assembly cannot see, which a container there reads to report them (AWT244, AWT136).
 		IncrementalValueProvider<ImmutableArray<(string Type, string Property, bool Assignable)>> hiddenInjectedProperties = context.SyntaxProvider
@@ -757,6 +768,8 @@ public sealed partial class AwaitenGenerator : IIncrementalGenerator
 		                                    || ReferenceEquals(diagnostic.Descriptor, Diagnostics.OptionalPropertyIsInitOnly)
 		                                    || ReferenceEquals(diagnostic.Descriptor, Diagnostics.NullableProduct)
 		                                    || ReferenceEquals(diagnostic.Descriptor, Diagnostics.OpenContributionWithoutClosing));
+
+		ReportUnreadableFormats(containerSymbol, compilation, diagnostics, cancellationToken);
 
 		ValidateRuntimeArguments(graph.Instances, graph.InstanceLocations, graph.ServiceToImpl, graph.ImplToIndex, diagnostics);
 		ValidateDecoratorPredicates(graph, diagnostics);

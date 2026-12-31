@@ -183,6 +183,8 @@ Every reported id with its default severity.
 | [AWT263](#awt263) | <span className="severity severity--error">Error</span> | `Eager` and `EagerWhen` on one registration |
 | [AWT264](#awt264) | <span className="severity severity--error">Error</span> | Invalid `[Inherited]` parameter |
 | [AWT265](#awt265) | <span className="severity severity--error">Error</span> | Variant collection ordered differently than in the module's assembly |
+| [AWT266](#awt266) | <span className="severity severity--error">Error</span> | Library built without Awaiten or with a version older than 1.0 |
+| [AWT267](#awt267) | <span className="severity severity--error">Error</span> | Library built with a newer Awaiten version |
 
 ## Graph correctness
 
@@ -4185,11 +4187,11 @@ An imported module declares a `[Scan]`, or registers an implementation the conta
 :::
 
 ```csharp no-compile
-// In a referenced library that was compiled WITHOUT the Awaiten source generator:
+// In a referenced library whose build suppresses AWT194:
 [Module]
 // highlight-next-line
-[Scan<IDrink>]   // never expanded, so it would contribute nothing
-public static partial class MenuModule;
+[Scan<IDrink>]   // never expanded, because the module is not partial, so it would contribute nothing
+public static class MenuModule;
 
 // In the application:
 [Container]
@@ -4197,9 +4199,9 @@ public static partial class MenuModule;
 public static partial class CoffeeShop;
 ```
 
-A `[Scan]` on a `[Module]` is [self-compiled in the module's own build](./05-registration/08-modules/02-library-module-rules.md#self-compiled-scans), which stamps the module with a generated marker even when the scan matched nothing. A module whose metadata carries a `[Scan]` but no marker was compiled without the Awaiten generator, or with an Awaiten version that writes the marker and its generated registrations in a form the container doesn't read, so its scan would silently contribute nothing. A registration of an [internal implementation](./05-registration/08-modules/02-library-module-rules.md#internal-implementations) is self-compiled into a factory the same way, and a module that carries none for an implementation this container cannot construct was built the same way. A module that skipped the factory on purpose records that, and the container reports [AWT231](#awt231) instead. Rebuild the library with the Awaiten generator referenced. The same error, with its own message, reports a generated scan registration that names neither a factory nor a skipped match in the module's generated code. Another version of the generator wrote it, so the container can't read it and leaves the match out. Rebuild the library with the version of Awaiten the container uses. Reported at the consumer's `[Import]`. The self-compilation constraints themselves are reported as [AWT194](#awt194) to [AWT197](#awt197) and [AWT200](#awt200) to [AWT204](#awt204).
+A `[Scan]` on a `[Module]` is [self-compiled in the module's own build](./05-registration/08-modules/02-library-module-rules.md#self-compiled-scans), which stamps the module with a generated marker even when the scan matched nothing. A module whose metadata carries a `[Scan]` but no marker has an error of its own, such as [AWT194](#awt194), that its build suppressed, so its scan would silently contribute nothing. A registration of an [internal implementation](./05-registration/08-modules/02-library-module-rules.md#internal-implementations) is self-compiled into a factory the same way, and a module that carries none for an implementation this container cannot construct has such an error too. A module that skipped the factory on purpose records that, and the container reports [AWT231](#awt231) instead. A library built without the Awaiten generator is [AWT266](#awt266) instead. The same error, with its own message, reports a generated scan registration that names neither a factory nor a skipped match in the module's generated code. Another version of the generator wrote it, so the container can't read it and leaves the match out. Rebuild the library with the version of Awaiten the container uses. Reported at the consumer's `[Import]`. The self-compilation constraints themselves are reported as [AWT194](#awt194) to [AWT197](#awt197) and [AWT200](#awt200) to [AWT204](#awt204).
 
-**Fix:** Rebuild the module's assembly with the Awaiten package referenced, in the version the container uses, so its generator self-compiles the scan and the registrations.
+**Fix:** Fix the suppressed error in the module's own build and rebuild its assembly with the Awaiten version the container uses, so the generator self-compiles the scan and the registrations.
 
 ### AWT155: Imported modules register the same service \{#awt155\}
 
@@ -5313,6 +5315,52 @@ public static partial class CoffeeShop;
 The container can't name a [closing over an internal type](./05-registration/08-modules/02-library-module-rules.md#closings-over-internal-types) such as `ILogger<PourOver>`, so it serves the closing only in two ways: it asks its host when it imports the definition, or it builds the closing through the factory the module generated from its own open registration of the definition. The message says why neither applies: nothing provides the definition, the closing is keyed, which only the host serves, the module registers it only with `WhenInjectedInto`, which can't select that closing, the container or another module registers it, which would have to close it over a type it can't name, the container decorates or composes it, which couldn't apply to that closing, or the module registers it but generated no factory for the closing, for example because the registration names a hook, which the message names.
 
 **Fix:** Import the definition from the host with `[ImportService(typeof(ILogger<>))]`, or register it as an open generic in the module whose implementation takes the closing, without `WhenInjectedInto`, a hook, a generic factory or a decorator. Granting the container's assembly `InternalsVisibleTo` in the library lets the container close the definition itself.
+
+### AWT266: Library built without Awaiten or with a version older than 1.0 \{#awt266\}
+
+:::danger[Error]
+An imported module or an extended base container comes from an assembly that carries no generated format version, so the container cannot read its generated code.
+:::
+
+```csharp no-compile
+// In a referenced library, built with an Awaiten version older than 1.0:
+[Module]
+[Singleton<Grinder>]
+public static partial class GrinderModule;
+
+// In the application:
+[Container]
+// highlight-next-line
+[Import(typeof(GrinderModule))]   // carries no format version
+public static partial class CoffeeShop;
+```
+
+The Awaiten generator stamps every module and every container with the version of the format its generated code is written in (see [libraries built by another Awaiten version](./05-registration/08-modules/02-library-module-rules.md#libraries-built-by-another-awaiten-version)). A library without the stamp was built without the generator or with a version older than 1.0, so what the container looks for may be missing or mean something else. It is an error even when the module registers only public types. Reported at the `[Import]`, or at the `Extends` for a base container and the modules it imports. A module or base container of the same project isn't checked.
+
+**Fix:** Rebuild the library with the Awaiten version the container uses, or update to a version of the library that was built with it.
+
+### AWT267: Library built with a newer Awaiten version \{#awt267\}
+
+:::danger[Error]
+An imported module or an extended base container comes from an assembly whose generated format version is newer than the container's Awaiten version reads.
+:::
+
+```csharp no-compile
+// In a referenced library, built with a newer Awaiten version than the application:
+[Module]
+[Singleton<Grinder>]
+public static partial class GrinderModule;
+
+// In the application:
+[Container]
+// highlight-next-line
+[Import(typeof(GrinderModule))]   // carries a newer format version
+public static partial class CoffeeShop;
+```
+
+The container would misread generated code in a format it doesn't know. Reported where [AWT266](#awt266) is.
+
+**Fix:** Update the Awaiten package in the container's project to at least the version the library was built with.
 
 ## Extending containers
 

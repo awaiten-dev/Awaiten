@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -15,6 +16,9 @@ namespace Awaiten.SourceGenerators.Tests.TestHelpers;
 /// </summary>
 public static class Generator
 {
+	/// <summary>The format version the generator writes and reads.</summary>
+	public const int FormatVersion = 1;
+
 	private static readonly string[] NoWarn =
 	[
 		"CS8019", /* Unnecessary using directive. */
@@ -69,16 +73,19 @@ public static class Generator
 	/// <summary>
 	///     Compiles <paramref name="referencedSource" /> into a separate referenced assembly first, then runs the
 	///     generator over <paramref name="source" />. For cross-assembly scenarios such as a <c>[Module]</c> in
-	///     another project.
+	///     another project. The referenced assembly contains no generated code but <paramref name="formatVersion" /> on
+	///     every module and container (see <see cref="Stamped" />), or with <see langword="null" /> none at all, as when it
+	///     was built without the generator.
 	/// </summary>
 	public static GeneratorResult RunWithReferencedAssembly(
 		[StringSyntax("c#-test")] string referencedSource,
-		[StringSyntax("c#-test")] string source)
+		[StringSyntax("c#-test")] string source,
+		int? formatVersion = FormatVersion)
 	{
 		CSharpParseOptions parseOptions = new(LanguageVersion.Latest);
 		CSharpCompilation referenced = CSharpCompilation.Create(
 			"ReferencedAssembly",
-			[CSharpSyntaxTree.ParseText(referencedSource, parseOptions),],
+			[CSharpSyntaxTree.ParseText(formatVersion is { } version ? Stamped(referencedSource, version) : referencedSource, parseOptions),],
 			References.For([]),
 			new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
@@ -223,7 +230,7 @@ public static class Generator
 		{
 			baseReference = EmitToReference(CSharpCompilation.Create(
 				"BaseAssembly",
-				[CSharpSyntaxTree.ParseText(baseSource, new CSharpParseOptions(LanguageVersion.Latest)),],
+				[CSharpSyntaxTree.ParseText(Stamped(baseSource, FormatVersion), new CSharpParseOptions(LanguageVersion.Latest)),],
 				[..References.For([]), moduleReference,],
 				new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)));
 		}
@@ -249,6 +256,13 @@ public static class Generator
 		return Collect(RunGenerator(
 			source, [EmitToReference(referenced),], [], nullable: NullableContextOptions.Enable, references: PolyfillFreeReferences.Value));
 	}
+
+	/// <summary>
+	///     The <paramref name="source" /> with the <c>[GeneratedFormatVersion]</c> the generator would put on every
+	///     <c>[Module]</c> and <c>[Container]</c>.
+	/// </summary>
+	private static string Stamped(string source, int formatVersion)
+		=> Regex.Replace(source, @"\[(?=(Module|Container)\b)", $"[global::Awaiten.Internals.GeneratedFormatVersion({formatVersion}), ");
 
 	private static GeneratorResult Run(
 		[StringSyntax("c#-test")] string source,
@@ -373,7 +387,7 @@ public enum BaseBuild
 	/// <summary>With the generator, its errors suppressed, as with <c>#pragma</c>, <c>.editorconfig</c> or <c>NoWarn</c>.</summary>
 	Suppressed,
 
-	/// <summary>Without the generator, as by an older generator that does not know the check.</summary>
+	/// <summary>Without the generator but with its format version, as by an older generator that does not know the check.</summary>
 	WithoutGenerator,
 
 	/// <summary>With the generator, referenced as a compilation, as the IDE references a project whose build reports the error.</summary>

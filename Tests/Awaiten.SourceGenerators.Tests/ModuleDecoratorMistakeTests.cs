@@ -83,7 +83,7 @@ public class ModuleDecoratorMistakeTests
 	[Arguments("[Decorate<LoggingKettle, IKettle>(Keys = new object[] { null }, AllKeys = true)]", Decorator, "AWT211")]
 	[Arguments("[Decorate<LoggingKettle, IKettle>(Keys = new object[] { 1 })]", Decorator, "AWT170")]
 	[Arguments("[Decorate<LoggingKettle, IKettle>]", "public sealed class LoggingKettle : IKettle { }", "AWT124")]
-	public async Task OfAModuleBuiltWithoutTheGenerator_IsReportedByTheImporter(string decorate, string decorator, string id)
+	public async Task OfAModuleWithoutGeneratedCode_IsReportedByTheImporter(string decorate, string decorator, string id)
 	{
 		GeneratorResult result = Generator.RunWithReferencedAssembly(Library(decorate, decorator), ExternalContainer);
 

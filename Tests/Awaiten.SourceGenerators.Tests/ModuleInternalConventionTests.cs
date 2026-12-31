@@ -521,7 +521,7 @@ public class ModuleInternalConventionTests
 		}
 
 		[Test]
-		public async Task AModuleBuiltWithoutTheGenerator_IsReportedByAContainerInAnotherAssembly()
+		public async Task AModuleWithoutGeneratedCode_IsReportedByAContainerInAnotherAssembly()
 		{
 			GeneratorResult result = Generator.RunWithReferencedAssembly(
 				Library(Brew(publicImplementation: true, interfaceConvention: false), MethodConvention + "[Singleton<Brew, IBrew>]", "public static class CoffeeModule;"),

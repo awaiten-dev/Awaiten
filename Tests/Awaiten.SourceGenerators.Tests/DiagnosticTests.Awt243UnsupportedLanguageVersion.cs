@@ -163,14 +163,14 @@ public partial class DiagnosticTests
 			[Test]
 			[Arguments(LanguageVersion.CSharp9)]
 			[Arguments(LanguageVersion.CSharp10)]
-			public async Task AScanBelowCSharp11_ReportsOnlyAwt243AndGeneratesNothing(LanguageVersion languageVersion)
+			public async Task AScanBelowCSharp11_ReportsOnlyAwt243AndGeneratesOnlyTheFormatVersion(LanguageVersion languageVersion)
 			{
 				GeneratorResult result = Generator.Run(languageVersion, ScanModule);
 
 				await That(result.Diagnostics).HasSingle().Which.Contains("*AWT243*").AsWildcard()
 					.Because("the registrations a module generates for its scan matches are generic attributes");
 				await That(result.Diagnostics).Contains("*Lib.HandlerModule*C# 11.0*").AsWildcard();
-				await That(result.Sources).IsEmpty();
+				await That(result.Sources.Keys).HasSingle().Which.StartsWith("Awaiten.ModuleFormat.");
 			}
 
 			[Test]
@@ -189,7 +189,7 @@ public partial class DiagnosticTests
 
 				await That(result.Diagnostics).HasSingle().Which.Contains("*AWT243*").AsWildcard();
 				await That(result.Diagnostics).Contains("*Lib.GrinderModule*C# 9.0*").AsWildcard();
-				await That(result.Sources).IsEmpty();
+				await That(result.Sources.Keys).HasSingle().Which.StartsWith("Awaiten.ModuleFormat.");
 			}
 
 			[Test]

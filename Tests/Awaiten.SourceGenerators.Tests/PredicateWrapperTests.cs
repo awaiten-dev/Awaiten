@@ -205,7 +205,7 @@ public class PredicateWrapperTests
 		}
 
 		[Test]
-		public async Task InternalPredicateOfAModuleBuiltWithoutTheGenerator_ExternalAwt247SuggestsTheGrant()
+		public async Task InternalPredicateOfAModuleWithoutGeneratedCode_ExternalAwt247SuggestsTheGrant()
 		{
 			GeneratorResult result = Generator.RunWithReferencedAssembly(Library("", "internal static bool Audit => true;"), ExternalContainer);
 

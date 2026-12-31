@@ -54,7 +54,7 @@
  AWT151  | Awaiten   | Warning  | An imported module declares no registrations
  AWT152  | Awaiten   | Error    | An imported [Module] class is not declared static
  AWT153  | Awaiten   | Error    | A module Factory/Instance member is not accessible from the generated container
- AWT154  | Awaiten   | Error    | An imported module declares a [Scan], or registers an implementation the container cannot construct, but its assembly carries no code generated for it, so it was built without the Awaiten generator (or a version predating self-compiled modules), or carries a generated scan registration another version of the generator wrote
+ AWT154  | Awaiten   | Error    | An imported module declares a [Scan], or registers an implementation the container cannot construct, but its assembly carries no code generated for it, because an error of its own build was suppressed, or carries a generated scan registration another version of the generator wrote
  AWT155  | Awaiten   | Warning  | Two imported modules strongly register the same service with different implementations
  AWT156  | Awaiten   | Warning  | A generated Root/Scope is disposed synchronously although its container owns a service that implements IAsyncDisposable but not IDisposable, or one with an asynchronous OnRelease hook
  AWT157  | Awaiten   | Error    | An [Inject(Optional = true)] property is required and cannot be omitted from the object initializer
@@ -157,6 +157,8 @@
  AWT263  | Awaiten   | Error    | A [Singleton] sets both Eager = true and EagerWhen, so the predicate would never decide whether it is built at startup
  AWT264  | Awaiten   | Error    | A parameter marked [Inherited] that is not one of a Factory member of an extending container's registration, carries [Arg] or [FromKey], takes an unsupported shape, names another service, or whose registration replaces no single closed registration the base builds
  AWT265  | Awaiten   | Error    | A collection that an imported module of another assembly takes as public members followed by the handles of an internal variant service holds a public variant service that a container in the module's assembly would order after those handles
+ AWT266  | Awaiten   | Error    | An imported module or an extended base container of another assembly carries no generated format version, so its assembly was built without the Awaiten generator or with a version older than 1.0
+ AWT267  | Awaiten   | Error    | An imported module or an extended base container of another assembly carries a generated format version newer than the container's generator reads
 
 ; AWT137 (an injected property marked [Arg]) is retired: [Arg] targets only parameters, so the compiler rejects it on a property. The id stays reserved and is never reused.
 ; AWT217 (a partially open [InjectProperty(typeof(...), name)] target) is retired before it shipped: AWT215 covers the typeof argument of [InjectProperty] and [ImportService] alike. The id stays reserved and is never reused.

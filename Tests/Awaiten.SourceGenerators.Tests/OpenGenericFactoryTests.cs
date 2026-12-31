@@ -1519,7 +1519,7 @@ public class OpenGenericFactoryTests
 				string library = without.Replace("internal static void Ready<T>(Repository<T> repository) { }", "internal static void Ready<T>(Repository<T> repository) { }\n\npublic static void Ready(IRepository<Order> repository) { }")
 				                 + "\n" + olderGenerated;
 
-				GeneratorResult result = Generator.RunWithReferencedAssembly(library, OrderConsumer);
+				GeneratorResult result = Generator.RunWithReferencedAssembly(library, OrderConsumer, formatVersion: null);
 
 				await That(result.Diagnostics).HasSingle().Which.IsEqualTo("*AWT190*'Lib.Repository<Lib.Order>'*'Ready'*").AsWildcard()
 					.Because("the module wrapped the generic overload for every closing, which this assembly does not see, beside the public overload for the order repository");

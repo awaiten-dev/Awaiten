@@ -56,7 +56,7 @@ public partial class DiagnosticTests
 
 				await That(result.Diagnostics).IsEmpty()
 					.Because("an assembly granted InternalsVisibleTo constructs the implementation itself, as it did before modules generated factories");
-				await That(result.Sources.Values.Single()).Contains("internal static class Awaiten__ModuleNotPartial_GreetingModule_")
+				await That(result.Sources.Values).Contains("*internal static class Awaiten__ModuleNotPartial_GreetingModule_*").AsWildcard()
 					.Because("a consumer sees an internal type of another assembly in its metadata, so the record adds no public surface");
 			}
 
@@ -99,7 +99,7 @@ public partial class DiagnosticTests
 
 				await That(result.Diagnostics).IsEmpty()
 					.Because("an assembly granted InternalsVisibleTo constructs the implementation itself, and any other consumer sees from metadata that the module is generic");
-				await That(result.Sources).IsEmpty();
+				await That(result.Sources.Keys).HasSingle().Which.StartsWith("Awaiten.ModuleFormat.");
 			}
 
 			[Test]
@@ -138,7 +138,7 @@ public partial class DiagnosticTests
 			}
 
 			[Test]
-			public async Task NotPartialBuiltWithoutTheGenerator_StillReportsAwt154()
+			public async Task NotPartialWithoutGeneratedCode_StillReportsAwt154()
 			{
 				GeneratorResult result = Generator.RunWithReferencedAssembly(Library("Lib.Tests", NotPartial), Consumer("GreetingModule"));
 

@@ -38,6 +38,7 @@ internal static partial class Sources
 			depth++;
 		}
 
+		Indent(builder, depth).AppendLine(FormatVersionAttribute);
 		Indent(builder, depth).Append("static partial class ").AppendLine(model.TypeName);
 		Indent(builder, depth).AppendLine("{");
 
