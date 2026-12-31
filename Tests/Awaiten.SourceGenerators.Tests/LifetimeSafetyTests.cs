@@ -169,7 +169,7 @@ public class LifetimeSafetyTests
 		await That(result.Diagnostics.Where(d => d.Contains("error"))).IsEmpty();
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-		await That(source).Contains("a plain Func over 'MyCode.Tool' is withheld")
+		await That(source).Contains("(\"MyCode.Tool\") },").And.Contains("\"Awaiten: a plain Func over '\" + __0 + \"' is withheld")
 			.Because("building the non-disposable Tool on demand transitively rebuilds its disposable Spark, so its plain Func accumulates on the root and is withheld there");
 		await That(source).Contains("static __s => ResolveTool(__s)")
 			.Because("the bare non-disposable Tool stays resolvable by type - a single resolution is bounded");

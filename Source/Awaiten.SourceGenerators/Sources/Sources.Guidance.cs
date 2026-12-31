@@ -438,18 +438,81 @@ internal static partial class Sources
 	///     Emits the static <c>__withheld</c> table mapping each withheld service type to its guidance message.
 	///     <c>Resolve</c> consults it (after <c>TryResolve</c> returned <see langword="false" />) to throw the
 	///     targeted guidance instead of the generic "no registration" message: for a root-withheld disposable
-	///     on the Root, or an async-only service on any scope.
+	///     on the Root, or an async-only service on any scope. The messages of one kind differ only in the types they
+	///     name, so a <c>__Guidance</c> method per kind builds them from those names: the sentence is in the consumer's
+	///     assembly once instead of once per type.
 	/// </summary>
 	private static void EmitWithheldTable(StringBuilder builder, int depth, List<(string Type, string Guidance)> entries)
 	{
+		List<(string Template, string[] Names)> messages = entries.Select(entry => GuidanceTemplate(entry.Guidance)).ToList();
+		Dictionary<string, int> uses = new(StringComparer.Ordinal);
+		foreach ((string template, _) in messages)
+		{
+			uses[template] = uses.TryGetValue(template, out int count) ? count + 1 : 1;
+		}
+
+		Dictionary<string, int> methodOf = new(StringComparer.Ordinal);
 		Indent(builder, depth).AppendLine(
 			"private static readonly global::System.Collections.Generic.Dictionary<global::System.Type, string> __withheld = new global::System.Collections.Generic.Dictionary<global::System.Type, string>");
 		Indent(builder, depth).AppendLine("{");
-		foreach ((string type, string guidance) in entries)
+		for (int i = 0; i < entries.Count; i++)
 		{
-			Indent(builder, depth + 1).Append("{ typeof(").Append(type).Append("), ").Append(guidance).AppendLine(" },");
+			(string template, string[] names) = messages[i];
+			Indent(builder, depth + 1).Append("{ typeof(").Append(entries[i].Type).Append("), ");
+			if (names.Length == 0 || uses[template] == 1)
+			{
+				builder.Append(entries[i].Guidance).AppendLine(" },");
+				continue;
+			}
+
+			if (!methodOf.TryGetValue(template, out int method))
+			{
+				method = methodOf.Count;
+				methodOf[template] = method;
+			}
+
+			builder.Append("__Guidance").Append(method).Append("(\"").Append(string.Join("\", \"", names)).AppendLine("\") },");
 		}
 
 		Indent(builder, depth).AppendLine("};");
+		foreach (KeyValuePair<string, int> method in methodOf.OrderBy(pair => pair.Value))
+		{
+			string[] parts = method.Key.Split(GuidanceMarker);
+			builder.AppendLine();
+			Indent(builder, depth).Append("private static string __Guidance").Append(method.Value).Append("(")
+				.Append(string.Join(", ", parts.Where((_, index) => index % 2 == 1).Distinct().OrderBy(name => int.Parse(name)).Select(name => "string __" + name)))
+				.Append(") => ")
+				.Append(string.Join(" + ", parts.Select((part, index) => index % 2 == 1 ? "__" + part : "\"" + part + "\"").Where(part => part != "\"\"")))
+				.AppendLine(";");
+		}
+	}
+
+	private const char GuidanceMarker = '\0';
+
+	/// <summary>
+	///     Splits a guidance literal into the sentence and the types it names in quotes. In the template each name is
+	///     replaced by its index between two <see cref="GuidanceMarker" />, wherever it occurs, so putting the names
+	///     back gives the literal again. A quoted type that contains another quoted one stays in the sentence.
+	/// </summary>
+	private static (string Template, string[] Names) GuidanceTemplate(string guidance)
+	{
+		string text = guidance.Substring(1, guidance.Length - 2);
+		List<string> quoted = new();
+		int open;
+		int close = -1;
+		while ((open = text.IndexOf('\'', close + 1)) >= 0 && (close = text.IndexOf('\'', open + 1)) >= 0)
+		{
+			quoted.Add(text.Substring(open + 1, close - open - 1));
+		}
+
+		string[] names = quoted.Distinct()
+			.Where(name => name.Length > 0 && !quoted.Any(other => other.Length > 0 && other != name && name.Contains(other)))
+			.ToArray();
+		for (int i = 0; i < names.Length; i++)
+		{
+			text = text.Replace(names[i], $"{GuidanceMarker}{i}{GuidanceMarker}");
+		}
+
+		return (text, names);
 	}
 }
