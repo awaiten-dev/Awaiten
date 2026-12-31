@@ -149,8 +149,8 @@ public sealed class SingletonAttribute<TImplementation> : Attribute
 	where TImplementation : class
 {
 	/// <summary>
-	///     Name of a container method that produces the instance instead of a constructor. It may be
-	///     static or instance, must return <typeparamref name="TImplementation" />, and has its
+	///     Name of a static method on the container or module that produces the instance instead of a constructor.
+	///     It must return <typeparamref name="TImplementation" /> and has its
 	///     parameters resolved from the graph.
 	/// </summary>
 	public string? Factory { get; set; }
@@ -246,8 +246,8 @@ public sealed class SingletonAttribute<TImplementation, TService> : Attribute
 	where TImplementation : class, TService
 {
 	/// <summary>
-	///     Name of a container method that produces the instance instead of a constructor. It may be
-	///     static or instance, must return <typeparamref name="TImplementation" />, and has its
+	///     Name of a static method on the container or module that produces the instance instead of a constructor.
+	///     It must return <typeparamref name="TImplementation" /> and has its
 	///     parameters resolved from the graph. Registering the same implementation under several service
 	///     types with the same factory shares one instance across them.
 	/// </summary>
