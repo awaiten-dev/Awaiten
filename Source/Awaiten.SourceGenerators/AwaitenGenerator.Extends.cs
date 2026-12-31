@@ -148,7 +148,9 @@ partial class AwaitenGenerator
 	///     nothing. A closed <c>[ImportService&lt;T&gt;]</c> declared on the container replaces every inherited
 	///     registration of <c>T</c>, under any key, so the host supplies it instead. A replaced registration that the
 	///     replacement's factory takes through an <c>[Inherited]</c> parameter (see <see cref="TakesInherited" />) is kept
-	///     under its <see cref="InheritedKey" /> instead, without its <c>Eager</c> or <c>EagerWhen</c>.
+	///     under its <see cref="InheritedKey" /> instead, without its <c>Eager</c> or <c>EagerWhen</c>. The instance a
+	///     dropped registration shared with registrations that stay keeps its other directives (see
+	///     <see cref="PassOnDirectives" />).
 	/// </summary>
 	private static void ReplaceInherited(
 		Inheritance inheritance,
@@ -180,6 +182,7 @@ partial class AwaitenGenerator
 			.Select(group => group.Key));
 		HashSet<ServiceKey> found = new();
 		HashSet<ServiceKey> met = new();
+		PassOnDirectives(inheritance, own, result, IsDropped);
 
 		for (int index = result.Count - 1; index >= 0; index--)
 		{
@@ -191,7 +194,7 @@ partial class AwaitenGenerator
 
 			string? effectiveKey = EffectiveKey(registration.Key, registration.WhenInjectedInto);
 			ServiceKey serviceKey = new(registration.ServiceType, effectiveKey);
-			if (!ownImports.Contains(registration.ServiceType) && kept.ContainsKey(serviceKey) && !several.Contains(serviceKey))
+			if (IsKept(serviceKey))
 			{
 				found.Add(serviceKey);
 				met.Add(serviceKey);
@@ -199,7 +202,7 @@ partial class AwaitenGenerator
 				// decides startup, so its Eager and EagerWhen go.
 				result[index] = registration with { Key = InheritedKey(effectiveKey), WhenInjectedInto = null, Eager = false, EagerWhen = null, };
 			}
-			else if (ownImports.Contains(registration.ServiceType) || replaced.Contains(serviceKey))
+			else if (IsDropped(registration))
 			{
 				result.RemoveAt(index);
 				met.Add(serviceKey);
@@ -244,11 +247,72 @@ partial class AwaitenGenerator
 
 		open.RemoveAll(registration => inheritance.Owns(registration.Origin) && replacedOpen.Contains(OpenServiceKey(registration)));
 
+		bool IsKept(ServiceKey serviceKey)
+			=> !ownImports.Contains(serviceKey.Service) && kept.ContainsKey(serviceKey) && !several.Contains(serviceKey);
+
+		bool IsDropped(RawRegistration registration)
+		{
+			ServiceKey serviceKey = new(registration.ServiceType, EffectiveKey(registration.Key, registration.WhenInjectedInto));
+			return !IsKept(serviceKey) && (ownImports.Contains(registration.ServiceType) || replaced.Contains(serviceKey));
+		}
+
 		static string? EffectiveKey(string? key, string? whenInjectedInto)
 			=> whenInjectedInto is { } consumer ? ContextKey(consumer) : key;
 
 		static ServiceKey OpenServiceKey(OpenRegistration registration)
 			=> new(registration.Service.ToDisplayString(FullyQualified), EffectiveKey(registration.Key, registration.WhenInjectedInto));
+	}
+
+	/// <summary>
+	///     Hands the lifecycle hooks, <c>SuppressDisposal</c> and <c>ConsumerOwned</c> of each inherited registration that
+	///     <paramref name="isDropped" /> to the next one that shares its instance, so the base's other services stay on the
+	///     instance the base builds. Only the first registration of an instance can name them (AWT166 on the base).
+	///     <c>Eager</c> and <c>EagerWhen</c> go with the dropped registration, and an instance that a registration of the
+	///     extending container constructs takes the directives of that registration.
+	/// </summary>
+	private static void PassOnDirectives(Inheritance inheritance, List<RawRegistration> own, List<RawRegistration> result, Func<RawRegistration, bool> isDropped)
+	{
+		List<int> positions = Enumerable.Range(0, result.Count)
+			.Where(index => inheritance.Owns(result[index].Origin) && result[index] is { IsScan: false, Hidden: null, })
+			.ToList();
+		List<RawRegistration> inherited = positions.ConvertAll(index => result[index]);
+		AssignMemberIdentities(inherited, inheritance.Base, null, inheritance.Compilation);
+		HashSet<int> overridden = DroppedOverridableDefaults(inherited);
+		HashSet<string> constructed = new(
+			own.Where(registration => registration is { Weak: false, Production: ProductionKind.Constructor, }).Select(registration => registration.ImplementationType),
+			StringComparer.Ordinal);
+		foreach (List<(RawRegistration Registration, int Index)> sharing in InPrecedenceOrder(inherited)
+			         .Where(entry => !overridden.Contains(entry.Index) && !constructed.Contains(entry.Registration.ImplementationType))
+			         .GroupBy(entry => InstanceIdentity(entry.Registration), StringComparer.Ordinal)
+			         .Select(group => group.ToList()))
+		{
+			int next = sharing.FindIndex(entry => !isDropped(entry.Registration));
+			if (next > 0)
+			{
+				int position = positions[sharing[next].Index];
+				result[position] = WithDirectivesOf(result[position], sharing[0].Registration);
+			}
+		}
+
+		// The aliases of a module's instance handle differ per service, and the handle takes the directives of the first.
+		string InstanceIdentity(RawRegistration registration)
+			=> AliasedIdentity(registration.ImplementationType) is { } aliased
+				? $"{TypeIdentity(registration.Origin!, inheritance.Compilation)}{AliasKeyMarker}{aliased}"
+				: registration.ImplementationType;
+
+		static RawRegistration WithDirectivesOf(RawRegistration registration, RawRegistration owner)
+			=> registration.Aliased is { } aliased && owner.Aliased is { } ownerAliased
+				? registration with { Aliased = WithDirectivesOf(aliased, ownerAliased), }
+				: registration with
+				{
+					OnActivated = owner.OnActivated,
+					OnActivatedMarkers = owner.OnActivatedMarkers,
+					OnRelease = owner.OnRelease,
+					OnReleaseMarkers = owner.OnReleaseMarkers,
+					SuppressDisposal = owner.SuppressDisposal,
+					ConsumerOwned = owner.ConsumerOwned,
+					HookOrigin = owner.Origin,
+				};
 	}
 
 	/// <summary>
@@ -529,8 +593,8 @@ partial class AwaitenGenerator
 				_ => inheritance.InaccessibleConstructor(registration.Implementation),
 			};
 			return subject
-			       ?? inheritance.InaccessibleMember(owner, registration.OnActivated, "lifecycle hook", registration.Implementation)
-			       ?? inheritance.InaccessibleMember(owner, registration.OnRelease, "lifecycle hook", registration.Implementation);
+			       ?? inheritance.InaccessibleMember(registration.HookOrigin ?? owner, registration.OnActivated, "lifecycle hook", registration.Implementation)
+			       ?? inheritance.InaccessibleMember(registration.HookOrigin ?? owner, registration.OnRelease, "lifecycle hook", registration.Implementation);
 		}
 	}
 

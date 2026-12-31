@@ -256,7 +256,7 @@ partial class AwaitenGenerator
 			{
 				diagnostics.AddRange(new[] { false, true, }
 					.Select(release => ScanHookOnOwnedInstance(
-						current, module, (release ? winner.OnRelease : winner.OnActivated, DeclaringOrigin(winner, container)), implementation, release,
+						current, module, (release ? winner.OnRelease : winner.OnActivated, HookOriginOf(winner, container)), implementation, release,
 						Display(implementation.ToDisplayString(FullyQualified)), container))
 					.OfType<DiagnosticInfo>());
 			}
@@ -711,8 +711,8 @@ partial class AwaitenGenerator
 			EagerWhen = reg.EagerWhen,
 			OnActivated = reg.OnActivated,
 			OnRelease = reg.OnRelease,
-			OnActivatedOrigin = reg.OnActivated is null ? null : DeclaringOrigin(reg, container),
-			OnReleaseOrigin = reg.OnRelease is null ? null : DeclaringOrigin(reg, container),
+			OnActivatedOrigin = reg.OnActivated is null ? null : HookOriginOf(reg, container),
+			OnReleaseOrigin = reg.OnRelease is null ? null : HookOriginOf(reg, container),
 			SuppressDisposal = reg.SuppressDisposal,
 			ConsumerOwned = reg.ConsumerOwned,
 			GenericFactory = reg.GenericFactory,
@@ -1300,7 +1300,7 @@ partial class AwaitenGenerator
 	/// </summary>
 	private static IEnumerable<(string Directive, string Winner, string Loser)> ConflictingDirectives(ImplInfo info, RawRegistration registration, INamedTypeSymbol containerSymbol)
 	{
-		INamedTypeSymbol? hookOrigin = DeclaringOrigin(registration, containerSymbol);
+		INamedTypeSymbol? hookOrigin = HookOriginOf(registration, containerSymbol);
 		if (IsDifferentHook(registration.OnActivated, info.OnActivated, info.OnActivatedOrigin))
 		{
 			yield return ("OnActivated", DescribeHook(info.OnActivated, info.OnActivatedOrigin), DescribeHook(registration.OnActivated, hookOrigin));
@@ -1415,12 +1415,19 @@ partial class AwaitenGenerator
 	/// <summary>
 	///     The owner that declares <paramref name="registration" />, like its <c>Origin</c> <see langword="null" /> for
 	///     <paramref name="container" /> itself: its <c>Declarer</c> when it calls the generated member of another owner,
-	///     else its <c>Origin</c>. Its lifecycle hooks bind on this owner.
+	///     else its <c>Origin</c>. Its lifecycle hooks bind on this owner (see <see cref="HookOriginOf" />).
 	/// </summary>
 	private static INamedTypeSymbol? DeclaringOrigin(RawRegistration registration, INamedTypeSymbol container)
 		=> registration.Declarer is not { } declarer ? registration.Origin
 			: SymbolEqualityComparer.Default.Equals(declarer, container) ? null
 			: declarer;
+
+	/// <summary>
+	///     The owner the lifecycle hooks of <paramref name="registration" /> bind on: the one that declares it, unless it
+	///     took them over from a replaced registration of another owner (see <see cref="PassOnDirectives" />).
+	/// </summary>
+	private static INamedTypeSymbol? HookOriginOf(RawRegistration registration, INamedTypeSymbol container)
+		=> registration.HookOrigin ?? DeclaringOrigin(registration, container);
 
 	/// <summary>
 	///     AWT155 for each recorded <paramref name="duplicates" /> entry whose service a dependency in the graph resolves
