@@ -225,7 +225,7 @@ public sealed partial class VerificationTests
 			.WithMessage(
 				"Awaiten: the container's external dependencies are not registered in the provider: "
 				+ "*IClock. Register them before building the provider, or remove the "
-				+ "[ImportService<T>]/[ImportServices] usage.")
+				+ "[ImportService<T>]/[ImportUnregisteredServices] usage.")
 			.AsWildcard();
 	}
 

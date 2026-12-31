@@ -523,7 +523,7 @@ partial class AwaitenGenerator
 			return Registrations.Any(entry =>
 			{
 				ImmutableArray<AttributeData> attributes = entry.Key.GetAttributes();
-				return HasAwaitenAttribute(attributes, "ImportServicesAttribute")
+				return HasAwaitenAttribute(attributes, "ImportUnregisteredServicesAttribute")
 				       || CollectExternalServiceTypes(entry.Key, new List<ImportedModule>(), _compilation, new List<DiagnosticInfo>(), null).Routes(serviceType)
 				       || entry.Value.Any(registration => NamedKeyArgument(registration.Attribute) == key
 				                                          && (registration.Service.ToDisplayString(FullyQualified) == serviceType

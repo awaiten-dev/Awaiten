@@ -487,7 +487,7 @@ public class ModuleTests
 	}
 
 	[Test]
-	public async Task Module_ImportServices_LetsUnresolvedDependenciesFallThroughToTheExternalProvider()
+	public async Task Module_ImportUnregisteredServices_LetsUnresolvedDependenciesFallThroughToTheExternalProvider()
 	{
 		GeneratorResult result = Generator.Run("""
 		                                       using Awaiten;
@@ -501,7 +501,7 @@ public class ModuleTests
 		                                       }
 
 		                                       [Module]
-		                                       [ImportServices]
+		                                       [ImportUnregisteredServices]
 		                                       [Singleton<Consumer>]
 		                                       public static class ExternalModule { }
 
@@ -513,7 +513,7 @@ public class ModuleTests
 		                                       """);
 
 		await That(result.Diagnostics).IsEmpty()
-			.Because("a module's [ImportServices] lets its registrations' unresolved dependencies fall through instead of raising AWT101");
+			.Because("a module's [ImportUnregisteredServices] lets its registrations' unresolved dependencies fall through instead of raising AWT101");
 	}
 
 	[Test]
@@ -543,7 +543,7 @@ public class ModuleTests
 		                                       """);
 
 		await That(result.Diagnostics).IsEmpty()
-			.Because("a module-declared [ImportService<T>] is honored on the container, symmetric with [ImportServices]");
+			.Because("a module-declared [ImportService<T>] is honored on the container, symmetric with [ImportUnregisteredServices]");
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 		await That(source).Contains("(global::MyCode.IExternal)__s.__ResolveExternal(typeof(global::MyCode.IExternal), null)");
 	}

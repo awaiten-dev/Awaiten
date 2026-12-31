@@ -1434,7 +1434,7 @@ partial class AwaitenGenerator
 	/// <summary>
 	///     The reason a scanned implementation cannot be constructed (an AWT141 fragment), or <see langword="null" />
 	///     when every dependency is satisfiable. Mirrors the AWT101 checks in <see cref="BuildInstance" /> against
-	///     the round's satisfiable surface (registered services, always-satisfiable kinds, <c>[ImportServices]</c>
+	///     the round's satisfiable surface (registered services, always-satisfiable kinds, <c>[ImportUnregisteredServices]</c>
 	///     fall-through, constraint-rejected services and variance redirection). A not-settable
 	///     member is not a reason; it stays the targeted AWT136 error.
 	/// </summary>
@@ -1501,7 +1501,7 @@ partial class AwaitenGenerator
 			bool satisfiable =
 				model.Kind is DependencyKind.Arg or DependencyKind.External
 				|| IsSynthesizedCollection(model.Kind)
-				|| (surface.External.ImportServices && model is { Kind: DependencyKind.Direct, Key: null, })
+				|| (surface.External.ImportUnregisteredServices && model is { Kind: DependencyKind.Direct, Key: null, })
 				|| surface.Services.Contains(KeyOf(model))
 				|| surface.ConstraintRejected.Contains(model.ServiceType)
 				|| IsVarianceSatisfiable(model, parameter.Type, surface.Variance);

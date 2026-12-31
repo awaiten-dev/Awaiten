@@ -1267,7 +1267,7 @@ partial class AwaitenGenerator
 	///     Classifies a lifecycle hook's parameters after the leading instance parameter into the graph
 	///     dependencies the container resolves and supplies to the hook, mirroring the constructor/factory pipeline
 	///     in <see cref="ClassifyParameters" /> (contextual binding, registered-collection suppression, variance and
-	///     the <c>[ImportServices]</c> fall-through), and reporting <see cref="Diagnostics.MissingDependency">AWT101</see>
+	///     the <c>[ImportUnregisteredServices]</c> fall-through), and reporting <see cref="Diagnostics.MissingDependency">AWT101</see>
 	///     for an unregistered one. The same key-misuse diagnostics as a constructor parameter apply: an unsupported
 	///     <c>[FromKey]</c> constant type (<see cref="Diagnostics.UnsupportedKeyType">AWT170</see>), and on a synthesized
 	///     keyed collection an unsupported key type (<see cref="Diagnostics.UnsupportedKeyedCollectionKey">AWT159</see>)
@@ -1345,7 +1345,7 @@ partial class AwaitenGenerator
 			parameterModel = RedirectVariance(parameterModel, parameter.Type, context.ServiceToImpl, context.Variance);
 			RecordRequestedCollectionElement(parameterModel, parameter.Type, context.Variance);
 
-			if (context.External.ImportServices
+			if (context.External.ImportUnregisteredServices
 			    && parameterModel is { Kind: DependencyKind.Direct, Key: null, }
 			    && !context.ServiceToImpl.ContainsKey(KeyOf(parameterModel)))
 			{
@@ -2199,7 +2199,7 @@ partial class AwaitenGenerator
 	///     Chooses the constructor the container builds <paramref name="implementation" /> through: its single
 	///     accessible constructor, or the greediest whose parameters are all satisfiable (falling back to the
 	///     greediest so unresolved parameters surface as AWT101). <paramref name="external" /> marks external
-	///     ([ImportService&lt;T&gt;]/[ImportServices]) parameters as satisfiable. <paramref name="additionallySatisfiable" />,
+	///     ([ImportService&lt;T&gt;]/[ImportUnregisteredServices]) parameters as satisfiable. <paramref name="additionallySatisfiable" />,
 	///     when supplied, marks parameters the caller can satisfy beyond the registered set. Open generic
 	///     expansion passes it so a parameter whose closed generic is expanded on demand does not disqualify a
 	///     constructor, letting the seed scan the same constructor the emitted container resolves.
@@ -2231,12 +2231,12 @@ partial class AwaitenGenerator
 				// Selecting a constructor, never an async factory, so no CancellationToken forwarding applies.
 				// A collection (Enumerable, AsyncEnumerable or AwaitedEnumerable) is always satisfiable: an
 				// unregistered element type just yields an empty collection. An external ([ImportService<T>])
-				// parameter is always satisfiable too, and with [ImportServices] any direct dependency can fall
+				// parameter is always satisfiable too, and with [ImportUnregisteredServices] any direct dependency can fall
 				// through to the external provider, so neither disqualifies a constructor.
 				ParameterModel parameter = ClassifyParameter(p, asyncFactory: false, external.ServiceTypes);
 				return parameter.Kind is DependencyKind.Arg or DependencyKind.External
 				       || IsSynthesizedCollection(parameter.Kind)
-				       || (external.ImportServices && parameter.Kind == DependencyKind.Direct)
+				       || (external.ImportUnregisteredServices && parameter.Kind == DependencyKind.Direct)
 				       || registered.Contains(parameter.ServiceType)
 				       || (additionallySatisfiable?.Invoke(p) ?? false);
 			}))

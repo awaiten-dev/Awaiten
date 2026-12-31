@@ -126,7 +126,7 @@ public partial class DiagnosticTests
 		}
 
 		[Test]
-		public async Task ARelationshipOverTheHandleUnderImportServices_ReportsAwt238Alone()
+		public async Task ARelationshipOverTheHandleUnderImportUnregisteredServices_ReportsAwt238Alone()
 		{
 			GeneratorResult result = Generator.RunWithGeneratedReferencedAssembly("""
 				using System;
@@ -152,7 +152,7 @@ public partial class DiagnosticTests
 				namespace MyCode;
 
 				[Container]
-				[ImportServices]
+				[ImportUnregisteredServices]
 				[Import(typeof(CoffeeModule))]
 				public static partial class MyContainer;
 				""");

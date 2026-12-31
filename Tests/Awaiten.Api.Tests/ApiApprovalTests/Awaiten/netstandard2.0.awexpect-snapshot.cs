@@ -211,9 +211,9 @@ namespace Awaiten
         public ImportServiceAttribute() { }
     }
     [System.AttributeUsage(System.AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
-    public sealed class ImportServicesAttribute : System.Attribute
+    public sealed class ImportUnregisteredServicesAttribute : System.Attribute
     {
-        public ImportServicesAttribute() { }
+        public ImportUnregisteredServicesAttribute() { }
     }
     [System.AttributeUsage(System.AttributeTargets.Parameter, AllowMultiple = false, Inherited = false)]
     public sealed class InheritedAttribute : System.Attribute

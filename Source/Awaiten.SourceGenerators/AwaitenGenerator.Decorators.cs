@@ -220,7 +220,7 @@ partial class AwaitenGenerator
 			}
 			else if (!any && !_rejected.Contains(service))
 			{
-				Report(_external.ImportServices ? Diagnostics.DecoratedServiceNotImported : Diagnostics.DecoratedServiceNotRegistered, decorator.Location,
+				Report(_external.ImportUnregisteredServices ? Diagnostics.DecoratedServiceNotImported : Diagnostics.DecoratedServiceNotRegistered, decorator.Location,
 					service, decorator.Decorator.ToDisplayString(FullyQualified));
 			}
 

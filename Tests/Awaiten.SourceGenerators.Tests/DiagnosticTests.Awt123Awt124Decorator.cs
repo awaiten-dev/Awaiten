@@ -331,7 +331,7 @@ public partial class DiagnosticTests
 			}
 
 			[Test]
-			public async Task ReportsAwt123UnderImportServicesForAnUndeclaredService()
+			public async Task ReportsAwt123UnderImportUnregisteredServicesForAnUndeclaredService()
 			{
 				GeneratorResult result = Generator.Run("""
 				                                       using Awaiten;
@@ -342,12 +342,12 @@ public partial class DiagnosticTests
 				                                       public sealed class LoggingDecorator : IService { public LoggingDecorator(IService inner) { } }
 
 				                                       [Container]
-				                                       [ImportServices]
+				                                       [ImportUnregisteredServices]
 				                                       [Decorate<LoggingDecorator, IService>]
 				                                       public static partial class MyContainer;
 				                                       """);
 
-				await That(result.Diagnostics).HasSingle().Which.Contains("*AWT123*[ImportServices] declares no service imported*declare it with [ImportService]*").AsWildcard()
+				await That(result.Diagnostics).HasSingle().Which.Contains("*AWT123*[ImportUnregisteredServices] declares no service imported*declare it with [ImportService]*").AsWildcard()
 					.Because("the blanket fall-through declares no type, so a misspelled decorated service is not silently wrapped around a host lookup");
 			}
 

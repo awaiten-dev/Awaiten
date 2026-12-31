@@ -121,7 +121,7 @@ A disposal handle over a service built in a throwaway scope of its own. Resolve 
 
 ## External resolution
 
-These types connect a container to the services the host provides with `[ImportService]` or `[ImportServices]`. See [External services](../07-hosting/02-external-services.mdx).
+These types connect a container to the services the host provides with `[ImportService]` or `[ImportUnregisteredServices]`. See [External services](../07-hosting/02-external-services.mdx).
 
 | Type or member | What it does | See |
 |---|---|---|

@@ -119,7 +119,7 @@ partial class AwaitenGenerator
 			parameterModel = RedirectCompositeCollection(parameterModel, info, context.CompositeCollections);
 
 			// A [FromKey] and a decorator's inner redirect already carry a key, so both take precedence; the
-			// redirect also keeps the parameter off the [ImportServices] fall-through below.
+			// redirect also keeps the parameter off the [ImportUnregisteredServices] fall-through below.
 			parameterModel = RedirectContextualBinding(parameterModel, info, context.ServiceToImpl, context.ConsumedConditionals, context.Compilation);
 
 			parameterModel = SuppressRegisteredCollectionSynthesis(parameterModel, parameter.Type, context.ServiceToImpl);
@@ -132,14 +132,14 @@ partial class AwaitenGenerator
 			ReportFromKeyOnKeyedCollection(parameterModel, parameter.Type, info, context.Diagnostics);
 
 			// Variance: a closed-generic-interface request with no exact registration is redirected to a
-			// variance-compatible registration before the [ImportServices] fall-through below. A match makes the
+			// variance-compatible registration before the [ImportUnregisteredServices] fall-through below. A match makes the
 			// dependency container-resolved, so it is no longer "otherwise-unresolved" and never falls through to
 			// the external provider.
 			parameterModel = RedirectVariance(parameterModel, parameter.Type, context.ServiceToImpl, context.Variance);
 			RecordRequestedCollectionElement(parameterModel, parameter.Type, context.Variance);
 
 			// The optional property of a generated factory is classified like the property itself, which the
-			// [ImportServices] fall-through below does not fill.
+			// [ImportUnregisteredServices] fall-through below does not fill.
 			if (parameter.HasExplicitDefaultValue
 			    && IsGeneratedOwnerFactory(producer)
 			    && IsMissingOptional(parameterModel, parameter.Type, context.ServiceToImpl, context.External.ServiceTypes))
@@ -147,11 +147,11 @@ partial class AwaitenGenerator
 				parameterModel = parameterModel with { Kind = DependencyKind.Absent, };
 			}
 
-			// [ImportServices]: an otherwise-unresolved direct dependency (unkeyed) is satisfied from the
+			// [ImportUnregisteredServices]: an otherwise-unresolved direct dependency (unkeyed) is satisfied from the
 			// external provider rather than reported as missing. Only direct dependencies fall through; an
 			// unregistered relationship type still surfaces as AWT101 below. The parameter of a generated factory for an
 			// [Inject] property does not fall through, like the property itself.
-			if (context.External.ImportServices
+			if (context.External.ImportUnregisteredServices
 			    && parameter.Ordinal < firstProperty
 			    && parameterModel is { Kind: DependencyKind.Direct, Key: null, }
 			    && !context.ServiceToImpl.ContainsKey(KeyOf(parameterModel)))
@@ -536,7 +536,7 @@ partial class AwaitenGenerator
 
 	/// <summary>
 	///     Whether <paramref name="dependency" /> is a relationship over a declared <c>[ImportService]</c> type or closing,
-	///     with or without a key. The blanket <c>[ImportServices]</c> fall-through declares no service host-owned, so an
+	///     with or without a key. The blanket <c>[ImportUnregisteredServices]</c> fall-through declares no service host-owned, so an
 	///     unregistered relationship under it stays a missing registration.
 	/// </summary>
 	private static bool IsRelationshipOverImportedService(ParameterModel dependency, ExternalServiceTypes externalServiceTypes)
@@ -1077,7 +1077,7 @@ partial class AwaitenGenerator
 
 		// [ImportService]: a direct dependency whose service type is declared external, or is a closing of a declared
 		// open generic definition, is satisfied from the container's IExternalResolver, forwarding any [FromKey] key.
-		// Stronger than the blanket [ImportServices] fall-through (which routes only unkeyed direct dependencies): it
+		// Stronger than the blanket [ImportUnregisteredServices] fall-through (which routes only unkeyed direct dependencies): it
 		// also routes a keyed one, whether a constructor parameter, a factory parameter or an [Inject] property (this
 		// is the shared classification core). A relationship (Func/Lazy/Task) or collection over T returned above, so
 		// only the direct dependency of type T is routed; every other unresolved dependency still gets the AWT101 check.
@@ -1586,15 +1586,15 @@ partial class AwaitenGenerator
 	}
 
 	/// <summary>
-	///     Whether the container is marked <c>[ImportServices]</c>, so every otherwise-unresolved direct dependency is
+	///     Whether the container is marked <c>[ImportUnregisteredServices]</c>, so every otherwise-unresolved direct dependency is
 	///     satisfied from the external provider rather than reported as missing.
 	/// </summary>
-	private static bool ContainerImportsServices(INamedTypeSymbol containerSymbol)
-		=> HasAwaitenAttribute(containerSymbol.GetAttributes(), "ImportServicesAttribute");
+	private static bool ContainerImportsUnregisteredServices(INamedTypeSymbol containerSymbol)
+		=> HasAwaitenAttribute(containerSymbol.GetAttributes(), "ImportUnregisteredServicesAttribute");
 
 	/// <summary>
 	///     The service types declared external with <c>[ImportService&lt;T&gt;]</c> or <c>[ImportService(typeof(…))]</c>
-	///     on the container or any imported <c>[Module]</c> (symmetric with the blanket <c>[ImportServices]</c>, which a
+	///     on the container or any imported <c>[Module]</c> (symmetric with the blanket <c>[ImportUnregisteredServices]</c>, which a
 	///     module can contribute too). Each routes every direct dependency of that type, or of a closing of an open
 	///     generic definition (keyed or not, in a constructor, factory or <c>[Inject]</c> property), to the container's
 	///     <c>IExternalResolver</c>, forwarding any <c>[FromKey]</c> key. A <c>typeof</c> argument that is neither a

@@ -533,7 +533,7 @@ public partial class DiagnosticTests
 		{
 			string[] diagnostics = await Run("""
 			                                 [Container]
-			                                 [ImportServices]
+			                                 [ImportUnregisteredServices]
 			                                 public static partial class HostedContainer;
 
 			                                 public static class Usage
@@ -547,7 +547,7 @@ public partial class DiagnosticTests
 			                                 """);
 
 			await That(diagnostics.Any(d => d.Contains("AWT218"))).IsFalse()
-				.Because("[ImportServices] leaves every unregistered service to the host");
+				.Because("[ImportUnregisteredServices] leaves every unregistered service to the host");
 		}
 
 		[Test]

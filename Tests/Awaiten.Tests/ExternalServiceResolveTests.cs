@@ -83,7 +83,7 @@ public sealed partial class ExternalServiceResolveTests
 
 	[Container]
 	[AsyncInitializer<IInitializable>(nameof(IInitializable.InitializeAsync))]
-	[ImportServices]
+	[ImportUnregisteredServices]
 	[Transient<Reporter>]
 	[Singleton<SlowService>]
 	public static partial class ImportingEverythingContainer;
@@ -354,7 +354,7 @@ public sealed partial class ExternalServiceResolveTests
 		}
 	}
 
-	public sealed class ImportServices
+	public sealed class ImportUnregisteredServices
 	{
 		[Test]
 		public async Task Resolve_OfAnUnregisteredType_ReturnsTheHostsInstance()
@@ -363,7 +363,7 @@ public sealed partial class ExternalServiceResolveTests
 			using ImportingEverythingContainer.Root root = new(new HostResolver((type, _) => type == typeof(IClock) ? clock : null));
 
 			await That(root.Resolve<IClock>()).IsSameAs(clock)
-				.Because("[ImportServices] sends every unregistered type to the host");
+				.Because("[ImportUnregisteredServices] sends every unregistered type to the host");
 			await That(await root.ResolveAsync<IClock>()).IsSameAs(clock);
 #pragma warning disable CA2263 // the test covers the Type-based overload
 			await That(root.Resolve(typeof(IClock))).IsSameAs(clock);
@@ -419,7 +419,7 @@ public sealed partial class ExternalServiceResolveTests
 
 			await That(() => root.Resolve<IClock>("utc")).Throws<InvalidOperationException>()
 				.WithMessage("No registration for type*IClock*utc*").AsWildcard()
-				.Because("[ImportServices] routes only unkeyed dependencies, so a keyed resolution is not routed either");
+				.Because("[ImportUnregisteredServices] routes only unkeyed dependencies, so a keyed resolution is not routed either");
 			await That(host.Requests).IsEmpty();
 		}
 	}
@@ -459,14 +459,14 @@ public sealed partial class ExternalServiceResolveTests
 		}
 
 		[Test]
-		public async Task UnderImportServices_FollowsTheRouting()
+		public async Task UnderImportUnregisteredServices_FollowsTheRouting()
 		{
 			using ImportingEverythingContainer.Root root = new();
 
 			await That(root.GetResolvability<IClock>().Status).IsEqualTo(AwaitenResolvabilityStatus.External)
-				.Because("[ImportServices] routes an unregistered unkeyed type to the host");
+				.Because("[ImportUnregisteredServices] routes an unregistered unkeyed type to the host");
 			await That(root.GetResolvability(typeof(IClock), "utc").Status).IsEqualTo(AwaitenResolvabilityStatus.NotRegistered)
-				.Because("[ImportServices] does not route a keyed resolution");
+				.Because("[ImportUnregisteredServices] does not route a keyed resolution");
 			await That(root.GetResolvability<SlowService>().Status).IsEqualTo(AwaitenResolvabilityStatus.AsyncOnly)
 				.Because("a registered async-only service keeps its guidance");
 		}

@@ -15,7 +15,7 @@ namespace Awaiten.SourceGenerators;
 ///     composition root, as a constructor parameter or property - the Service Locator anti-pattern. Also reports
 ///     <see cref="Diagnostics.CompositionAttributeOutsideRoot">AWT134</see>
 ///     when a container-side composition attribute (a lifetime registration, <c>[Scan]</c>, <c>[Decorate]</c>,
-///     <c>[Composite]</c>, <c>[Import]</c>, <c>[ImportService]</c>/<c>[ImportServices]</c>, or
+///     <c>[Composite]</c>, <c>[Import]</c>, <c>[ImportService]</c>/<c>[ImportUnregisteredServices]</c>, or
 ///     <c>[InjectProperty]</c>) is applied to a class in an assembly that declares no <c>[Container]</c>, and
 ///     <see cref="Diagnostics.OwnedConstructedByHand">AWT205</see> when user code constructs an
 ///     <c>Owned&lt;T&gt;</c> handle that only the container should create.
@@ -54,7 +54,7 @@ public sealed class AwaitenBoundaryAnalyzer : DiagnosticAnalyzer
 		"CompositeAttribute",
 		"ImportAttribute",
 		"ImportServiceAttribute",
-		"ImportServicesAttribute",
+		"ImportUnregisteredServicesAttribute",
 		"InjectPropertyAttribute");
 
 	/// <inheritdoc />

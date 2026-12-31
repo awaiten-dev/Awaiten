@@ -97,7 +97,7 @@ public partial class DiagnosticTests
 			                                         }
 
 			                                         [Container]
-			                                         [ImportServices]
+			                                         [ImportUnregisteredServices]
 			                                         [ImportService({{argument}})]
 			                                         [Singleton<Service>]
 			                                         public static partial class MyContainer
@@ -108,7 +108,7 @@ public partial class DiagnosticTests
 			await That(result.Diagnostics).DoesNotContain("*AWT215*").AsWildcard()
 				.Because("a closed type and an unbound generic definition are the two forms [ImportService(typeof(...))] accepts");
 			await That(result.Sources["Awaiten.MyCode.MyContainer.g.cs"]).Contains("private static bool __IsDeclaredImport(global::System.Type serviceType)")
-				.Because("only a declaration the generator read routes a direct resolve on top of [ImportServices]");
+				.Because("only a declaration the generator read routes a direct resolve on top of [ImportUnregisteredServices]");
 		}
 
 		[Test]

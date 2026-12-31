@@ -422,7 +422,7 @@ internal static partial class Sources
 
 		EmitCacheFields(fields, body, instances, names, Lifetime.Scoped);
 
-		// The external resolver this scope routes its [ImportService<T>] / [ImportServices] dependencies through. A
+		// The external resolver this scope routes its [ImportService<T>] / [ImportUnregisteredServices] dependencies through. A
 		// host wires each scope; a child without its own falls back to the root's in __ResolveExternal. The
 		// explicit IAwaitenExternalResolverHost members land in the members region.
 		Separate(fields);
@@ -725,7 +725,7 @@ internal static partial class Sources
 		Separate(members);
 		AppendXmlSummary(members, body,
 			"Creates the container root with the external resolver its <c>[ImportService&lt;T&gt;]</c> /",
-			"<c>[ImportServices]</c> dependencies resolve through, fixed before anything is resolved.");
+			"<c>[ImportUnregisteredServices]</c> dependencies resolve through, fixed before anything is resolved.");
 		Indent(members, body).AppendLine("/// <param name=\"externalResolver\">The external resolver, or <see langword=\"null\" /> to leave it unset.</param>");
 		Indent(members, body).AppendLine("public Root(global::Awaiten.IExternalResolver? externalResolver) : base(externalResolver)");
 		Indent(members, body).AppendLine("{");

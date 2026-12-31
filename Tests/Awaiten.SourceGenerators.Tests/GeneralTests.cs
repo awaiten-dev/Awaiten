@@ -943,7 +943,7 @@ public class GeneralTests
 	}
 
 	[Test]
-	public async Task Variance_WinsOverTheImportServicesFallThrough()
+	public async Task Variance_WinsOverTheImportUnregisteredServicesFallThrough()
 	{
 		GeneratorResult result = Generator.Run("""
 			using Awaiten;
@@ -957,7 +957,7 @@ public class GeneralTests
 			public sealed class OrderConsumer { public OrderConsumer(IHandler<OrderPlaced> handler) { } }
 
 			[Container]
-			[ImportServices]
+			[ImportUnregisteredServices]
 			[Transient<DomainEventHandler, IHandler<DomainEvent>>]
 			[Transient<OrderConsumer>]
 			public static partial class MyContainer
@@ -968,7 +968,7 @@ public class GeneralTests
 		await That(result.Diagnostics).IsEmpty();
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-		// A variance match makes the dependency container-resolved, so it never falls through to [ImportServices].
+		// A variance match makes the dependency container-resolved, so it never falls through to [ImportUnregisteredServices].
 		await That(source).Contains("return new global::MyCode.OrderConsumer(ResolveDomainEventHandler(__s));");
 		await That(source).DoesNotContain("__s.__ResolveExternal(typeof(global::MyCode.IHandler<global::MyCode.OrderPlaced>)");
 	}
@@ -1136,7 +1136,7 @@ public class GeneralTests
 			                                       public interface IPayment { }
 
 			                                       [Container]
-			                                       [ImportServices]
+			                                       [ImportUnregisteredServices]
 			                                       [ImportService<IClock>]
 			                                       [ImportService(typeof(ILog<>))]
 			                                       [Singleton<Handler, IHandler<object>>]
@@ -1307,7 +1307,7 @@ public class GeneralTests
 	}
 
 	[Test]
-	public async Task ImportServices_RoutesUnresolvedDependenciesExternallyWithoutAwt101()
+	public async Task ImportUnregisteredServices_RoutesUnresolvedDependenciesExternallyWithoutAwt101()
 	{
 		GeneratorResult result = Generator.Run("""
 		                                       using Awaiten;
@@ -1318,7 +1318,7 @@ public class GeneralTests
 		                                       public sealed class Service { public Service(ILogger logger) { } }
 
 		                                       [Container]
-		                                       [ImportServices]
+		                                       [ImportUnregisteredServices]
 		                                       [Singleton<Service>]
 		                                       public static partial class MyContainer
 		                                       {
@@ -1326,13 +1326,13 @@ public class GeneralTests
 		                                       """);
 
 		await That(result.Diagnostics).IsEmpty()
-			.Because("[ImportServices] routes an otherwise-unresolved direct dependency to the external provider");
+			.Because("[ImportUnregisteredServices] routes an otherwise-unresolved direct dependency to the external provider");
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 		await That(source).Contains("(global::MyCode.ILogger)__s.__ResolveExternal(typeof(global::MyCode.ILogger), null)");
 	}
 
 	[Test]
-	public async Task ImportServices_ExpandsOpenGenericsForTheImportSelectedConstructor()
+	public async Task ImportUnregisteredServices_ExpandsOpenGenericsForTheImportSelectedConstructor()
 	{
 		GeneratorResult result = Generator.Run("""
 		                                       using Awaiten;
@@ -1348,14 +1348,14 @@ public class GeneralTests
 		                                       public sealed class Service
 		                                       {
 		                                           public Service(Dep dep) { }
-		                                           // With [ImportServices] the greedier constructor is satisfiable (ILogger falls through to
+		                                           // With [ImportUnregisteredServices] the greedier constructor is satisfiable (ILogger falls through to
 		                                           // the external provider), so the container builds through it - and IRepository<Order> must
 		                                           // still be expanded from the open registration, not routed externally too.
 		                                           public Service(Dep dep, IRepository<Order> repository, ILogger logger) { }
 		                                       }
 
 		                                       [Container]
-		                                       [ImportServices]
+		                                       [ImportUnregisteredServices]
 		                                       [Transient(typeof(Repository<>), typeof(IRepository<>))]
 		                                       [Transient<Dep>]
 		                                       [Transient<Service>]

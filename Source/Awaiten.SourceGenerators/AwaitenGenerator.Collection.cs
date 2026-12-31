@@ -1358,7 +1358,7 @@ partial class AwaitenGenerator
 	/// <summary>
 	///     Whether an attribute list carries anything a module contributes to an importing container: a
 	///     <c>[Singleton]</c>/<c>[Transient]</c>/<c>[Scoped]</c> lifetime registration (generic or open
-	///     <c>typeof</c> form), a <c>[Decorate]</c>, a <c>[Composite]</c>, <c>[ImportServices]</c> or an
+	///     <c>typeof</c> form), a <c>[Decorate]</c>, a <c>[Composite]</c>, <c>[ImportUnregisteredServices]</c> or an
 	///     <c>[ImportService]</c> (generic or <c>typeof</c> form). Used to detect a module that declares nothing to
 	///     import (AWT151). A module-declared <c>[Scan]</c> does not count here on its own: its matches are
 	///     self-compiled into <c>[GeneratedScanRegistration]</c> attributes (which do count), so a scan-only module
@@ -1372,7 +1372,7 @@ partial class AwaitenGenerator
 			    && (IsGeneratedScanRegistration(attributeClass)
 			        || (attributeClass.ContainingNamespace?.ToDisplayString() == AttributeNamespace
 			            && attributeClass.Name is "SingletonAttribute" or "TransientAttribute" or "ScopedAttribute"
-				            or "DecorateAttribute" or "CompositeAttribute" or "ImportServicesAttribute"
+				            or "DecorateAttribute" or "CompositeAttribute" or "ImportUnregisteredServicesAttribute"
 				            or "ImportServiceAttribute")))
 			{
 				return true;

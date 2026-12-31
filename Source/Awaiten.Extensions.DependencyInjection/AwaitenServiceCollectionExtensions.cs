@@ -123,7 +123,7 @@ public static class AwaitenServiceCollectionExtensions
 		// Wire the container's external resolvers to the host's providers on first resolution below: the root to the
 		// root provider (so externally-resolved singletons stay valid for the app's lifetime), and each Awaiten scope
 		// to its aligned MS.DI scope's provider. Even with no ExternalDependencies: a direct resolve of an
-		// [ImportServices] type or of a closing of an open import asks the host, and ExternalDependencies lists neither.
+		// [ImportUnregisteredServices] type or of a closing of an open import asks the host, and ExternalDependencies lists neither.
 		services.AddScoped(sp =>
 		{
 			IAwaitenScope scope = sp.GetRequiredService<AwaitenRootOwner<TRoot>>().Root.CreateScope();

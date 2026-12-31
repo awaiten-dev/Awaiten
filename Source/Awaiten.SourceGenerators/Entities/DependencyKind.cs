@@ -56,7 +56,7 @@ internal enum DependencyKind
 
 	/// <summary>
 	///     An external dependency: a dependency whose type the container declares <c>[ImportService&lt;T&gt;]</c>
-	///     (or, under <c>[ImportServices]</c>, any otherwise-unresolved unkeyed direct dependency) satisfied from the
+	///     (or, under <c>[ImportUnregisteredServices]</c>, any otherwise-unresolved unkeyed direct dependency) satisfied from the
 	///     container's <c>IExternalResolver</c>, not the graph. Contributes no edge.
 	/// </summary>
 	External,

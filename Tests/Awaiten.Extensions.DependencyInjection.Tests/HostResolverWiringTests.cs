@@ -24,9 +24,9 @@ public sealed partial class HostResolverWiringTests
 	public static partial class ImportContainer;
 
 	[Container]
-	[ImportServices]
+	[ImportUnregisteredServices]
 	[Singleton<Menu>]
-	public static partial class ImportServicesContainer;
+	public static partial class ImportUnregisteredServicesContainer;
 
 	private sealed class FixedResolver : IExternalResolver
 	{
@@ -61,12 +61,12 @@ public sealed partial class HostResolverWiringTests
 		FixedClock clock = new();
 		ServiceCollection services = new();
 		services.AddSingleton<IClock>(clock);
-		AwaitenServiceProviderFactory<ImportServicesContainer.Root> factory = new();
-		ImportServicesContainer.Root root = factory.CreateBuilder(services);
+		AwaitenServiceProviderFactory<ImportUnregisteredServicesContainer.Root> factory = new();
+		ImportUnregisteredServicesContainer.Root root = factory.CreateBuilder(services);
 		using ServiceProvider provider = (ServiceProvider)factory.CreateServiceProvider(root);
 
 		await That(root.Resolve<IClock>()).IsSameAs(clock)
-			.Because("[ImportServices] routes a direct resolve to the host although no dependency is imported");
+			.Because("[ImportUnregisteredServices] routes a direct resolve to the host although no dependency is imported");
 	}
 
 	[Test]

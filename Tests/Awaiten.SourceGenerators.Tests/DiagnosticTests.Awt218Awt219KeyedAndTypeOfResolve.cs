@@ -394,7 +394,7 @@ public partial class DiagnosticTests
 		}
 
 		[Test]
-		public async Task ReportsAKeyedResolveUnderImportServices()
+		public async Task ReportsAKeyedResolveUnderImportUnregisteredServices()
 		{
 			string[] diagnostics = await Analyzer.Run<AwaitenAnalyzer>("""
 			                                                          using Awaiten;
@@ -404,7 +404,7 @@ public partial class DiagnosticTests
 			                                                          public interface IClock;
 
 			                                                          [Container]
-			                                                          [ImportServices]
+			                                                          [ImportUnregisteredServices]
 			                                                          public static partial class HostedContainer;
 
 			                                                          public static class Usage
@@ -419,7 +419,7 @@ public partial class DiagnosticTests
 			                                                          """);
 
 			await That(diagnostics.Count(d => d.Contains("AWT218"))).IsEqualTo(1)
-				.Because("[ImportServices] routes only unkeyed requests to the host, so only the keyed resolve throws");
+				.Because("[ImportUnregisteredServices] routes only unkeyed requests to the host, so only the keyed resolve throws");
 		}
 
 		[Test]

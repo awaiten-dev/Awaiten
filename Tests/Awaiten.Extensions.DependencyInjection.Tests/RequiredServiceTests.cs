@@ -33,9 +33,9 @@ public sealed partial class RequiredServiceTests
 	public static partial class ImportContainer;
 
 	[Container]
-	[ImportServices]
+	[ImportUnregisteredServices]
 	[Transient<Reporter>]
-	public static partial class ImportServicesContainer;
+	public static partial class ImportUnregisteredServicesContainer;
 
 	private sealed class EmptyResolver : IExternalResolver
 	{
@@ -80,14 +80,14 @@ public sealed partial class RequiredServiceTests
 		}
 
 		[Test]
-		public async Task AnImportServicesMiss_ThrowsTheContainersGuidance()
+		public async Task AnImportUnregisteredServicesMiss_ThrowsTheContainersGuidance()
 		{
-			using ImportServicesContainer.Root root = new(new EmptyResolver());
+			using ImportUnregisteredServicesContainer.Root root = new(new EmptyResolver());
 			using AwaitenServiceProvider provider = new(root, ownsContainer: false);
 
 			await That(() => provider.GetRequiredService<IUnknown>()).Throws<InvalidOperationException>()
 				.WithMessage("*external dependency*IUnknown*is not available*").AsWildcard()
-				.Because("[ImportServices] routes every unregistered type to the host, so a miss is the host's");
+				.Because("[ImportUnregisteredServices] routes every unregistered type to the host, so a miss is the host's");
 		}
 
 		[Test]
@@ -147,9 +147,9 @@ public sealed partial class RequiredServiceTests
 		}
 
 		[Test]
-		public async Task AnImportServicesMiss_ThrowsTheContainersGuidance()
+		public async Task AnImportUnregisteredServicesMiss_ThrowsTheContainersGuidance()
 		{
-			using ImportServicesContainer.Root root = new(new EmptyResolver());
+			using ImportUnregisteredServicesContainer.Root root = new(new EmptyResolver());
 			using AwaitenServiceProvider provider = new(root, ownsContainer: false);
 			using IServiceScope scope = provider.CreateScope();
 

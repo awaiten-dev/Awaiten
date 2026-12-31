@@ -31,7 +31,7 @@ public sealed partial class ExternalDependencyTests
 	[Singleton<TimeReporter>]
 	public static partial class ExternalContainer;
 
-	// [ImportServices]: the unannotated IClock dependency falls through to the external provider.
+	// [ImportUnregisteredServices]: the unannotated IClock dependency falls through to the external provider.
 	public sealed class ImplicitReporter
 	{
 		private readonly IClock _clock;
@@ -42,7 +42,7 @@ public sealed partial class ExternalDependencyTests
 	}
 
 	[Container]
-	[ImportServices]
+	[ImportUnregisteredServices]
 	[Singleton<ImplicitReporter>]
 	public static partial class ImportingContainer;
 
@@ -75,7 +75,7 @@ public sealed partial class ExternalDependencyTests
 	}
 
 	[Test]
-	public async Task ImportServices_ResolvesUnannotatedDependencyFromHost()
+	public async Task ImportUnregisteredServices_ResolvesUnannotatedDependencyFromHost()
 	{
 		ServiceCollection services = new();
 		services.AddSingleton<IClock>(new FixedClock());
@@ -122,7 +122,7 @@ public sealed partial class ExternalDependencyTests
 		}
 
 		[Test]
-		public async Task UnderImportServices_AnUnknownTypeDoesNotLoopBetweenTheProviders()
+		public async Task UnderImportUnregisteredServices_AnUnknownTypeDoesNotLoopBetweenTheProviders()
 		{
 			ServiceCollection services = new();
 			services.AddSingleton<IClock>(new FixedClock());
@@ -148,9 +148,9 @@ public sealed partial class ExternalDependencyTests
 	public static partial class UninjectedImportContainer;
 
 	[Container]
-	[ImportServices]
+	[ImportUnregisteredServices]
 	[Singleton<Menu>]
-	public static partial class UninjectedImportServicesContainer;
+	public static partial class UninjectedImportUnregisteredServicesContainer;
 
 	public sealed class ResolvingAnImportNothingInjects
 	{
@@ -185,18 +185,18 @@ public sealed partial class ExternalDependencyTests
 		}
 
 		[Test]
-		public async Task UnderImportServices_FromTheRoot_ReturnsTheHostsInstance()
+		public async Task UnderImportUnregisteredServices_FromTheRoot_ReturnsTheHostsInstance()
 		{
 			FixedClock clock = new();
 			ServiceCollection services = new();
 			services.AddSingleton<IClock>(clock);
-			services.AddAwaitenContainer<UninjectedImportServicesContainer.Root>();
+			services.AddAwaitenContainer<UninjectedImportUnregisteredServicesContainer.Root>();
 			using ServiceProvider provider = services.BuildServiceProvider(validateScopes: true);
 			_ = provider.GetRequiredService<Menu>();
-			UninjectedImportServicesContainer.Root root = provider.GetRequiredService<UninjectedImportServicesContainer.Root>();
+			UninjectedImportUnregisteredServicesContainer.Root root = provider.GetRequiredService<UninjectedImportUnregisteredServicesContainer.Root>();
 
 			await That(root.Resolve<IClock>()).IsSameAs(clock)
-				.Because("[ImportServices] routes a direct resolve of an unregistered type to the host, so the bridge wires the root although no dependency is imported");
+				.Because("[ImportUnregisteredServices] routes a direct resolve of an unregistered type to the host, so the bridge wires the root although no dependency is imported");
 		}
 
 		[Test]

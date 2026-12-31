@@ -734,7 +734,7 @@ internal static partial class Sources
 		{
 			AppendXmlSummary(builder, depth,
 				"Generated for a consuming container: the position of the first parameter of the factory below that stands for an",
-				"[Inject] property, which a consumer resolves like the property, never from the host through [ImportServices].");
+				"[Inject] property, which a consumer resolves like the property, never from the host through [ImportUnregisteredServices].");
 			Indent(builder, depth).Append(accessibility).Append(" const int ").Append(AwaitenGenerator.FirstPropertyName(factory.FactoryName)).Append(" = ")
 				.Append(parameters.Length - members.Length - optional.Length - parameters.Count(parameter => parameter.Fixed)
 					+ parameters.Take(parameters.Length - members.Length - optional.Length).Count(parameter => parameter.Exact is not null)).AppendLine(";");
