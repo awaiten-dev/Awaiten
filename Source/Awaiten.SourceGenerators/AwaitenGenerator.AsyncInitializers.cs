@@ -7,10 +7,10 @@ namespace Awaiten.SourceGenerators;
 partial class AwaitenGenerator
 {
 	/// <summary>
-	///     One usable <c>[AsyncInitializer&lt;T&gt;(method)]</c> of a container or module: the convention
-	///     <see cref="Type" /> and the instance <see cref="Method" /> of it named <see cref="Name" /> that initializes an
-	///     implementation, declared on <see cref="Owner" />. <see cref="Method" /> is <see langword="null" /> for a
-	///     convention of another assembly whose method this compilation does not see because it is not public, which a
+	///     One usable <c>[AsyncInitializer&lt;T&gt;(method)]</c> or <c>[AsyncInitializer(typeof(T), method)]</c> of a
+	///     container or module: the convention <see cref="Type" /> and the instance <see cref="Method" /> of it named
+	///     <see cref="Name" /> that initializes an implementation, declared on <see cref="Owner" />.
+	///     <see cref="Method" /> is <see langword="null" /> for a convention of another assembly whose method this compilation does not see because it is not public, which a
 	///     container runs only through the wrapper its owner generates for it (see <see cref="ConventionWrapperName" />).
 	/// </summary>
 	private sealed record AsyncInitializerConvention(INamedTypeSymbol Owner, INamedTypeSymbol Type, IMethodSymbol? Method, string Name)
@@ -57,9 +57,10 @@ partial class AwaitenGenerator
 	}
 
 	/// <summary>
-	///     The usable <c>[AsyncInitializer&lt;T&gt;(method)]</c> conventions declared directly on <paramref name="owner" />,
-	///     in declaration order, reporting each unusable one as <see cref="Diagnostics.InvalidAsyncInitializer">AWT233</see>
-	///     when <paramref name="diagnostics" /> is given. The build of an owner in another assembly reported its unusable
+	///     The usable <c>[AsyncInitializer&lt;T&gt;(method)]</c> and <c>[AsyncInitializer(typeof(T), method)]</c>
+	///     conventions declared directly on <paramref name="owner" />, in declaration order, reporting each unusable one
+	///     as <see cref="Diagnostics.InvalidAsyncInitializer">AWT233</see> when <paramref name="diagnostics" /> is given.
+	///     The build of an owner in another assembly reported its unusable
 	///     conventions already, so one whose method this compilation does not see at all is kept without it: its method
 	///     is not public, and metadata leaves such members out.
 	/// </summary>
@@ -68,12 +69,31 @@ partial class AwaitenGenerator
 		List<AsyncInitializerConvention> conventions = new();
 		foreach (AttributeData attribute in owner.GetAttributes())
 		{
-			if (attribute.AttributeClass is not { Name: "AsyncInitializerAttribute", IsGenericType: true, TypeArguments.Length: 1, } attributeClass
+			if (attribute.AttributeClass is not { Name: "AsyncInitializerAttribute", } attributeClass
 			    || attributeClass.ContainingNamespace?.ToDisplayString() != AttributeNamespace
-			    || attributeClass.TypeArguments[0] is not INamedTypeSymbol { TypeKind: not TypeKind.Error, } type
-			    || attribute.ConstructorArguments.Length != 1
-			    || attribute.ConstructorArguments[0].Value is not string name)
+			    || attribute.ConstructorArguments.Length != (attributeClass.IsGenericType ? 1 : 2)
+			    || attribute.ConstructorArguments.Last().Value is not string name)
 			{
+				continue;
+			}
+
+			ITypeSymbol? target = attributeClass.IsGenericType
+				? attributeClass.TypeArguments[0]
+				: attribute.ConstructorArguments[0].Value as ITypeSymbol;
+			if (target is { TypeKind: TypeKind.Error, })
+			{
+				continue;
+			}
+
+			if (target is not INamedTypeSymbol { IsReferenceType: true, } type)
+			{
+				Report(attribute, target, name, "the type is not a class or an interface");
+				continue;
+			}
+
+			if (!IsClosedType(type))
+			{
+				Report(attribute, type, name, "the type is an open generic; declare a convention for each closing, or for a non-generic base type that declares the method");
 				continue;
 			}
 
@@ -86,10 +106,7 @@ partial class AwaitenGenerator
 
 			if (AsyncInitializerFault(type, name, owner, compilation, out IMethodSymbol? method) is { } reason)
 			{
-				diagnostics?.Add(new DiagnosticInfo(
-					Diagnostics.InvalidAsyncInitializer,
-					LocationInfo.From(attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? owner.Locations.FirstOrDefault()),
-					new EquatableArray<string>([Display(type.ToDisplayString(FullyQualified)), name, reason,])));
+				Report(attribute, type, name, reason);
 				continue;
 			}
 
@@ -97,6 +114,12 @@ partial class AwaitenGenerator
 		}
 
 		return conventions;
+
+		void Report(AttributeData attribute, ITypeSymbol? type, string name, string reason)
+			=> diagnostics?.Add(new DiagnosticInfo(
+				Diagnostics.InvalidAsyncInitializer,
+				LocationInfo.From(attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? owner.Locations.FirstOrDefault()),
+				new EquatableArray<string>([type is null ? "null" : Display(type.ToDisplayString(FullyQualified)), name, reason,])));
 	}
 
 	/// <summary>

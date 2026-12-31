@@ -48,3 +48,37 @@ public sealed class AsyncInitializerAttribute<T> : Attribute
 }
 
 #pragma warning restore S2326
+
+/// <summary>
+///     Declares an async initializer convention like <see cref="AsyncInitializerAttribute{T}" />, with the convention
+///     type as a <see cref="System.Type" /> argument, so it is available below C# 11: every service of the container or
+///     module whose implementation is a <see cref="Type" /> is initialized by awaiting its <see cref="Method" /> once,
+///     after construction and before it is handed out.
+/// </summary>
+/// <remarks>
+///     The two forms behave the same and can be mixed: matching conventions run in declaration order whichever form
+///     declares them. The type is a class or an interface and, if generic, closed: an unbound generic definition such as
+///     <c>typeof(IWarmUp&lt;&gt;)</c> is rejected (AWT233).
+/// </remarks>
+/// <example><c>[AsyncInitializer(typeof(IWarmUp), nameof(IWarmUp.WarmUpAsync))]</c></example>
+[AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = false)]
+public sealed class AsyncInitializerAttribute : Attribute
+{
+	/// <summary>Declares that <paramref name="method" /> of <paramref name="type" /> initializes its implementations.</summary>
+	/// <param name="type">The interface or class whose implementations the convention initializes, e.g. <c>typeof(IWarmUp)</c>.</param>
+	/// <param name="method">
+	///     The name of the instance method of <paramref name="type" /> that initializes an implementation, best given
+	///     with <c>nameof</c>. It must not be overloaded.
+	/// </param>
+	public AsyncInitializerAttribute(Type type, string method)
+	{
+		Type = type;
+		Method = method;
+	}
+
+	/// <summary>The interface or class whose implementations the convention initializes.</summary>
+	public Type Type { get; }
+
+	/// <summary>The name of the method of <see cref="Type" /> that initializes an implementation.</summary>
+	public string Method { get; }
+}

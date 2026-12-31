@@ -30,6 +30,29 @@ public partial class DiagnosticTests
 		}
 
 		[Test]
+		public async Task ReportsAConventionOfTheTypeofForm()
+		{
+			GeneratorResult result = Generator.Run("""
+			                                       using Awaiten;
+			                                       using System.Threading.Tasks;
+
+			                                       namespace Lib;
+
+			                                       internal sealed class Settings { }
+			                                       internal interface IStartable { Task StartAsync(Settings settings); }
+			                                       public interface ITerminal { }
+			                                       internal sealed class Terminal : ITerminal, IStartable { public Task StartAsync(Settings settings) => Task.CompletedTask; }
+
+			                                       [Module]
+			                                       [AsyncInitializer(typeof(IStartable), nameof(IStartable.StartAsync))]
+			                                       [Singleton<Terminal, ITerminal>]
+			                                       public static partial class TerminalModule;
+			                                       """);
+
+			await That(result.Diagnostics).HasSingle().Which.Contains("*AWT234*'Lib.Terminal'*'Lib.IStartable.StartAsync'*'settings'*").AsWildcard();
+		}
+
+		[Test]
 		public async Task DoesNotReportAConventionParameterOfAnInternalServiceTheModuleRegisters()
 		{
 			GeneratorResult result = Generator.Run("""
