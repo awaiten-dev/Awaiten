@@ -13,6 +13,7 @@
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageIcon>Docs/logo.png</PackageIcon>
 		<PackageReadmeFile>Docs/README.md</PackageReadmeFile>
+		<PackageTags>dependency-injection;di;ioc;container;source-generator;aot</PackageTags>
 	</PropertyGroup>
 
 	<PropertyGroup>
