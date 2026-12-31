@@ -195,7 +195,7 @@ public class ModuleTests
 			.Because("a scan yields to an explicit default exactly like it yields to a strong registration, so no AWT142/AWT107 is reported");
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-		await That(source).Contains("AwaitenRegistration(typeof(global::MyCode.IClock), global::Awaiten.Lifetime.Transient)")
+		await That(source).Contains("AwaitenRegistration(typeof(global::MyCode.IClock), global::Awaiten.Lifetime.Transient,")
 			.Because("the explicit default's lifetime is kept; the scan's conflicting lifetime yields");
 	}
 

@@ -762,7 +762,7 @@ public class RegistrationFactoryShapeTests
 		{
 			GeneratorResult result = Generator.Run(PrivateMembersBase);
 
-			await That(result.Sources.Single(source => source.Key.Contains("Shop")).Value).DoesNotContain("Internals")
+			await That(result.Sources.Single(source => source.Key.Contains("Shop")).Value).DoesNotContain("class Internals")
 				.Because("no other assembly could call an internal wrapper");
 		}
 

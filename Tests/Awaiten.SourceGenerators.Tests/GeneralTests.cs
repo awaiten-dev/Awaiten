@@ -567,7 +567,7 @@ public class GeneralTests
 			.Because("an Instance registration is never constructed by the container");
 		await That(source).DoesNotContain("__disposables.Add")
 			.Because("the container does not own a pre-built Instance, so it never registers it for disposal");
-		await That(source).Contains("externallyOwned: true")
+		await That(source).Contains("AwaitenRegistrationFlags.ExternallyOwned")
 			.Because("the registration metadata advertises the container's non-ownership, so a bridging host does not assume disposal either");
 	}
 

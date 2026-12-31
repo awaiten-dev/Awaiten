@@ -684,7 +684,7 @@ public class ContainerExtendsTests
 			                                       }
 			                                       """);
 
-			await That(result.Sources["Awaiten.MyCode.Shop.g.cs"]).DoesNotContain("Internals")
+			await That(result.Sources["Awaiten.MyCode.Shop.g.cs"]).DoesNotContain("class Internals")
 				.Because("only a private implementation needs a factory, so other containers generate the same code as before");
 		}
 

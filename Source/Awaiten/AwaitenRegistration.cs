@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.Threading.Tasks;
+using Awaiten.Internals;
 
 namespace Awaiten;
 
@@ -18,63 +19,45 @@ namespace Awaiten;
 /// </remarks>
 public readonly struct AwaitenRegistration : IEquatable<AwaitenRegistration>
 {
-	/// <summary>Builds a synchronous registration (<see cref="RequiresAsync" /> is <see langword="false" />).</summary>
-	/// <param name="serviceType">The service type that can be resolved.</param>
-	/// <param name="lifetime">The lifetime under which the container owns the service.</param>
-	/// <param name="externallyOwned">Whether the instance is a pre-built member the container exposes but does not own.</param>
-	/// <param name="key">The key a keyed registration declares through its <c>Key</c> property, or <see langword="null" /> when unkeyed.</param>
-	/// <exception cref="ArgumentNullException"><paramref name="serviceType" /> is <see langword="null" />.</exception>
-	[EditorBrowsable(EditorBrowsableState.Never)]
-	public AwaitenRegistration(Type serviceType, Lifetime lifetime, bool externallyOwned = false, object? key = null)
-		: this(serviceType, lifetime, externallyOwned, key, disposalSuppressed: false)
-	{
-	}
-
-	/// <summary>Builds a synchronous registration that can also mark <see cref="DisposalSuppressed" />.</summary>
-	/// <param name="serviceType">The service type that can be resolved.</param>
-	/// <param name="lifetime">The lifetime under which the container owns the service.</param>
-	/// <param name="externallyOwned">Whether the instance is a pre-built member the container exposes but does not own.</param>
-	/// <param name="key">The key a keyed registration declares through its <c>Key</c> property, or <see langword="null" /> when unkeyed.</param>
-	/// <param name="disposalSuppressed">Whether the container builds a possibly disposable instance but never disposes it.</param>
-	/// <exception cref="ArgumentNullException"><paramref name="serviceType" /> is <see langword="null" />.</exception>
-	[EditorBrowsable(EditorBrowsableState.Never)]
-	public AwaitenRegistration(Type serviceType, Lifetime lifetime, bool externallyOwned, object? key, bool disposalSuppressed)
-	{
-		ServiceType = serviceType ?? throw new ArgumentNullException(nameof(serviceType));
-		Lifetime = lifetime;
-		RequiresAsync = false;
-		ExternallyOwned = externallyOwned;
-		DisposalSuppressed = disposalSuppressed;
-		AsyncTaskType = null;
-		AsyncTaskConverter = null;
-		Key = key;
-	}
-
 	/// <summary>
-	///     Builds an asynchronous registration (<see cref="RequiresAsync" /> is <see langword="true" />), carrying
-	///     the closed generics the bridge needs to project it as a <c>Task&lt;T&gt;</c> without reflection. Emitted
-	///     by the generator, which knows the service type at compile time.
+	///     Builds a registration. With an <paramref name="asyncTaskType" /> it is asynchronous
+	///     (<see cref="RequiresAsync" /> is <see langword="true" />) and carries the closed generics the bridge needs to
+	///     project it as a <c>Task&lt;T&gt;</c> without reflection. Emitted by the generator, which knows the service type
+	///     at compile time.
 	/// </summary>
 	/// <param name="serviceType">The service type that can be resolved.</param>
 	/// <param name="lifetime">The lifetime under which the container owns the service.</param>
-	/// <param name="asyncTaskType">The <c>typeof(Task&lt;TService&gt;)</c> the service is projected under.</param>
-	/// <param name="asyncTaskConverter">
-	///     A delegate bound to the closed <see cref="Internals.AwaitenTaskProjection.AsTask{T}" /> that adapts the container's
-	///     <c>Task&lt;object&gt;</c> resolution to the <c>Task&lt;TService&gt;</c> the host asks for.
-	/// </param>
 	/// <param name="key">The key a keyed registration declares through its <c>Key</c> property, or <see langword="null" /> when unkeyed.</param>
-	/// <exception cref="ArgumentNullException">Any non-<paramref name="key" /> argument is <see langword="null" />.</exception>
+	/// <param name="flags">The yes/no facts about the registration.</param>
+	/// <param name="asyncTaskType">
+	///     The <c>typeof(Task&lt;TService&gt;)</c> an asynchronous registration is projected under, or
+	///     <see langword="null" /> for a synchronous one.
+	/// </param>
+	/// <param name="asyncTaskConverter">
+	///     A delegate bound to the closed <see cref="AwaitenTaskProjection.AsTask{T}" /> that adapts the container's
+	///     <c>Task&lt;object&gt;</c> resolution to the <c>Task&lt;TService&gt;</c> the host asks for, or
+	///     <see langword="null" /> for a synchronous registration.
+	/// </param>
+	/// <exception cref="ArgumentNullException">
+	///     <paramref name="serviceType" /> is <see langword="null" />, or only one of <paramref name="asyncTaskType" /> and
+	///     <paramref name="asyncTaskConverter" /> is.
+	/// </exception>
 	[EditorBrowsable(EditorBrowsableState.Never)]
-	public AwaitenRegistration(Type serviceType, Lifetime lifetime, Type asyncTaskType, Func<Task<object>, object> asyncTaskConverter, object? key = null)
+	public AwaitenRegistration(Type serviceType, Lifetime lifetime, object? key, AwaitenRegistrationFlags flags, Type? asyncTaskType, Func<Task<object>, object>? asyncTaskConverter)
 	{
 		ServiceType = serviceType ?? throw new ArgumentNullException(nameof(serviceType));
+		if (asyncTaskType is null != asyncTaskConverter is null)
+		{
+			throw new ArgumentNullException(asyncTaskType is null ? nameof(asyncTaskType) : nameof(asyncTaskConverter));
+		}
+
 		Lifetime = lifetime;
-		RequiresAsync = true;
-		ExternallyOwned = false;
-		DisposalSuppressed = false;
-		AsyncTaskType = asyncTaskType ?? throw new ArgumentNullException(nameof(asyncTaskType));
-		AsyncTaskConverter = asyncTaskConverter ?? throw new ArgumentNullException(nameof(asyncTaskConverter));
 		Key = key;
+		RequiresAsync = asyncTaskType is not null;
+		ExternallyOwned = (flags & AwaitenRegistrationFlags.ExternallyOwned) != 0;
+		DisposalSuppressed = (flags & AwaitenRegistrationFlags.DisposalSuppressed) != 0;
+		AsyncTaskType = asyncTaskType;
+		AsyncTaskConverter = asyncTaskConverter;
 	}
 
 	/// <summary>The service type that the container can resolve.</summary>
