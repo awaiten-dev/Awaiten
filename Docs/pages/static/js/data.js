@@ -2340,6 +2340,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 14:41:07 2026 \u002B0100",
         "message": "fix: do not let the generated async creator shadow a factory named Create\u003CType\u003EAsync (#501)"
+      },
+      {
+        "sha": "7e1b8ccd89adc81fd109fa78b355b0f9d64f69af",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 15:06:10 2026 \u002B0100",
+        "message": "fix: let a factory replace an inherited service that the base also registers under another service (#502)"
       }
     ],
     "labels": [
@@ -2732,7 +2738,8 @@ window.BENCHMARK_DATA = {
       "e32fced9",
       "1e10f3d6",
       "24ecfd59",
-      "d203dc52"
+      "d203dc52",
+      "7e1b8ccd"
     ],
     "datasets": [
       {
@@ -3128,7 +3135,8 @@ window.BENCHMARK_DATA = {
           3.4465296998620034,
           3.294673370818297,
           3.11765954097112,
-          2.910617856681347
+          2.910617856681347,
+          6.470797176162402
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3140,6 +3148,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -3933,7 +3942,8 @@ window.BENCHMARK_DATA = {
           4.305731185774008,
           4.474957870443662,
           4.084128789107004,
-          4.187313359517318
+          4.187313359517318,
+          7.317025466689041
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3945,6 +3955,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4738,7 +4749,8 @@ window.BENCHMARK_DATA = {
           24.449402762310847,
           23.617351005474728,
           23.047025878514564,
-          21.957936351497967
+          21.957936351497967,
+          57.11177102724711
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5121,6 +5133,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5539,7 +5552,8 @@ window.BENCHMARK_DATA = {
           5.525866027061756,
           5.459652839104335,
           5.4454761053125065,
-          5.347932756443819
+          5.347932756443819,
+          9.848394787082306
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5551,6 +5565,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6336,7 +6351,8 @@ window.BENCHMARK_DATA = {
           6.601588418850532,
           6.456950696451323,
           6.231493708491326,
-          6.286661129196485
+          6.286661129196485,
+          10.74509791036447
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6348,6 +6364,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9087,6 +9104,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 14:41:07 2026 \u002B0100",
         "message": "fix: do not let the generated async creator shadow a factory named Create\u003CType\u003EAsync (#501)"
+      },
+      {
+        "sha": "7e1b8ccd89adc81fd109fa78b355b0f9d64f69af",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 15:06:10 2026 \u002B0100",
+        "message": "fix: let a factory replace an inherited service that the base also registers under another service (#502)"
       }
     ],
     "labels": [
@@ -9479,7 +9502,8 @@ window.BENCHMARK_DATA = {
       "e32fced9",
       "1e10f3d6",
       "24ecfd59",
-      "d203dc52"
+      "d203dc52",
+      "7e1b8ccd"
     ],
     "datasets": [
       {
@@ -9875,7 +9899,8 @@ window.BENCHMARK_DATA = {
           3.588442132373651,
           3.3992654795447987,
           3.2937121226319244,
-          3.3100206504265466
+          3.3100206504265466,
+          7.152038469910622
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9887,6 +9912,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10680,7 +10706,8 @@ window.BENCHMARK_DATA = {
           4.129921113069241,
           4.007185868918896,
           4.059812143445015,
-          3.83294440433383
+          3.83294440433383,
+          7.2635154987757025
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10692,6 +10719,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11485,7 +11513,8 @@ window.BENCHMARK_DATA = {
           24.166535437107086,
           24.812195328871407,
           23.100851184129716,
-          22.717124754190444
+          22.717124754190444,
+          58.33364236354828
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11868,6 +11897,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -12286,7 +12316,8 @@ window.BENCHMARK_DATA = {
           5.338370981812477,
           5.4575134345463345,
           5.30439454416434,
-          5.241965880883591
+          5.241965880883591,
+          9.85042076309522
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -12298,6 +12329,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -13083,7 +13115,8 @@ window.BENCHMARK_DATA = {
           6.371621620442186,
           6.8549056629339855,
           6.637928731739521,
-          6.2557182013988495
+          6.2557182013988495,
+          13.941770198941231
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -13095,6 +13128,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -15834,6 +15868,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 14:41:07 2026 \u002B0100",
         "message": "fix: do not let the generated async creator shadow a factory named Create\u003CType\u003EAsync (#501)"
+      },
+      {
+        "sha": "7e1b8ccd89adc81fd109fa78b355b0f9d64f69af",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 15:06:10 2026 \u002B0100",
+        "message": "fix: let a factory replace an inherited service that the base also registers under another service (#502)"
       }
     ],
     "labels": [
@@ -16226,7 +16266,8 @@ window.BENCHMARK_DATA = {
       "e32fced9",
       "1e10f3d6",
       "24ecfd59",
-      "d203dc52"
+      "d203dc52",
+      "7e1b8ccd"
     ],
     "datasets": [
       {
@@ -16622,7 +16663,8 @@ window.BENCHMARK_DATA = {
           15.227718983377729,
           18.599929704268774,
           20.33439798080004,
-          15.12452764014403
+          15.12452764014403,
+          27.32100955929075
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -16894,6 +16936,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -17427,7 +17470,8 @@ window.BENCHMARK_DATA = {
           1134.4850368499756,
           1454.1911891937257,
           1548.8701104482016,
-          1252.5022904713949
+          1252.5022904713949,
+          1743.1082154682704
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17439,6 +17483,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -18232,7 +18277,8 @@ window.BENCHMARK_DATA = {
           24773.9845703125,
           27882.23921086238,
           28818.386189778645,
-          25049.04893391927
+          25049.04893391927,
+          20960.01587853065
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18633,7 +18679,8 @@ window.BENCHMARK_DATA = {
           27913,
           27920,
           27920,
-          27913
+          27913,
+          27911
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19033,7 +19080,8 @@ window.BENCHMARK_DATA = {
           586.0888088862101,
           726.4341094834464,
           879.4614225387573,
-          574.5045551300049
+          574.5045551300049,
+          768.3562551498413
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -19406,6 +19454,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
+          1520,
           1520,
           1520,
           1520,
@@ -19830,7 +19879,8 @@ window.BENCHMARK_DATA = {
           9215.533798217773,
           11443.74352809361,
           12376.52907816569,
-          9432.265937805176
+          9432.265937805176,
+          12049.294261387417
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -20226,6 +20276,7 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24761,
+          24760,
           24760,
           24760
         ],
@@ -22581,6 +22632,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 14:41:07 2026 \u002B0100",
         "message": "fix: do not let the generated async creator shadow a factory named Create\u003CType\u003EAsync (#501)"
+      },
+      {
+        "sha": "7e1b8ccd89adc81fd109fa78b355b0f9d64f69af",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 15:06:10 2026 \u002B0100",
+        "message": "fix: let a factory replace an inherited service that the base also registers under another service (#502)"
       }
     ],
     "labels": [
@@ -22973,7 +23030,8 @@ window.BENCHMARK_DATA = {
       "e32fced9",
       "1e10f3d6",
       "24ecfd59",
-      "d203dc52"
+      "d203dc52",
+      "7e1b8ccd"
     ],
     "datasets": [
       {
@@ -23369,7 +23427,8 @@ window.BENCHMARK_DATA = {
           110.54755233866828,
           165.61371485392252,
           196.4177432537079,
-          112.95229982535044
+          112.95229982535044,
+          215.9196300347646
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -23641,6 +23700,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -24174,7 +24234,8 @@ window.BENCHMARK_DATA = {
           11028.893603733608,
           14433.501403808594,
           14962.97011239188,
-          11076.504108973912
+          11076.504108973912,
+          15312.51280110677
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24186,6 +24247,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -24979,7 +25041,8 @@ window.BENCHMARK_DATA = {
           616319.5009068081,
           715436.4387369792,
           710635.6998948317,
-          627402.9583984375
+          627402.9583984375,
+          516734.8720703125
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25380,7 +25443,8 @@ window.BENCHMARK_DATA = {
           676812,
           681761,
           659687,
-          682530
+          682530,
+          681617
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25780,7 +25844,8 @@ window.BENCHMARK_DATA = {
           35465.152994791664,
           47011.20940223107,
           52636.16654459635,
-          36704.40294538225
+          36704.40294538225,
+          46980.51018880208
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26177,7 +26242,8 @@ window.BENCHMARK_DATA = {
           73638,
           72852,
           74894,
-          74895
+          74895,
+          73495
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26577,7 +26643,8 @@ window.BENCHMARK_DATA = {
           264989.81686197914,
           357434.76383463544,
           361575.533203125,
-          282026.180452474
+          282026.180452474,
+          346842.36497395835
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -26974,7 +27041,8 @@ window.BENCHMARK_DATA = {
           573028,
           573104,
           573137,
-          573055
+          573055,
+          571193
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -29304,6 +29372,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 14:41:07 2026 \u002B0100",
         "message": "fix: do not let the generated async creator shadow a factory named Create\u003CType\u003EAsync (#501)"
+      },
+      {
+        "sha": "7e1b8ccd89adc81fd109fa78b355b0f9d64f69af",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 15:06:10 2026 \u002B0100",
+        "message": "fix: let a factory replace an inherited service that the base also registers under another service (#502)"
       }
     ],
     "labels": [
@@ -29692,7 +29766,8 @@ window.BENCHMARK_DATA = {
       "e32fced9",
       "1e10f3d6",
       "24ecfd59",
-      "d203dc52"
+      "d203dc52",
+      "7e1b8ccd"
     ],
     "datasets": [
       {
@@ -30084,7 +30159,8 @@ window.BENCHMARK_DATA = {
           210.5278499921163,
           178.91029323064365,
           165.31816858904702,
-          167.6984257698059
+          167.6984257698059,
+          255.63800045422144
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -30119,6 +30195,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -30881,7 +30958,8 @@ window.BENCHMARK_DATA = {
           456.75992166201274,
           427.63537441889446,
           398.8734036445618,
-          406.52905573163713
+          406.52905573163713,
+          609.2729317120144
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -30893,6 +30971,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -31678,7 +31757,8 @@ window.BENCHMARK_DATA = {
           3371.712694440569,
           2501.8633523668564,
           2334.70347627004,
-          2191.8068749564036
+          2191.8068749564036,
+          4464.226624043783
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -32057,6 +32137,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -32475,7 +32556,8 @@ window.BENCHMARK_DATA = {
           344.695675611496,
           285.4210219042642,
           261.8616982187544,
-          243.10019518778876
+          243.10019518778876,
+          419.76028025945027
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -32848,6 +32930,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -33272,7 +33355,8 @@ window.BENCHMARK_DATA = {
           541.3688089370728,
           423.62673370654767,
           414.42995065053304,
-          386.20282758076985
+          386.20282758076985,
+          756.2399290084838
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -33284,6 +33368,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
