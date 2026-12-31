@@ -38,7 +38,8 @@ namespace Awaiten.SourceGenerators;
 ///     <c>ShareGeneratedRegistrationFactories</c> and <c>ShareHandleWithRegistrations</c>), which AWT155 and AWT167 judge
 ///     it by and its lifecycle hooks bind on. <c>KeyType</c> is the type the <c>Key</c> spells in the generated code, an enum or the
 ///     operand of a <c>typeof</c>, which AWT260 checks. <c>ReplacesInherited</c> marks a registration of an extending
-///     container that replaced one of its base (see <c>ReplaceInherited</c>).
+///     container that replaced one of its base (see <c>ReplaceInherited</c>). <c>HookOrigin</c> is the owner whose
+///     lifecycle hooks the registration took over from a replaced one (see <c>PassOnDirectives</c>).
 /// </summary>
 /// <remarks>
 ///     <see cref="Location" /> is the live Roslyn location (with its syntax tree), not an equatable
@@ -85,7 +86,8 @@ internal sealed record RawRegistration(
 	IReadOnlyList<string>? ConsumerOwned = null,
 	DecoratorPredicate? EagerWhen = null,
 	ITypeSymbol? KeyType = null,
-	bool ReplacesInherited = false);
+	bool ReplacesInherited = false,
+	INamedTypeSymbol? HookOrigin = null);
 
 /// <summary>
 ///     An imported module: its symbol and the location of the container's <c>[Import]</c> attribute that

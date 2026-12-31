@@ -727,7 +727,7 @@ partial class AwaitenGenerator
 		if (!IsScanHandle(handle) || explicitWinner)
 		{
 			RawRegistration owner = explicitWinner ? winner! : handle;
-			INamedTypeSymbol? origin = explicitWinner ? DeclaringOrigin(owner, container) : owner.Origin;
+			INamedTypeSymbol? origin = explicitWinner ? HookOriginOf(owner, container) : owner.Origin;
 			INamedTypeSymbol? scanOrigin = DeclaringOrigin(match, container);
 			string subject = Display(handle.Hidden!.ToDisplayString(FullyQualified));
 			return new[]

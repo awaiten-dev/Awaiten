@@ -358,6 +358,84 @@ public class ContainerExtendsTests
 		}
 
 		[Test]
+		public async Task ReplacingTheRegistrationWithTheHooks_KeepsThemOnAnInternalImplementationOfAnotherAssembly()
+		{
+			GeneratorResult result = Generator.RunWithGeneratedReferencedAssembly("""
+			                                                                      using Awaiten;
+
+			                                                                      namespace Library;
+
+			                                                                      public interface IHeater { }
+			                                                                      public interface IPump { }
+			                                                                      internal sealed class Boiler : IHeater, IPump { }
+
+			                                                                      [Module]
+			                                                                      [Singleton<Boiler, IHeater>(OnActivated = nameof(Ignite))]
+			                                                                      [Singleton<Boiler, IPump>]
+			                                                                      public static partial class BoilerModule
+			                                                                      {
+			                                                                          internal static void Ignite(Boiler boiler) { }
+			                                                                      }
+			                                                                      """, """
+			                                                                           using Awaiten;
+			                                                                           using Library;
+
+			                                                                           namespace MyCode;
+
+			                                                                           public sealed class FakeHeater : IHeater { }
+
+			                                                                           [Container]
+			                                                                           [Import(typeof(BoilerModule))]
+			                                                                           public static partial class Shop
+			                                                                           {
+			                                                                           }
+
+			                                                                           [Container(Extends = typeof(Shop))]
+			                                                                           [Singleton<FakeHeater, IHeater>]
+			                                                                           public static partial class TestShop
+			                                                                           {
+			                                                                           }
+			                                                                           """);
+
+			await That(result.Diagnostics).IsEmpty();
+			await That(result.Sources["Awaiten.MyCode.TestShop.g.cs"]).Contains("HiddenHook_OnActivated_Boiler")
+				.Because("IPump still serves the module's boiler, whose hook the replaced registration names");
+		}
+
+		[Test]
+		public async Task ReplacingTheRegistrationWithAPrivateHook_ReportsAwt226WhenAnotherServiceKeepsTheInstance()
+		{
+			GeneratorResult result = Generator.Run("""
+			                                       using Awaiten;
+
+			                                       namespace MyCode;
+
+			                                       public interface IHeater { }
+			                                       public interface IPump { }
+			                                       public sealed class Boiler : IHeater, IPump { }
+			                                       public sealed class FakeHeater : IHeater { }
+
+			                                       [Container]
+			                                       [Singleton<Boiler, IHeater>(OnActivated = nameof(Ignite))]
+			                                       [Singleton<Boiler, IPump>]
+			                                       public static partial class Shop
+			                                       {
+			                                           private static void Ignite(Boiler boiler) { }
+			                                       }
+
+			                                       [Container(Extends = typeof(Shop))]
+			                                       [Singleton<FakeHeater, IHeater>]
+			                                       public static partial class TestShop
+			                                       {
+			                                       }
+			                                       """);
+
+			await That(result.Diagnostics).HasCount(1);
+			await That(result.Diagnostics[0]).Contains("*AWT226*Ignite*").AsWildcard()
+				.Because("IPump still serves the boiler, which must not silently lose the hook the extending container cannot reach");
+		}
+
+		[Test]
 		public async Task ARegistrationAndAnImportServiceReplaceEachOther()
 		{
 			GeneratorResult result = Generator.Run("""

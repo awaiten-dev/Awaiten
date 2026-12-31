@@ -622,7 +622,7 @@ partial class AwaitenGenerator
 		(List<IMethodSymbol> matches, List<IReadOnlyList<INamedTypeSymbol>> ambiguousMethods) = CollectHookOverloads(
 			registration.Implementation,
 			hookName,
-			registration.Origin,
+			registration.HookOrigin ?? registration.Origin,
 			closedMarkers ?? [],
 			context.Inputs.ContainerSymbol,
 			context.Inputs.Compilation);
