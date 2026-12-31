@@ -2346,6 +2346,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 15:06:10 2026 \u002B0100",
         "message": "fix: let a factory replace an inherited service that the base also registers under another service (#502)"
+      },
+      {
+        "sha": "abe4b39c073e438e8a63d43dfbd6d103f1ee1783",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
+        "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
       }
     ],
     "labels": [
@@ -2739,7 +2745,8 @@ window.BENCHMARK_DATA = {
       "1e10f3d6",
       "24ecfd59",
       "d203dc52",
-      "7e1b8ccd"
+      "7e1b8ccd",
+      "abe4b39c"
     ],
     "datasets": [
       {
@@ -3136,7 +3143,8 @@ window.BENCHMARK_DATA = {
           3.294673370818297,
           3.11765954097112,
           2.910617856681347,
-          6.470797176162402
+          6.470797176162402,
+          6.6427088936169945
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3148,6 +3156,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -3943,7 +3952,8 @@ window.BENCHMARK_DATA = {
           4.474957870443662,
           4.084128789107004,
           4.187313359517318,
-          7.317025466689041
+          7.317025466689041,
+          6.977567662795384
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3955,6 +3965,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4750,7 +4761,8 @@ window.BENCHMARK_DATA = {
           23.617351005474728,
           23.047025878514564,
           21.957936351497967,
-          57.11177102724711
+          57.11177102724711,
+          36.79485116096643
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5133,6 +5145,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5553,7 +5566,8 @@ window.BENCHMARK_DATA = {
           5.459652839104335,
           5.4454761053125065,
           5.347932756443819,
-          9.848394787082306
+          9.848394787082306,
+          10.577952746550242
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5565,6 +5579,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6352,7 +6367,8 @@ window.BENCHMARK_DATA = {
           6.456950696451323,
           6.231493708491326,
           6.286661129196485,
-          10.74509791036447
+          10.74509791036447,
+          11.62905735373497
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6364,6 +6380,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9110,6 +9127,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 15:06:10 2026 \u002B0100",
         "message": "fix: let a factory replace an inherited service that the base also registers under another service (#502)"
+      },
+      {
+        "sha": "abe4b39c073e438e8a63d43dfbd6d103f1ee1783",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
+        "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
       }
     ],
     "labels": [
@@ -9503,7 +9526,8 @@ window.BENCHMARK_DATA = {
       "1e10f3d6",
       "24ecfd59",
       "d203dc52",
-      "7e1b8ccd"
+      "7e1b8ccd",
+      "abe4b39c"
     ],
     "datasets": [
       {
@@ -9900,7 +9924,8 @@ window.BENCHMARK_DATA = {
           3.3992654795447987,
           3.2937121226319244,
           3.3100206504265466,
-          7.152038469910622
+          7.152038469910622,
+          7.096784649292628
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -9912,6 +9937,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -10707,7 +10733,8 @@ window.BENCHMARK_DATA = {
           4.007185868918896,
           4.059812143445015,
           3.83294440433383,
-          7.2635154987757025
+          7.2635154987757025,
+          7.136464926600456
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -10719,6 +10746,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11514,7 +11542,8 @@ window.BENCHMARK_DATA = {
           24.812195328871407,
           23.100851184129716,
           22.717124754190444,
-          58.33364236354828
+          58.33364236354828,
+          36.77066023647785
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -11897,6 +11926,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -12317,7 +12347,8 @@ window.BENCHMARK_DATA = {
           5.4575134345463345,
           5.30439454416434,
           5.241965880883591,
-          9.85042076309522
+          9.85042076309522,
+          10.556918098529179
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -12329,6 +12360,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -13116,7 +13148,8 @@ window.BENCHMARK_DATA = {
           6.8549056629339855,
           6.637928731739521,
           6.2557182013988495,
-          13.941770198941231
+          13.941770198941231,
+          11.68953153292338
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -13128,6 +13161,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -15874,6 +15908,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 15:06:10 2026 \u002B0100",
         "message": "fix: let a factory replace an inherited service that the base also registers under another service (#502)"
+      },
+      {
+        "sha": "abe4b39c073e438e8a63d43dfbd6d103f1ee1783",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
+        "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
       }
     ],
     "labels": [
@@ -16267,7 +16307,8 @@ window.BENCHMARK_DATA = {
       "1e10f3d6",
       "24ecfd59",
       "d203dc52",
-      "7e1b8ccd"
+      "7e1b8ccd",
+      "abe4b39c"
     ],
     "datasets": [
       {
@@ -16664,7 +16705,8 @@ window.BENCHMARK_DATA = {
           18.599929704268774,
           20.33439798080004,
           15.12452764014403,
-          27.32100955929075
+          27.32100955929075,
+          13.04479619661967
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -16936,6 +16978,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -17471,7 +17514,8 @@ window.BENCHMARK_DATA = {
           1454.1911891937257,
           1548.8701104482016,
           1252.5022904713949,
-          1743.1082154682704
+          1743.1082154682704,
+          866.3866713841757
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -17483,6 +17527,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -18278,7 +18323,8 @@ window.BENCHMARK_DATA = {
           27882.23921086238,
           28818.386189778645,
           25049.04893391927,
-          20960.01587853065
+          20960.01587853065,
+          17759.914816720146
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -18680,7 +18726,8 @@ window.BENCHMARK_DATA = {
           27920,
           27920,
           27913,
-          27911
+          27911,
+          27913
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19081,7 +19128,8 @@ window.BENCHMARK_DATA = {
           726.4341094834464,
           879.4614225387573,
           574.5045551300049,
-          768.3562551498413
+          768.3562551498413,
+          432.9996006011963
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -19454,6 +19502,7 @@ window.BENCHMARK_DATA = {
           1528,
           1528,
           1528,
+          1520,
           1520,
           1520,
           1520,
@@ -19880,7 +19929,8 @@ window.BENCHMARK_DATA = {
           11443.74352809361,
           12376.52907816569,
           9432.265937805176,
-          12049.294261387417
+          12049.294261387417,
+          7565.786763117863
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -20276,6 +20326,7 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24761,
+          24760,
           24760,
           24760,
           24760
@@ -22638,6 +22689,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 15:06:10 2026 \u002B0100",
         "message": "fix: let a factory replace an inherited service that the base also registers under another service (#502)"
+      },
+      {
+        "sha": "abe4b39c073e438e8a63d43dfbd6d103f1ee1783",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
+        "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
       }
     ],
     "labels": [
@@ -23031,7 +23088,8 @@ window.BENCHMARK_DATA = {
       "1e10f3d6",
       "24ecfd59",
       "d203dc52",
-      "7e1b8ccd"
+      "7e1b8ccd",
+      "abe4b39c"
     ],
     "datasets": [
       {
@@ -23428,7 +23486,8 @@ window.BENCHMARK_DATA = {
           165.61371485392252,
           196.4177432537079,
           112.95229982535044,
-          215.9196300347646
+          215.9196300347646,
+          93.07440532048544
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -23700,6 +23759,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -24235,7 +24295,8 @@ window.BENCHMARK_DATA = {
           14433.501403808594,
           14962.97011239188,
           11076.504108973912,
-          15312.51280110677
+          15312.51280110677,
+          8102.202472141811
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -24247,6 +24308,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -25042,7 +25104,8 @@ window.BENCHMARK_DATA = {
           715436.4387369792,
           710635.6998948317,
           627402.9583984375,
-          516734.8720703125
+          516734.8720703125,
+          426725.04935128347
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25444,7 +25507,8 @@ window.BENCHMARK_DATA = {
           681761,
           659687,
           682530,
-          681617
+          681617,
+          675251
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -25845,7 +25909,8 @@ window.BENCHMARK_DATA = {
           47011.20940223107,
           52636.16654459635,
           36704.40294538225,
-          46980.51018880208
+          46980.51018880208,
+          25828.399629865373
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26243,7 +26308,8 @@ window.BENCHMARK_DATA = {
           72852,
           74894,
           74895,
-          73495
+          73495,
+          72861
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -26644,7 +26710,8 @@ window.BENCHMARK_DATA = {
           357434.76383463544,
           361575.533203125,
           282026.180452474,
-          346842.36497395835
+          346842.36497395835,
+          228113.6188639323
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -27042,7 +27109,8 @@ window.BENCHMARK_DATA = {
           573104,
           573137,
           573055,
-          571193
+          571193,
+          573040
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -29378,6 +29446,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 15:06:10 2026 \u002B0100",
         "message": "fix: let a factory replace an inherited service that the base also registers under another service (#502)"
+      },
+      {
+        "sha": "abe4b39c073e438e8a63d43dfbd6d103f1ee1783",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 16:06:44 2026 \u002B0100",
+        "message": "fix: keep disposing an inherited singleton that a consumer takes through its replacement (#503)"
       }
     ],
     "labels": [
@@ -29767,7 +29841,8 @@ window.BENCHMARK_DATA = {
       "1e10f3d6",
       "24ecfd59",
       "d203dc52",
-      "7e1b8ccd"
+      "7e1b8ccd",
+      "abe4b39c"
     ],
     "datasets": [
       {
@@ -30160,7 +30235,8 @@ window.BENCHMARK_DATA = {
           178.91029323064365,
           165.31816858904702,
           167.6984257698059,
-          255.63800045422144
+          255.63800045422144,
+          311.57937761942543
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -30195,6 +30271,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -30959,7 +31036,8 @@ window.BENCHMARK_DATA = {
           427.63537441889446,
           398.8734036445618,
           406.52905573163713,
-          609.2729317120144
+          609.2729317120144,
+          684.710682800838
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -30971,6 +31049,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -31758,7 +31837,8 @@ window.BENCHMARK_DATA = {
           2501.8633523668564,
           2334.70347627004,
           2191.8068749564036,
-          4464.226624043783
+          4464.226624043783,
+          3607.053878490741
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -32137,6 +32217,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -32557,7 +32638,8 @@ window.BENCHMARK_DATA = {
           285.4210219042642,
           261.8616982187544,
           243.10019518778876,
-          419.76028025945027
+          419.76028025945027,
+          478.9555324145726
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -32930,6 +33012,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -33356,7 +33439,8 @@ window.BENCHMARK_DATA = {
           423.62673370654767,
           414.42995065053304,
           386.20282758076985,
-          756.2399290084838
+          756.2399290084838,
+          778.0980480057852
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -33368,6 +33452,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
