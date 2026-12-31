@@ -423,16 +423,19 @@ partial class AwaitenGenerator
 	///     implementation still conflict (AWT111). An open generic factory's closing is identified the same way, per
 	///     closing. Scan matches keep their own identities. A registration that replaced one of the extended base is a
 	///     producer of its own next to what the base still builds, so only the registrations of the extending container
-	///     itself count for it.
+	///     itself count for it. A match of the base's scan is no such producer: it shares the replacement's instance,
+	///     unless it is kept for the replacement's <c>[Inherited]</c> parameter.
 	/// </summary>
 	private static void AssignMemberIdentities(List<RawRegistration> raw, INamedTypeSymbol containerSymbol, Inheritance? inheritance, Compilation compilation)
 	{
 		HashSet<string> implementations = ImplementationsOf(raw);
-		HashSet<string> ownImplementations = inheritance is null ? implementations : ImplementationsOf(raw.Where(registration => !inheritance.Owns(registration.Origin)));
+		HashSet<string> builtByBase = ImplementationsOf(raw.Where(registration => IsInherited(registration) && (!registration.IsScan || IsInheritedKey(registration.Key))));
+		builtByBase.ExceptWith(ImplementationsOf(raw.Where(registration => !IsInherited(registration))));
 		for (int index = 0; index < raw.Count; index++)
 		{
 			RawRegistration registration = raw[index];
-			if (NamesOnlyItsService(registration, compilation) && !(registration.ReplacesInherited ? ownImplementations : implementations).Contains(registration.ImplementationType))
+			if (NamesOnlyItsService(registration, compilation)
+			    && (!implementations.Contains(registration.ImplementationType) || (registration.ReplacesInherited && builtByBase.Contains(registration.ImplementationType))))
 			{
 				raw[index] = registration with
 				{
@@ -440,6 +443,8 @@ partial class AwaitenGenerator
 				};
 			}
 		}
+
+		bool IsInherited(RawRegistration registration) => inheritance?.Owns(registration.Declarer ?? registration.Origin) == true;
 
 		HashSet<string> ImplementationsOf(IEnumerable<RawRegistration> registrations)
 			=> new(registrations.Where(registration => !NamesOnlyItsService(registration, compilation)).Select(registration => registration.ImplementationType), StringComparer.Ordinal);

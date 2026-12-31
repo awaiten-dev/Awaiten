@@ -310,6 +310,54 @@ public class ContainerExtendsTests
 		}
 
 		[Test]
+		public async Task AFactoryReplacingAService_StillConflictsWithARegistrationOfTheContainerBuiltThroughAModulesFactory()
+		{
+			GeneratorResult result = Generator.RunWithGeneratedReferencedAssembly("""
+			                                                                      using Awaiten;
+
+			                                                                      namespace Library;
+
+			                                                                      public interface IMotor { }
+			                                                                      public interface IEngine { }
+			                                                                      public sealed class Engine : IMotor, IEngine
+			                                                                      {
+			                                                                          internal Engine() { }
+			                                                                          public static Engine Create() => new();
+			                                                                      }
+
+			                                                                      [Module]
+			                                                                      [Singleton<Engine>]
+			                                                                      [Singleton<Engine, IMotor>]
+			                                                                      public static partial class EngineModule
+			                                                                      {
+			                                                                      }
+			                                                                      """, """
+			                                                                           using Awaiten;
+			                                                                           using Library;
+
+			                                                                           namespace MyCode;
+
+			                                                                           [Container]
+			                                                                           [Import(typeof(EngineModule))]
+			                                                                           public static partial class Shop
+			                                                                           {
+			                                                                           }
+
+			                                                                           [Container(Extends = typeof(Shop))]
+			                                                                           [Singleton<Engine>(Factory = nameof(Make))]
+			                                                                           [Singleton<Engine, IEngine>]
+			                                                                           public static partial class TestShop
+			                                                                           {
+			                                                                               private static Engine Make() => Engine.Create();
+			                                                                           }
+			                                                                           """);
+
+			await That(result.Diagnostics).HasCount(1);
+			await That(result.Diagnostics[0]).Contains("AWT111")
+				.Because("the module's generated factory builds the IEngine registration, but the extending container declares it");
+		}
+
+		[Test]
 		public async Task ARegistrationAndAnImportServiceReplaceEachOther()
 		{
 			GeneratorResult result = Generator.Run("""

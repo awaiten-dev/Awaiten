@@ -64,6 +64,20 @@ public partial class ScanOwnedInstanceHookTests
 			.Because("the extending container's registration replaces the hook of the inherited scan");
 	}
 
+	[Test]
+	public async Task FactoryOfAnExtendingContainer_ReplacesTheInstanceAndHookOfTheBasesScan()
+	{
+		using FactoryReplacingContainer.Root container = new();
+
+		ReplacedHookWorker worker = container.Resolve<ReplacedHookWorker>();
+		IReplacedHookMarker marker = container.Resolve<IReplacedHookMarker>();
+
+		await That(marker).IsSameAs(worker)
+			.Because("the base's scan shares the instance the extending container's factory builds, like one its constructor builds");
+		await That(worker.Activations).IsEqualTo(0)
+			.Because("the extending container's registration replaces the hook of the inherited scan");
+	}
+
 	public interface IReplacedHookMarker;
 
 	public sealed class ReplacedHookWorker : IReplacedHookMarker
@@ -81,6 +95,20 @@ public partial class ScanOwnedInstanceHookTests
 	[Container(Extends = typeof(ScanningBaseContainer))]
 	[Singleton<ReplacedHookWorker>]
 	public static partial class ReplacingContainer;
+
+	[Container]
+	[Scan<IReplacedHookMarker>(As = ScanAs.Self | ScanAs.Marker, Lifetime = Lifetime.Singleton, OnActivated = nameof(Activate))]
+	public static partial class SelfScanningBaseContainer
+	{
+		internal static void Activate(IReplacedHookMarker marker) => ((ReplacedHookWorker)marker).Activations++;
+	}
+
+	[Container(Extends = typeof(SelfScanningBaseContainer))]
+	[Singleton<ReplacedHookWorker>(Factory = nameof(Create))]
+	public static partial class FactoryReplacingContainer
+	{
+		private static ReplacedHookWorker Create() => new();
+	}
 
 	public interface ISameHookMarker;
 

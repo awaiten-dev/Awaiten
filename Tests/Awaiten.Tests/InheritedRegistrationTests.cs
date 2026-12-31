@@ -137,6 +137,27 @@ public partial class InheritedRegistrationTests
 			await That(shop.Resolve<Grinder>()).IsSameAs(fake);
 			await That(shop.Resolve<IGrinder>()).IsNotSameAs(fake);
 		}
+
+		[Test]
+		public async Task WithoutADouble_TheFactoryReturnsTheInstanceOfAScanMatch()
+		{
+			await using TestScaleShop.Root shop = new(new SettingsResolver(new ScaleSettings()));
+
+			Scale scale = shop.Resolve<Scale>();
+
+			await That(shop.Resolve<IScale>()).IsSameAs(scale)
+				.Because("the kept scan match still shares its instance with the scan's other services");
+		}
+
+		[Test]
+		public async Task WithADouble_TheOtherServicesOfAScanMatchStayOnTheProductionInstance()
+		{
+			Scale fake = new();
+			await using TestScaleShop.Root shop = new(new SettingsResolver(new ScaleSettings { Scale = fake, }));
+
+			await That(shop.Resolve<Scale>()).IsSameAs(fake);
+			await That(shop.Resolve<IScale>()).IsNotSameAs(fake);
+		}
 	}
 
 	public class Disposal
@@ -563,6 +584,15 @@ public partial class InheritedRegistrationTests
 		public Grinder? Grinder { get; init; }
 	}
 
+	public interface IScale;
+
+	public sealed class Scale : IScale;
+
+	public sealed class ScaleSettings
+	{
+		public Scale? Scale { get; init; }
+	}
+
 	private sealed class SettingsResolver(object settings) : IExternalResolver
 	{
 		public bool TryResolve(Type serviceType, object? key, [NotNullWhen(true)] out object? instance)
@@ -583,6 +613,18 @@ public partial class InheritedRegistrationTests
 	public static partial class TestGrinderShop
 	{
 		private static Grinder Create(GrinderSettings settings, [Inherited] Func<Grinder> production) => settings.Grinder ?? production();
+	}
+
+	[Container]
+	[Scan<IScale>(As = ScanAs.Self | ScanAs.Marker, Lifetime = Lifetime.Singleton)]
+	public static partial class ScaleShop;
+
+	[Container(Extends = typeof(ScaleShop))]
+	[ImportService<ScaleSettings>]
+	[Singleton<Scale>(Factory = nameof(Create))]
+	public static partial class TestScaleShop
+	{
+		private static Scale Create(ScaleSettings settings, [Inherited] Func<Scale> production) => settings.Scale ?? production();
 	}
 
 	[Container]
