@@ -28,6 +28,10 @@ To accept an intentional change, run the tests with the environment variable `AW
 
 - `Tests/Awaiten.AotTests`: published with native AOT and run. `./build.ps1 AotTests` (needs a platform linker; on Windows the "Desktop development with C++" workload). Manual steps are in its `README.md`.
 
+## Compiler floor
+
+`Tests/Awaiten.CompilerFloorTests` is a minimal consumer that the oldest supported SDK (9.0.300, Roslyn 4.14) builds against the generator the SDK of the repository built. It fails when that compiler does not load the generator (CS9057) or `Root` is missing. Its own `global.json` selects exactly that SDK, so install it and run `dotnet build Source/Awaiten -c Release` from the repository root, then `dotnet run -c Release` from the folder of the project. It is not part of `Awaiten.slnx`, because the solution builds with the newer SDK. The floor itself is the `Microsoft.CodeAnalysis.CSharp` version in `Directory.Packages.props`; test projects get a current Roslyn there instead.
+
 ## Benchmarks
 
 `Benchmarks/Awaiten.Benchmarks` (BenchmarkDotNet, net10.0) compares Awaiten with Microsoft.Extensions.DependencyInjection, Autofac, DryIoc and SimpleInjector. The classes are `ResolveBenchmarks`, `BuildBenchmarks` and `RealisticResolveBenchmarks`. `ResolveAsyncBenchmarks` measures Awaiten's `ResolveAsync<T>` per lifetime on its own and is not part of the CI benchmark matrix.
@@ -72,8 +76,8 @@ Always run in Release and compare before and after on the same machine.
 
 ## CI workflows (`.github/workflows`)
 
-- `ci.yml` (pull requests to `main`): unit tests via `CodeCoverage` on Ubuntu and Windows and via `UnitTests` on macOS (without coverage, because the coverage profiler has crashed the test host there), `ApiChecks` and `DocsTests`, the three benchmark classes, `AotTests` (Windows), a build of the docs site in `Docs/site`, SonarCloud (not for Dependabot or forks) and published test results.
+- `ci.yml` (pull requests to `main`): unit tests via `CodeCoverage` on Ubuntu and Windows and via `UnitTests` on macOS (without coverage, because the coverage profiler has crashed the test host there), `ApiChecks` and `DocsTests`, the three benchmark classes, `AotTests` (Windows), the [compiler floor](#compiler-floor) check, a build of the docs site in `Docs/site`, SonarCloud (not for Dependabot or forks) and published test results.
 - `ci-analysis.yml` (after `CI` completes): `BenchmarkComment` on the PR.
-- `build.yml` (push to `main`, `v*` tags, manual): the same jobs plus `Pack`, `PublishBenchmarkReport` on `main`, and on a tag `Push` to nuget.org (gated on the test, AOT, analysis and pack jobs), a GitHub release for non-prerelease tags and release comments on the linked issues and PRs. Actions are pinned to commit SHAs here.
+- `build.yml` (push to `main`, `v*` tags, manual): the same jobs plus `Pack`, `PublishBenchmarkReport` on `main`, and on a tag `Push` to nuget.org (gated on the test, AOT, compiler floor, analysis and pack jobs), a GitHub release for non-prerelease tags and release comments on the linked issues and PRs. Actions are pinned to commit SHAs here.
 - `pages.yml` (after a successful `Build` on `main` or a `v*` tag, manual): `DocsData`, builds `Docs/site` and deploys it to GitHub Pages. After a tag it first waits until the release is listed on NuGet, because the install instructions show the latest version.
 - Dependabot updates NuGet packages, actions and the npm packages of `Docs/site` weekly (Thursday night) with a `chore` prefix and ignores `Microsoft.CodeAnalysis*`, which sets the oldest compiler that can load the generator; Mergify squash-merges Dependabot PRs once the unit tests, the API and docs tests and the docs site build pass. Release notes are grouped by label (`.github/release.yml`).
