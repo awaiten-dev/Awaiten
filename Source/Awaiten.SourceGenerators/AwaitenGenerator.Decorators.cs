@@ -978,7 +978,7 @@ partial class AwaitenGenerator
 
 			LocationInfo? location = LocationInfo.From(attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation());
 			if (TryReadDecoratorKeys(attribute, attributeClass, location, diagnostics, out _)
-			    && ContributedPair(attribute, attributeClass) is ({ } decorator, { } service)
+			    && ContributedPair(attribute, attributeClass, compilation) is ({ } decorator, { } service)
 			    && NoConstructorReceivesInner(decorator, service, compilation))
 			{
 				diagnostics.Add(new DiagnosticInfo(

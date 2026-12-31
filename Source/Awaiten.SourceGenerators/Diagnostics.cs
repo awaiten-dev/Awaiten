@@ -561,16 +561,15 @@ internal static class Diagnostics
 		helpLinkUri: HelpLink("AWT126"));
 
 	/// <summary>
-	///     The <c>typeof</c>-argument form of a lifetime attribute exists for open generics and must receive an
-	///     unbound generic type (<c>typeof(Repository&lt;&gt;)</c>). A closed generic
+	///     The <c>typeof</c> form of a lifetime attribute, <c>[Decorate]</c> or <c>[Composite]</c> pairs an unbound generic
+	///     type (<c>typeof(Repository&lt;&gt;)</c>) with a closed or non-generic one. A closed generic
 	///     (<c>typeof(Repository&lt;int&gt;)</c>) would be silently reduced to its open definition, and a
-	///     non-generic type would match no closed service, so both are rejected in favor of the generic
-	///     attribute form (<c>[Transient&lt;Repository&lt;int&gt;, IRepository&lt;int&gt;&gt;]</c>).
+	///     non-generic type would match no closed service. Two unbound or two closed types are valid.
 	/// </summary>
 	public static readonly DiagnosticDescriptor OpenGenericNotUnbound = new(
 		"AWT127",
 		"Open generic registration is not an unbound generic",
-		"The open generic registration must use an unbound open generic type such as typeof(Repository<>); '{0}' is not an unbound generic type - register a closed or non-generic type with the generic attribute form instead",
+		"The open generic registration must use an unbound open generic type such as typeof(Repository<>); '{0}' is not an unbound generic type - use an unbound generic for both types, or a closed or non-generic type for both",
 		"Awaiten",
 		DiagnosticSeverity.Error,
 		isEnabledByDefault: true,
@@ -2026,15 +2025,16 @@ internal static class Diagnostics
 		helpLinkUri: HelpLink("AWT205"));
 
 	/// <summary>
-	///     A closed <c>typeof</c> registration (<c>[Singleton(typeof(Repository), typeof(IRepository))]</c>) names an
-	///     implementation that is not a reference type convertible to its service. The generic attribute form rejects
-	///     the same pair through its <c>where TImplementation : class, TService</c> constraint at compile time; the
-	///     <c>typeof</c> form has no such constraint, so the generator reports it instead of emitting a broken cast.
+	///     A closed <c>typeof</c> registration (<c>[Singleton(typeof(Repository), typeof(IRepository))]</c>), <c>[Decorate]</c>
+	///     or <c>[Composite]</c> names an implementation, decorator or composite that is not a reference type convertible to
+	///     its service. The generic attribute form rejects the same pair through its
+	///     <c>where TImplementation : class, TService</c> constraint at compile time; the <c>typeof</c> form has no such
+	///     constraint, so the generator reports it instead of emitting a broken cast.
 	/// </summary>
 	public static readonly DiagnosticDescriptor TypeofImplementationNotAssignable = new(
 		"AWT206",
 		"typeof registration's implementation does not implement its service",
-		"'{0}' cannot be registered as '{1}': the implementation of a typeof registration must be a class or interface assignable to its service",
+		"'{0}' cannot be registered as '{1}': the implementation, decorator or composite of a typeof registration must be a class or interface assignable to its service",
 		"Awaiten",
 		DiagnosticSeverity.Error,
 		isEnabledByDefault: true,

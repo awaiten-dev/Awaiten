@@ -2710,10 +2710,10 @@ public static partial class CoffeeShop;
 ### AWT127: Open generic registration is not an unbound generic \{#awt127\}
 
 :::danger[Error]
-A `typeof` registration pairs an unbound generic with a closed or non-generic type, or a `typeof` `[Decorate]` or `[Composite]` receives a type that is not an unbound generic.
+A `typeof` registration pairs an unbound generic with a closed or non-generic type.
 :::
 
-A lifetime attribute's `typeof` form accepts a closed pair, but when one of its two types is an unbound generic, both must be.
+The `typeof` forms of the lifetime attributes, `[Decorate]` and `[Composite]` accept a closed pair, but when one of the two types is an unbound generic, both must be.
 
 <ApplyFix id="AWT127">
 
@@ -2733,7 +2733,7 @@ public static partial class CoffeeShop;
 
 </ApplyFix>
 
-**Fix:** Pass unbound generics on both sides, `typeof(Repository<>), typeof(IRepository<>)`, or register the closed pair with the generic form: `[Transient<Repository<Order>, IRepository<Order>>]`.
+**Fix:** Pass unbound generics on both sides, `typeof(Repository<>), typeof(IRepository<>)`, or closed types on both sides, `typeof(Repository<Order>), typeof(IRepository<Order>)`.
 
 ### AWT128: Open generic type parameters are remapped \{#awt128\}
 
@@ -2791,10 +2791,10 @@ It is reported at the open registration whose closings keep growing.
 ### AWT206: `typeof` registration's implementation does not implement its service \{#awt206\}
 
 :::danger[Error]
-A closed `typeof` registration's implementation is not a class or interface assignable to its service.
+The implementation, decorator or composite of a closed `typeof` registration is not a class or interface assignable to its service.
 :::
 
-The generic form `[Singleton<RealTimeSystem, ITimeSystem>]` rejects such a pair through its type constraints; the `typeof` form has none, so Awaiten reports it.
+The generic form `[Singleton<RealTimeSystem, ITimeSystem>]` rejects such a pair through its type constraints; the `typeof` form has none, so Awaiten reports it. The `typeof` forms of `[Decorate]` and `[Composite]` are held to the same rule.
 
 <ApplyFix id="AWT206">
 

@@ -1305,7 +1305,7 @@ partial class AwaitenGenerator
 		{
 			if (attribute.AttributeClass is not { Name: "DecorateAttribute" or "CompositeAttribute", } attributeClass
 			    || attributeClass.ContainingNamespace?.ToDisplayString() != AttributeNamespace
-			    || ContributedPair(attribute, attributeClass) is not ({ } type, { } service))
+			    || ContributedPair(attribute, attributeClass, compilation) is not ({ } type, { } service))
 			{
 				continue;
 			}
@@ -1448,13 +1448,23 @@ partial class AwaitenGenerator
 	}
 
 	/// <summary>
-	///     The type and service of the closed, generic form of a <c>[Decorate]</c> or <c>[Composite]</c>, or
-	///     <see langword="null" /> types for the <c>typeof</c> form, which names an open generic.
+	///     The type and service of a closed <c>[Decorate]</c> or <c>[Composite]</c>, from the generic form or a closed
+	///     <c>typeof</c> pair, or <see langword="null" /> types for an open or malformed <c>typeof</c> pair.
 	/// </summary>
-	private static (INamedTypeSymbol? Type, INamedTypeSymbol? Service) ContributedPair(AttributeData attribute, INamedTypeSymbol attributeClass)
-		=> attributeClass is { IsGenericType: true, TypeArguments.Length: 2, }
-			? (attributeClass.TypeArguments[0] as INamedTypeSymbol, attributeClass.TypeArguments[1] as INamedTypeSymbol)
+	private static (INamedTypeSymbol? Type, INamedTypeSymbol? Service) ContributedPair(AttributeData attribute, INamedTypeSymbol attributeClass, Compilation compilation)
+	{
+		if (attributeClass is { IsGenericType: true, TypeArguments.Length: 2, })
+		{
+			return (attributeClass.TypeArguments[0] as INamedTypeSymbol, attributeClass.TypeArguments[1] as INamedTypeSymbol);
+		}
+
+		return TryReadTypeofPair(attribute, out INamedTypeSymbol type, out INamedTypeSymbol service)
+		       && !type.IsUnboundGenericType
+		       && !service.IsUnboundGenericType
+		       && IsAssignableRegistration(type, service, compilation)
+			? (type, service)
 			: (null, null);
+	}
 
 	/// <summary>
 	///     A deterministic name for the factory of a decorator or composite, derived from its type and the service it
@@ -1537,7 +1547,7 @@ partial class AwaitenGenerator
 		{
 			if (attribute.AttributeClass is { Name: "DecorateAttribute" or "CompositeAttribute", } attributeClass
 			    && attributeClass.ContainingNamespace?.ToDisplayString() == AttributeNamespace
-			    && ContributedPair(attribute, attributeClass) is ({ } type, { } service)
+			    && ContributedPair(attribute, attributeClass, compilation) is ({ } type, { } service)
 			    && ConstructibleEverywhere(type)
 			    && SelfCompilesRegistration(module, type, service, compilation))
 			{
@@ -2205,7 +2215,7 @@ partial class AwaitenGenerator
 		=> OpenContributions(module).Any(contribution => SelfCompilesRegistration(module, contribution.Definition, contribution.Service, compilation))
 		   || module.GetAttributes().Any(attribute => attribute.AttributeClass is { Name: "DecorateAttribute" or "CompositeAttribute", } attributeClass
 		                                              && attributeClass.ContainingNamespace?.ToDisplayString() == AttributeNamespace
-		                                              && ContributedPair(attribute, attributeClass) is ({ } type, { } service)
+		                                              && ContributedPair(attribute, attributeClass, compilation) is ({ } type, { } service)
 		                                              && SelfCompilesRegistration(module, type, service, compilation));
 
 	/// <summary>

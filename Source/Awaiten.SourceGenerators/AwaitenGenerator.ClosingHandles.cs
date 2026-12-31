@@ -139,7 +139,7 @@ partial class AwaitenGenerator
 				? $"an async initializer convention of the module initializes '{Display(implementation.ToDisplayString(FullyQualified))}', which the factory cannot run"
 			: module.GetAttributes().Any(attribute => attribute.AttributeClass is { Name: "DecorateAttribute" or "CompositeAttribute", } attributeClass
 			                                          && attributeClass.ContainingNamespace?.ToDisplayString() == AttributeNamespace
-			                                          && ContributedPair(attribute, attributeClass).Service is { } decorated
+			                                          && ContributedPair(attribute, attributeClass, compilation).Service is { } decorated
 			                                          && SymbolEqualityComparer.Default.Equals(decorated.OriginalDefinition, definition))
 				? $"the module decorates or composes '{display}', which the factory cannot apply"
 			: null;

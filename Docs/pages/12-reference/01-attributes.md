@@ -103,8 +103,8 @@ Wraps every resolution of a service in a decorator. The decorator takes the inne
 
 | Property | Type | Default | Meaning | See |
 |---|---|---|---|---|
-| `Decorator` | `Type` | constructor argument | `typeof` form only: the open generic decorator. | [Decorators](../05-registration/03-decorators.md#decorate-every-closing-of-an-open-generic) |
-| `Service` | `Type` | constructor argument | `typeof` form only: the open generic service whose closings it wraps. | [Decorators](../05-registration/03-decorators.md#decorate-every-closing-of-an-open-generic) |
+| `Decorator` | `Type` | constructor argument | `typeof` form only: the decorator, closed or an unbound generic. | [Decorators](../05-registration/03-decorators.md#decorate-every-closing-of-an-open-generic) |
+| `Service` | `Type` | constructor argument | `typeof` form only: the service it wraps, or an unbound generic whose closings it wraps. | [Decorators](../05-registration/03-decorators.md#decorate-every-closing-of-an-open-generic) |
 | `Order` | `int` | `0` | Position in the chain, ascending, outermost last. Ties keep declaration order, where the last declared is outermost. | [Chain several](../05-registration/03-decorators.md#chain-several) |
 | `Keys` | `object?[]?` | `null` | The keys whose registrations to decorate. A `null` entry selects the unkeyed registrations. Unset, only the unkeyed registrations are decorated. Cannot combine with `AllKeys`. | [Keyed registrations](../05-registration/03-decorators.md#keyed-registrations) |
 | `AllKeys` | `bool` | `false` | Decorates the unkeyed registrations and those under every key. Cannot combine with `Keys`. | [Keyed registrations](../05-registration/03-decorators.md#keyed-registrations) |
@@ -124,8 +124,8 @@ Exposes one implementation as the single service and hands it every other regist
 
 | Property | Type | Default | Meaning | See |
 |---|---|---|---|---|
-| `Composite` | `Type` | constructor argument | `typeof` form only: the open generic composite. | [Composites](../05-registration/04-composites.md#compose-every-closing-of-an-open-generic) |
-| `Service` | `Type` | constructor argument | `typeof` form only: the open generic service it fronts. | [Composites](../05-registration/04-composites.md#compose-every-closing-of-an-open-generic) |
+| `Composite` | `Type` | constructor argument | `typeof` form only: the composite, closed or an unbound generic. | [Composites](../05-registration/04-composites.md#compose-every-closing-of-an-open-generic) |
+| `Service` | `Type` | constructor argument | `typeof` form only: the service it fronts, or an unbound generic whose closings it fronts. | [Composites](../05-registration/04-composites.md#compose-every-closing-of-an-open-generic) |
 | `Lifetime` | [`Lifetime`](#lifetime) | `Transient` | The composite's own lifetime. Members keep theirs. | [Composites](../05-registration/04-composites.md#lifetime) |
 | `Key` | `object?` | `null` | The key whose registrations the composite fronts. Unset, it fronts the unkeyed registrations. | [Front a key](../05-registration/04-composites.md#front-a-key) |
 
