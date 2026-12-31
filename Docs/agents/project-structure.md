@@ -49,6 +49,6 @@ The test projects sit directly under `Tests/`. The assemblies they reference but
 ## Build settings
 
 - `Directory.Build.props` (root): strong naming with `strongname.snk` for every project; test, sample and benchmark projects turn signing off.
-- `Source/Directory.Build.props`: package metadata, target frameworks, warnings as errors (CS1591 and NU5104 stay warnings), `IsAotCompatible` on net8.0 and later, packing with symbols. The generator project overrides the target framework and does not pack itself.
+- `Source/Directory.Build.props`: package metadata, target frameworks, warnings as errors (CS1591 and NU5104 stay warnings), `IsAotCompatible` on net8.0 and later, packing with symbols. The generator project overrides the target framework and does not pack itself. The `PinAssemblyVersionToMajor` target pins the assembly version of the two runtime libraries, see [workflows.md](workflows.md#versions).
 - `Tests/Directory.Build.props`: TUnit (`TUnit.Engine`) as executables of the Microsoft.Testing.Platform, its TRX and code coverage extensions, and aweXpect for every test project; implicit usings off (each project has a `Usings.cs`).
 - `Pipeline/` has its own `Directory.Build.props` so the root settings do not leak into the build project.

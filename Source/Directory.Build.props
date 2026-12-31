@@ -70,4 +70,17 @@
 			  Link="Docs\README.md"/>
 	</ItemGroup>
 
+	<!--
+	    .NET Framework binds strong-named assemblies by exact version, so the runtime libraries keep one assembly version
+	    per major version; otherwise mixing Awaiten versions there needs binding redirects. The generator keeps the full
+	    version, because a compiler or IDE process can hold several versions of it at once. This is a target because the
+	    pipeline passes `AssemblyVersion` on the command line, which overrides a property set outside of a target, and
+	    because the SDK first has to derive `FileVersion` from the full version.
+	-->
+	<Target Name="PinAssemblyVersionToMajor" AfterTargets="GetAssemblyVersion" Condition="'$(MSBuildProjectName)' != 'Awaiten.SourceGenerators'">
+		<PropertyGroup>
+			<AssemblyVersion>$([System.Version]::Parse('$(AssemblyVersion)').Major).0.0.0</AssemblyVersion>
+		</PropertyGroup>
+	</Target>
+
 </Project>
