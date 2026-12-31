@@ -1065,7 +1065,7 @@ public sealed partial class AwaitenGenerator : IIncrementalGenerator
 		// implementation share one instance. Conflicting lifetimes are AWT107; a duplicate key is AWT117.
 		SettleHandleDirectives(raw, containerSymbol, diagnostics);
 		ReportProducersBesideSharedHandles(raw, containerSymbol, diagnostics);
-		AssignMemberIdentities(raw, containerSymbol, compilation);
+		AssignMemberIdentities(raw, containerSymbol, inheritance, compilation);
 		List<CrossModuleDuplicate> duplicates = new();
 		(List<ImplInfo> implOrder, Dictionary<ServiceKey, string> serviceToImpl, Dictionary<ServiceKey, List<string>> serviceMembers, List<ServiceKey> serviceMemberOrder, List<(string ServiceType, INamedTypeSymbol Symbol)> varianceCandidates, Dictionary<string, List<KeyedMember>> keyedMembers, List<string> keyedMemberOrder) =
 			CoalesceByImplementation(raw, containerSymbol, compilation, duplicates, checkedHandles, diagnostics);
