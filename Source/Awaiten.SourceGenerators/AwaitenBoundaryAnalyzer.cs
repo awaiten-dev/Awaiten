@@ -30,8 +30,8 @@ namespace Awaiten.SourceGenerators;
 ///     silent for a single-project app that mixes the root and its domain in one assembly (the cross-assembly
 ///     boundary is better enforced by an architecture test). AWT135 fires in every assembly, because a service
 ///     that reaches for the resolver is the same anti-pattern whether it lives beside the root or in a library.
-///     The typed fast-path <c>IAwaitenResolver&lt;T&gt;</c> does not extend <c>IAwaitenResolver</c> and is a
-///     single-service seam (closer to <c>Func&lt;T&gt;</c>), so it is intentionally not reported.
+///     The typed fast-path <c>IAwaitenResolver&lt;T&gt;</c> does not extend <c>IAwaitenResolver</c> and is
+///     infrastructure for generated code, so it is intentionally not reported.
 /// </remarks>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class AwaitenBoundaryAnalyzer : DiagnosticAnalyzer

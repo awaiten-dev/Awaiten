@@ -695,7 +695,7 @@ internal static class Diagnostics
 	///     container at run time is the Service Locator anti-pattern: it hides a type's
 	///     real dependencies and defeats the compile-time graph check. Inject the dependency the type actually
 	///     needs instead; only the composition root should hold the resolver. The typed fast-path
-	///     <c>IAwaitenResolver&lt;T&gt;</c> is a single-service seam (closer to <c>Func&lt;T&gt;</c>) and is not
+	///     <c>IAwaitenResolver&lt;T&gt;</c> is infrastructure for generated code and is not
 	///     reported. Reported by <see cref="AwaitenBoundaryAnalyzer" />, at a type of any assembly; a deliberate seam,
 	///     such as the MS.DI bridge adapter, can be suppressed in source.
 	/// </summary>

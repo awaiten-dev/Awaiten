@@ -160,11 +160,6 @@ namespace Awaiten
         System.Threading.Tasks.Task<object> ResolveAsync(System.Type serviceType, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
         System.Threading.Tasks.Task<object> ResolveAsync(System.Type serviceType, object? key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken));
     }
-    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-    public interface IAwaitenAsyncResolver<T>
-    {
-        System.Threading.Tasks.Task<T> ResolveAsync(System.Threading.CancellationToken cancellationToken);
-    }
     public interface IAwaitenExternalResolverHost
     {
         Awaiten.IExternalResolver? ExternalResolver { get; }
@@ -176,11 +171,6 @@ namespace Awaiten
         object Resolve(System.Type serviceType, object? key);
         bool TryResolve(System.Type serviceType, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out object? instance);
         bool TryResolve(System.Type serviceType, object? key, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out object? instance);
-    }
-    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-    public interface IAwaitenResolver<T>
-    {
-        T Resolve();
     }
     public interface IAwaitenRoot : Awaiten.IAwaitenAsyncResolver, Awaiten.IAwaitenExternalResolverHost, Awaiten.IAwaitenResolver, Awaiten.IAwaitenScope, System.IAsyncDisposable, System.IDisposable
     {
@@ -515,6 +505,16 @@ namespace Awaiten.Internals
         public string? OnActivated { get; set; }
         public string? OnRelease { get; set; }
         public bool SkipUnconstructable { get; set; }
+    }
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public interface IAwaitenAsyncResolver<T>
+    {
+        System.Threading.Tasks.Task<T> ResolveAsync(System.Threading.CancellationToken cancellationToken);
+    }
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public interface IAwaitenResolver<T>
+    {
+        T Resolve();
     }
 }
 

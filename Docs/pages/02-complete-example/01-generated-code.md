@@ -9,7 +9,7 @@ pagination_next: design-principles
 
 Awaiten does its work at build time. For every `[Container]` the source generator writes a plain C# file that wires the graph, and the compiler builds it with the rest of your project. Nothing is discovered or emitted at run time.
 
-This page walks through that file for the coffee shop of the [complete example](./index.md), so you can see what runs when the shop serves an order. The excerpts come from the real generated file, simplified: the `global::` prefixes, the disposed checks and the guards against re-entrant builds are left out, and `// …` marks elided code.
+This page walks through that file for the coffee shop of the [complete example](./index.md), so you can see what runs when the shop serves an order. The excerpts come from the real generated file, simplified: the namespace prefixes, the disposed checks and the guards against re-entrant builds are left out, and `// …` marks elided code.
 
 :::note[Not a contract]
 The generated `Root` and `Scope` types, the public constructors of `Root` and the members of the interfaces they implement are the public surface you program against (see the [runtime API](../12-reference/02-runtime-api.md)). Everything else, such as the names of resolver methods, fields and the dispatch table, is an implementation detail that changes between versions. Do not call or reflect over it.
@@ -48,7 +48,7 @@ static partial class CoffeeShop
 - `Root` is what `await using CoffeeShop.Root shop = new();` creates. It is the outermost [scope](../04-core-concepts/02-scopes.md), and it holds the singletons: the `EspressoMachine`, the `Grinder`, the milks, the syrups and the terminal.
 - `Scope` is what `shop.CreateScope()` returns for each order. It holds that order's `Order`, `Tab` and `Barista`, and it reaches the singletons through the root.
 - The `Root(IExternalResolver?)` constructor takes the resolver for [imported services](../07-hosting/02-external-services.mdx#providing-the-external-resolver). The coffee shop imports none.
-- The scope implements `IAwaitenResolver<T>` for each unkeyed service without runtime arguments that it resolves synchronously and `IAwaitenAsyncResolver<T>` for every unkeyed service without runtime arguments, async or not, so `Resolve<T>()` and `ResolveAsync<T>()` take a typed path without a lookup.
+- The scope implements the [infrastructure interfaces](../12-reference/02-runtime-api.md#infrastructure-for-generated-code) `IAwaitenResolver<T>` for each unkeyed service without runtime arguments that it resolves synchronously and `IAwaitenAsyncResolver<T>` for every unkeyed service without runtime arguments, async or not, so `Resolve<T>()` and `ResolveAsync<T>()` take a typed path without a lookup.
 
 ## One resolver per registration
 

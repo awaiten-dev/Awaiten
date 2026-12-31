@@ -954,8 +954,8 @@ public class ModuleHiddenServiceTests
 			await That(result.Diagnostics).IsEmpty();
 			await That(source).Contains($"global::Lib.CoffeeModule.Internals.{HiddenFactory("global::Lib.BeanStore")}()")
 				.Because("the container builds the internal service through the module's handle factory");
-			await That(source).Contains("global::Awaiten.IAwaitenResolver<global::Lib.IGrinder>");
-			await That(source).DoesNotContain($"global::Awaiten.IAwaitenResolver<{handle}>")
+			await That(source).Contains("global::Awaiten.Internals.IAwaitenResolver<global::Lib.IGrinder>");
+			await That(source).DoesNotContain($"global::Awaiten.Internals.IAwaitenResolver<{handle}>")
 				.And.DoesNotContain($"typeof({handle})")
 				.And.DoesNotContain($"<{handle}>>")
 				.Because("a handle is never offered for resolution, advertised as a registration or dispatched by type");
@@ -1156,7 +1156,7 @@ public class ModuleHiddenServiceTests
 			await That(source).Contains($"global::Lib.CoffeeModule.Internals.{logging}(")
 				.And.Contains($"global::Lib.CoffeeModule.Internals.{caching}(")
 				.Because("the container decorates the handle through the module's decorator factories");
-			await That(source).DoesNotContain($"global::Awaiten.IAwaitenResolver<{handle}>")
+			await That(source).DoesNotContain($"global::Awaiten.Internals.IAwaitenResolver<{handle}>")
 				.Because("a decorated handle stays a dependency only");
 		}
 
@@ -1300,9 +1300,9 @@ public class ModuleHiddenServiceTests
 			string sameSource = same.Sources["Awaiten.Lib.SameContainer.g.cs"];
 			string crossSource = cross.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-			await That(sameSource).DoesNotContain("global::Awaiten.IAwaitenResolver<global::Lib.IPublic>")
+			await That(sameSource).DoesNotContain("global::Awaiten.Internals.IAwaitenResolver<global::Lib.IPublic>")
 				.And.Contains("(\"Lib.IPublic\") },").And.Contains("\"Awaiten: '\" + __0 + \"' is withheld from by-type resolution on the container root");
-			await That(crossSource).DoesNotContain("global::Awaiten.IAwaitenResolver<global::Lib.IPublic>")
+			await That(crossSource).DoesNotContain("global::Awaiten.Internals.IAwaitenResolver<global::Lib.IPublic>")
 				.And.Contains("'Lib.IPublic' is withheld from by-type resolution on the container root")
 				.Because("the alias builds a transient disposable through the handle, which accumulates on the root as the implementation does in the module's own assembly");
 		}

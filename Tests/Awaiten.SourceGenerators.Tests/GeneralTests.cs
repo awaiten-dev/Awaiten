@@ -640,7 +640,7 @@ public class GeneralTests
 			.Because("the bare parameterized service type is not dispatchable");
 		await That(source).Contains("if (serviceType == typeof(global::MyCode.Robot))")
 			.Because("only the miss of a by-type resolve compares the request with it, to name its factory");
-		await That(source).DoesNotContain("global::Awaiten.IAwaitenResolver<global::MyCode.Robot>")
+		await That(source).DoesNotContain("global::Awaiten.Internals.IAwaitenResolver<global::MyCode.Robot>")
 			.Because("a parameterized service has no typed resolution fast path");
 	}
 

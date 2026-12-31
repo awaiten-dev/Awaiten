@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Awaiten.Internals;
 using Awaiten.Tests.Support;
 
 namespace Awaiten.Tests;

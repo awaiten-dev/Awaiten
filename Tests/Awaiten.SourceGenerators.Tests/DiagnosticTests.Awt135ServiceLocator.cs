@@ -126,6 +126,7 @@ public partial class DiagnosticTests
 		{
 			string[] diagnostics = await Analyzer.Run<AwaitenBoundaryAnalyzer>("""
 			                                       using Awaiten;
+			                                       using Awaiten.Internals;
 
 			                                       namespace MyCode;
 
@@ -138,7 +139,7 @@ public partial class DiagnosticTests
 			                                       """);
 
 			await That(diagnostics.Any(d => d.Contains("AWT135"))).IsFalse()
-				.Because("IAwaitenResolver<T> is a single-service seam (closer to Func<T>), not a service locator");
+				.Because("IAwaitenResolver<T> is infrastructure for generated code, not a resolver seam");
 		}
 
 		[Test]

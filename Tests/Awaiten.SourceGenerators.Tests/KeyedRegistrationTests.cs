@@ -76,7 +76,7 @@ public class KeyedRegistrationTests
 
 		await That(source).DoesNotContain("new __Bucket(typeof(global::MyCode.IClock)")
 			.Because("a keyed service is never placed in the unkeyed by-type dispatch table");
-		await That(source).DoesNotContain("global::Awaiten.IAwaitenResolver<global::MyCode.IClock>")
+		await That(source).DoesNotContain("global::Awaiten.Internals.IAwaitenResolver<global::MyCode.IClock>")
 			.Because("a keyed service gets no typed resolution fast path");
 	}
 
@@ -175,7 +175,7 @@ public class KeyedRegistrationTests
 
 		await That(source).Contains("typeof(global::MyCode.IClock)")
 			.Because("the unkeyed registration is still resolvable by its service type");
-		await That(source).Contains("global::Awaiten.IAwaitenResolver<global::MyCode.IClock>")
+		await That(source).Contains("global::Awaiten.Internals.IAwaitenResolver<global::MyCode.IClock>")
 			.Because("the unkeyed registration keeps its typed resolution fast path");
 	}
 }
