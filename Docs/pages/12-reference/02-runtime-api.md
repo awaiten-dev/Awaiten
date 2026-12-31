@@ -119,6 +119,15 @@ A disposal handle over a service built in a throwaway scope of its own. Resolve 
 | `void Dispose()` | Disposes the handle's scope and with it everything built for the service. Shared singletons live on. Disposing twice, or disposing a `default` handle, does nothing. |
 | `ValueTask DisposeAsync()` | The asynchronous form. Required when the service or anything built for it is only `IAsyncDisposable` or has an asynchronous `OnRelease` hook; a synchronous `Dispose` of such a handle throws. |
 
+### `Owned`
+
+Creates handles without a container, for a test double. See [Test a consumer](../04-core-concepts/06-owned.md#test-a-consumer).
+
+| Member | What it does |
+|---|---|
+| `static Owned<T> Create<T>(T value)` | A handle over `value` whose disposal does nothing. |
+| `static Owned<T> Create<T>(T value, Action onDispose)` | A handle over `value` that runs `onDispose` once, on the first `Dispose` or `DisposeAsync` of the handle or a copy of it. It does not dispose `value` itself. A `null` callback throws `ArgumentNullException`. |
+
 ## External resolution
 
 These types connect a container to the services the host provides with `[ImportService]` or `[ImportUnregisteredServices]`. See [External services](../07-hosting/02-external-services.mdx).
