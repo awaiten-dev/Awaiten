@@ -74,6 +74,17 @@ Always run in Release and compare before and after on the same machine.
 | `DocsData` | Writes the benchmark snapshot and the changelog that the docs site renders to `Docs/site/src/data`. |
 | `AotTests` | See Native AOT. |
 
+### Versions
+
+`Compile` passes the version GitVersion computes from the tags to the whole solution as `Version`, `AssemblyVersion`, `FileVersion` and `InformationalVersion`. The target `PinAssemblyVersionToMajor` in `Source/Directory.Build.props` then reduces the assembly version of the runtime libraries, in the pipeline and in a plain `dotnet build`:
+
+| Assembly | Assembly version of release 1.2.3 |
+|---|---|
+| `Awaiten`, `Awaiten.Extensions.DependencyInjection` | `1.0.0.0`, the same for all of 1.x, because .NET Framework binds strong-named assemblies by exact version and would otherwise need binding redirects. |
+| `Awaiten.SourceGenerators` | `1.2.3.0`, different in every release, because a compiler or IDE process can hold several versions of the generator at once. |
+
+The file, informational and package versions stay exact, so read one of those to tell which release an assembly comes from. Before the 1.0 tag the major version is 0 and the pinned assembly version is `0.0.0.0`.
+
 ## CI workflows (`.github/workflows`)
 
 - `ci.yml` (pull requests to `main`): unit tests via `CodeCoverage` on Ubuntu and Windows and via `UnitTests` on macOS (without coverage, because the coverage profiler has crashed the test host there), `ApiChecks` and `DocsTests`, the three benchmark classes, `AotTests` (Windows), the [compiler floor](#compiler-floor) check, a build of the docs site in `Docs/site`, SonarCloud (not for Dependabot or forks) and published test results.
