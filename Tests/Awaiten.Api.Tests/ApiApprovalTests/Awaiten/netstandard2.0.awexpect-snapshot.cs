@@ -32,11 +32,7 @@ namespace Awaiten
     public readonly struct AwaitenRegistration : System.IEquatable<Awaiten.AwaitenRegistration>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-        public AwaitenRegistration(System.Type serviceType, Awaiten.Lifetime lifetime, System.Type asyncTaskType, System.Func<System.Threading.Tasks.Task<object>, object> asyncTaskConverter, object? key = null) { }
-        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-        public AwaitenRegistration(System.Type serviceType, Awaiten.Lifetime lifetime, bool externallyOwned = false, object? key = null) { }
-        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-        public AwaitenRegistration(System.Type serviceType, Awaiten.Lifetime lifetime, bool externallyOwned, object? key, bool disposalSuppressed) { }
+        public AwaitenRegistration(System.Type serviceType, Awaiten.Lifetime lifetime, object? key, Awaiten.Internals.AwaitenRegistrationFlags flags, System.Type? asyncTaskType, System.Func<System.Threading.Tasks.Task<object>, object>? asyncTaskConverter) { }
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         public System.Func<System.Threading.Tasks.Task<object>, object>? AsyncTaskConverter { get; }
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -454,6 +450,14 @@ namespace Awaiten.Internals
     public static class AwaitenOwnedProjection
     {
         public static Awaiten.Owned<TResult> Map<T, TResult>(Awaiten.Owned<T> owned, System.Func<T, TResult> map) { }
+    }
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    [System.Flags]
+    public enum AwaitenRegistrationFlags
+    {
+        None = 0,
+        ExternallyOwned = 1,
+        DisposalSuppressed = 2,
     }
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
     public static class AwaitenTaskProjection

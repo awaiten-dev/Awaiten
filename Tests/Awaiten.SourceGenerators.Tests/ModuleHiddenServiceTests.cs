@@ -249,7 +249,7 @@ public class ModuleHiddenServiceTests
 			.Because("the container builds the internal services and the closing over an internal type through their handles");
 		await That(dispatched).Contains("*__AddService<global::Lib.IBrewer>(*").AsWildcard()
 			.Because("the shapes over the public service are dispatched");
-		await That(dispatched).None().Satisfy(line => line.Contains(".Internals."))
+		await That(dispatched).None().Satisfy(line => line.Replace("global::Awaiten.Internals.AwaitenRegistrationFlags.", "").Contains(".Internals."))
 			.Because("no service, relationship or collection over a handle may become a public by-type resolve");
 	}
 

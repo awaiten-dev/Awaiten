@@ -336,39 +336,30 @@ internal static partial class Sources
 	}
 
 	/// <summary>
-	///     Emits one <c>AwaitenRegistration</c> initializer: the service type and lifetime, then the async <c>Task&lt;T&gt;</c>
-	///     projection (for an async-tainted registration) or the <c>externallyOwned</c> flag, and finally the
-	///     user-declared <c>Key</c> for a keyed registration.
+	///     Emits one <c>AwaitenRegistration</c> initializer: the service type and lifetime, the user-declared <c>Key</c>
+	///     (or <c>null</c>), the flags, and the async <c>Task&lt;T&gt;</c> projection of an async-tainted registration
+	///     (or two <c>null</c>s).
 	/// </summary>
 	private static void EmitRegistrationEntry(StringBuilder builder, int depth, ServiceKey service, InstanceModel instance, bool requiresAsync, bool externallyOwned, bool disposalSuppressed)
 	{
 		Indent(builder, depth).Append("new global::Awaiten.AwaitenRegistration(typeof(").Append(service.Service)
-			.Append("), ").Append(PublicLifetimeOf(instance.Lifetime));
+			.Append("), ").Append(PublicLifetimeOf(instance.Lifetime))
+			.Append(", ").Append(service.Key is null ? "null" : AwaitenGenerator.KeyLiteral(service.Key))
+			.Append(", global::Awaiten.Internals.AwaitenRegistrationFlags.");
 		if (requiresAsync)
 		{
-			// The async ctor carries the closed generics the bridge projects with, so it never
-			// constructs Task<TService> or the Task<object>->Task<T> converter reflectively.
-			builder.Append(", typeof(global::System.Threading.Tasks.Task<").Append(service.Service).Append(">), ")
+			// The closed generics the bridge projects with, so it never constructs Task<TService> or the
+			// Task<object>->Task<T> converter reflectively.
+			builder.Append("None, typeof(global::System.Threading.Tasks.Task<").Append(service.Service).Append(">), ")
 				.Append("global::Awaiten.Internals.AwaitenTaskProjection.AsTask<").Append(service.Service).Append('>');
 		}
 		else if (disposalSuppressed)
 		{
-			// The full ctor has no defaults, so an unkeyed registration spells out its null key.
-			builder.Append(", externallyOwned: false, disposalSuppressed: true");
-			if (service.Key is null)
-			{
-				builder.Append(", key: null");
-			}
+			builder.Append("DisposalSuppressed, null, null");
 		}
-		else if (externallyOwned)
+		else
 		{
-			builder.Append(", externallyOwned: true");
-		}
-
-		// A user-keyed registration advertises its Key as the last (named) argument on whichever ctor.
-		if (service.Key is not null)
-		{
-			builder.Append(", key: ").Append(AwaitenGenerator.KeyLiteral(service.Key));
+			builder.Append(externallyOwned ? "ExternallyOwned, null, null" : "None, null, null");
 		}
 
 		builder.AppendLine("),");

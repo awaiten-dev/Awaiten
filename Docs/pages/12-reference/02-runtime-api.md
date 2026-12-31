@@ -146,7 +146,7 @@ Every generated root and scope implements `IAwaitenExternalResolverHost` explici
 | `bool ExternallyOwned` | Whether it is a pre-built `Instance` the container exposes but does not own. |
 | `bool DisposalSuppressed` | Whether the container builds a possibly disposable instance with `SuppressDisposal = true` and never disposes it. |
 
-Its constructors and the `AsyncTaskType` and `AsyncTaskConverter` properties serve generated code and the bridge.
+Its constructor serves generated code, and the `AsyncTaskType` and `AsyncTaskConverter` properties serve the bridge.
 
 ## Infrastructure for generated code
 
