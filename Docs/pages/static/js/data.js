@@ -2478,6 +2478,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 31 19:44:14 2026 \u002B0000",
         "message": "chore: Bump SharpCompress from 0.50.12 to 0.51.0 (#527)"
+      },
+      {
+        "sha": "31bfc020a00bd6f8ae7fddf8e8cc6ea297172837",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 22:46:59 2026 \u002B0100",
+        "message": "docs: state that the interfaces generated code implements are frozen (#516)"
       }
     ],
     "labels": [
@@ -2893,7 +2899,8 @@ window.BENCHMARK_DATA = {
       "5568df6e",
       "b372579f",
       "e64568d0",
-      "11e80a14"
+      "11e80a14",
+      "31bfc020"
     ],
     "datasets": [
       {
@@ -3312,7 +3319,8 @@ window.BENCHMARK_DATA = {
           5.485586741795907,
           2.930299230984279,
           5.3784521254045625,
-          5.3662874187741965
+          5.3662874187741965,
+          6.4247154125145505
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3324,6 +3332,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4163,7 +4172,8 @@ window.BENCHMARK_DATA = {
           5.5083137931568285,
           4.194338255127271,
           5.05195592045784,
-          5.409971427917481
+          5.409971427917481,
+          7.334814748593739
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4175,6 +4185,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -5014,7 +5025,8 @@ window.BENCHMARK_DATA = {
           31.37100281034197,
           22.375540043299015,
           28.842330841223397,
-          28.57512710775648
+          28.57512710775648,
+          67.81857238610586
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5397,6 +5409,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5861,7 +5874,8 @@ window.BENCHMARK_DATA = {
           7.106461751461029,
           5.0793674026544275,
           7.8440844754378,
-          8.748938751220702
+          8.748938751220702,
+          9.820648225454184
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5873,6 +5887,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6704,7 +6719,8 @@ window.BENCHMARK_DATA = {
           10.03805375312056,
           6.434086111187935,
           9.02458950181802,
-          9.334582135081291
+          9.334582135081291,
+          10.633804629955973
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6716,6 +6732,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9616,6 +9633,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 31 19:44:14 2026 \u002B0000",
         "message": "chore: Bump SharpCompress from 0.50.12 to 0.51.0 (#527)"
+      },
+      {
+        "sha": "31bfc020a00bd6f8ae7fddf8e8cc6ea297172837",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 22:46:59 2026 \u002B0100",
+        "message": "docs: state that the interfaces generated code implements are frozen (#516)"
       }
     ],
     "labels": [
@@ -10031,7 +10054,8 @@ window.BENCHMARK_DATA = {
       "5568df6e",
       "b372579f",
       "e64568d0",
-      "11e80a14"
+      "11e80a14",
+      "31bfc020"
     ],
     "datasets": [
       {
@@ -10450,7 +10474,8 @@ window.BENCHMARK_DATA = {
           5.494525496776287,
           3.468545127411683,
           5.700291687888758,
-          5.4522540211677555
+          5.4522540211677555,
+          7.154055767825672
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10462,6 +10487,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11301,7 +11327,8 @@ window.BENCHMARK_DATA = {
           5.493030932087165,
           3.8848934079209965,
           5.191149840752284,
-          5.5356310073818475
+          5.5356310073818475,
+          7.2482282141080265
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11313,6 +11340,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -12152,7 +12180,8 @@ window.BENCHMARK_DATA = {
           31.170350427428883,
           22.905155871923153,
           29.062176096439362,
-          28.133788863817852
+          28.133788863817852,
+          66.9724240728787
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12535,6 +12564,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -12999,7 +13029,8 @@ window.BENCHMARK_DATA = {
           7.421161092321078,
           5.193141530667033,
           7.744936563074589,
-          8.734158766269683
+          8.734158766269683,
+          9.771169807513555
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -13011,6 +13042,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -13842,7 +13874,8 @@ window.BENCHMARK_DATA = {
           9.971255335670252,
           6.274574407509395,
           9.039083830439127,
-          9.3996073504289
+          9.3996073504289,
+          14.356848575174809
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -13854,6 +13887,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -16754,6 +16788,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 31 19:44:14 2026 \u002B0000",
         "message": "chore: Bump SharpCompress from 0.50.12 to 0.51.0 (#527)"
+      },
+      {
+        "sha": "31bfc020a00bd6f8ae7fddf8e8cc6ea297172837",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 22:46:59 2026 \u002B0100",
+        "message": "docs: state that the interfaces generated code implements are frozen (#516)"
       }
     ],
     "labels": [
@@ -17169,7 +17209,8 @@ window.BENCHMARK_DATA = {
       "5568df6e",
       "b372579f",
       "e64568d0",
-      "11e80a14"
+      "11e80a14",
+      "31bfc020"
     ],
     "datasets": [
       {
@@ -17588,7 +17629,8 @@ window.BENCHMARK_DATA = {
           24.753616243600845,
           16.674515694379807,
           12.110135866204898,
-          20.330958453814187
+          20.330958453814187,
+          15.110029835786138
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17860,6 +17902,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -18439,7 +18482,8 @@ window.BENCHMARK_DATA = {
           1590.6316145488195,
           1130.129479272025,
           846.321209081014,
-          1566.1951049804688
+          1566.1951049804688,
+          1434.9401347296578
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18451,6 +18495,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -19290,7 +19335,8 @@ window.BENCHMARK_DATA = {
           18687.243828909737,
           15951.582206217448,
           17544.331624348957,
-          22232.644588216146
+          22232.644588216146,
+          25513.78917518029
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19714,7 +19760,8 @@ window.BENCHMARK_DATA = {
           27908,
           27908,
           27913,
-          27909
+          27909,
+          27913
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20137,7 +20184,8 @@ window.BENCHMARK_DATA = {
           635.8732946259635,
           540.5638959248861,
           463.3323365960802,
-          888.8458657945905
+          888.8458657945905,
+          548.2330470085144
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -20540,6 +20588,7 @@ window.BENCHMARK_DATA = {
           1520,
           1464,
           1520,
+          1464,
           1464,
           1464,
           1464,
@@ -20980,7 +21029,8 @@ window.BENCHMARK_DATA = {
           10711.665743001302,
           8189.400549316406,
           7060.632801818848,
-          12586.74779256185
+          12586.74779256185,
+          9869.561846923829
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -21396,6 +21446,7 @@ window.BENCHMARK_DATA = {
           24760,
           24761,
           24761,
+          24760,
           24760,
           24760,
           24760,
@@ -23892,6 +23943,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 31 19:44:14 2026 \u002B0000",
         "message": "chore: Bump SharpCompress from 0.50.12 to 0.51.0 (#527)"
+      },
+      {
+        "sha": "31bfc020a00bd6f8ae7fddf8e8cc6ea297172837",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 22:46:59 2026 \u002B0100",
+        "message": "docs: state that the interfaces generated code implements are frozen (#516)"
       }
     ],
     "labels": [
@@ -24307,7 +24364,8 @@ window.BENCHMARK_DATA = {
       "5568df6e",
       "b372579f",
       "e64568d0",
-      "11e80a14"
+      "11e80a14",
+      "31bfc020"
     ],
     "datasets": [
       {
@@ -24726,7 +24784,8 @@ window.BENCHMARK_DATA = {
           325.6505198160807,
           191.76280790964762,
           90.4915771824973,
-          226.59301835695902
+          226.59301835695902,
+          112.2845257282257
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -24998,6 +25057,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -25577,7 +25637,8 @@ window.BENCHMARK_DATA = {
           13971.982829793295,
           9732.792546081542,
           7836.45442199707,
-          14146.849224853515
+          14146.849224853515,
+          11525.21839250837
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -25589,6 +25650,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -26428,7 +26490,8 @@ window.BENCHMARK_DATA = {
           444376.19461495534,
           369836.4766927083,
           425641.27975027903,
-          564491.3591657366
+          564491.3591657366,
+          633304.6072126116
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -26852,7 +26915,8 @@ window.BENCHMARK_DATA = {
           677514,
           675405,
           678041,
-          678468
+          678468,
+          680114
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27275,7 +27339,8 @@ window.BENCHMARK_DATA = {
           40265.26818378155,
           33542.23260263296,
           27453.74884737455,
-          50039.918736049105
+          50039.918736049105,
+          39022.08661760603
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -27695,7 +27760,8 @@ window.BENCHMARK_DATA = {
           73972,
           74727,
           72964,
-          73056
+          73056,
+          74982
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -28118,7 +28184,8 @@ window.BENCHMARK_DATA = {
           290695.64993489586,
           235223.76000976562,
           203960.8921061198,
-          374654.1568847656
+          374654.1568847656,
+          301146.7576822917
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -28538,7 +28605,8 @@ window.BENCHMARK_DATA = {
           571199,
           571182,
           573057,
-          572347
+          572347,
+          573043
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -31006,6 +31074,12 @@ window.BENCHMARK_DATA = {
         "author": "dependabot[bot]",
         "date": "Thu Dec 31 19:44:14 2026 \u002B0000",
         "message": "chore: Bump SharpCompress from 0.50.12 to 0.51.0 (#527)"
+      },
+      {
+        "sha": "31bfc020a00bd6f8ae7fddf8e8cc6ea297172837",
+        "author": "Valentin Breu\u00DF",
+        "date": "Thu Dec 31 22:46:59 2026 \u002B0100",
+        "message": "docs: state that the interfaces generated code implements are frozen (#516)"
       }
     ],
     "labels": [
@@ -31417,7 +31491,8 @@ window.BENCHMARK_DATA = {
       "5568df6e",
       "b372579f",
       "e64568d0",
-      "11e80a14"
+      "11e80a14",
+      "31bfc020"
     ],
     "datasets": [
       {
@@ -31832,7 +31907,8 @@ window.BENCHMARK_DATA = {
           255.0376042207082,
           162.78316871936505,
           256.3322342359103,
-          299.84250716062695
+          299.84250716062695,
+          217.27192544937134
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -31867,6 +31943,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -32675,7 +32752,8 @@ window.BENCHMARK_DATA = {
           600.9688422520956,
           393.49350987947906,
           615.8737370417668,
-          647.7265303685115
+          647.7265303685115,
+          480.48806692759194
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -32687,6 +32765,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -33518,7 +33597,8 @@ window.BENCHMARK_DATA = {
           3158.4020377567836,
           2267.8303972880044,
           4492.755957539876,
-          3533.649852459247
+          3533.649852459247,
+          3543.5761702401296
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -33897,6 +33977,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -34361,7 +34442,8 @@ window.BENCHMARK_DATA = {
           391.81065562793185,
           239.76184453964234,
           409.3562187414903,
-          446.9178197224935
+          446.9178197224935,
+          369.7281588872274
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -34734,6 +34816,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -35204,7 +35287,8 @@ window.BENCHMARK_DATA = {
           600.244220606486,
           377.8279518763224,
           701.1282204900469,
-          703.6297847202846
+          703.6297847202846,
+          549.1559787114461
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -35216,6 +35300,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
