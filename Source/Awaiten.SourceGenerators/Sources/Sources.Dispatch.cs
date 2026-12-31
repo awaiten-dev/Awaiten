@@ -85,7 +85,7 @@ internal static partial class Sources
 	}
 
 	/// <summary>
-	///     Appends <c>, global::Awaiten.IAwaitenResolver&lt;S&gt;</c> and <c>, global::Awaiten.IAwaitenAsyncResolver&lt;S&gt;</c>
+	///     Appends <c>, global::Awaiten.Internals.IAwaitenResolver&lt;S&gt;</c> and <c>, global::Awaiten.Internals.IAwaitenAsyncResolver&lt;S&gt;</c>
 	///     for each registered service type to a just-written base list, so the scope (and its root) exposes a typed
 	///     resolution fast path.
 	/// </summary>
@@ -93,12 +93,12 @@ internal static partial class Sources
 	{
 		foreach ((string service, int _) in UniqueServices(instances, strict, syncAfterInit))
 		{
-			builder.Append(", global::Awaiten.IAwaitenResolver<").Append(service).Append('>');
+			builder.Append(", global::Awaiten.Internals.IAwaitenResolver<").Append(service).Append('>');
 		}
 
 		foreach ((string service, int _) in TypedAsyncServices(instances, strict))
 		{
-			builder.Append(", global::Awaiten.IAwaitenAsyncResolver<").Append(service).Append('>');
+			builder.Append(", global::Awaiten.Internals.IAwaitenAsyncResolver<").Append(service).Append('>');
 		}
 	}
 
@@ -175,7 +175,7 @@ internal static partial class Sources
 			}
 
 			Separate(builder);
-			Indent(builder, depth).Append(task).Append('<').Append(service).Append("> global::Awaiten.IAwaitenAsyncResolver<")
+			Indent(builder, depth).Append(task).Append('<').Append(service).Append("> global::Awaiten.Internals.IAwaitenAsyncResolver<")
 				.Append(service).AppendLine(">.ResolveAsync(global::System.Threading.CancellationToken cancellationToken)");
 			Indent(builder, depth).AppendLine("{");
 			// Guard synchronously, like the Type-based ResolveAsync, before an async resolver could fault its task.
@@ -258,7 +258,7 @@ internal static partial class Sources
 				// A singleton's static resolver guards the root, not this scope, so guard `this` here (a block
 				// body, unlike the self-guarding scoped/transient impl below) so resolving from a disposed scope
 				// throws. The generic Resolve<T> fast path takes this route, bypassing the Type-based TryResolve guard.
-				Indent(builder, depth).Append(service).Append(" global::Awaiten.IAwaitenResolver<")
+				Indent(builder, depth).Append(service).Append(" global::Awaiten.Internals.IAwaitenResolver<")
 					.Append(service).AppendLine(">.Resolve()");
 				Indent(builder, depth).AppendLine("{");
 				EmitDisposedGuard(builder, depth + 1);
@@ -267,7 +267,7 @@ internal static partial class Sources
 				continue;
 			}
 
-			Indent(builder, depth).Append(service).Append(" global::Awaiten.IAwaitenResolver<")
+			Indent(builder, depth).Append(service).Append(" global::Awaiten.Internals.IAwaitenResolver<")
 				.Append(service).Append(">.Resolve() => ").Append(names.Resolver(index)).AppendLine("(this);");
 		}
 	}
@@ -282,7 +282,7 @@ internal static partial class Sources
 		AppendXmlSummary(builder, depth, "Resolves <typeparamref name=\"T\" />.");
 		Indent(builder, depth).AppendLine("public T Resolve<T>()");
 		Indent(builder, depth).AppendLine("{");
-		Indent(builder, depth + 1).AppendLine("if (this is global::Awaiten.IAwaitenResolver<T> __typed)");
+		Indent(builder, depth + 1).AppendLine("if (this is global::Awaiten.Internals.IAwaitenResolver<T> __typed)");
 		Indent(builder, depth + 1).AppendLine("{");
 		Indent(builder, depth + 2).AppendLine("return __typed.Resolve();");
 		Indent(builder, depth + 1).AppendLine("}");

@@ -159,10 +159,10 @@ Its constructor serves generated code, and the `AsyncTaskType` and `AsyncTaskCon
 
 ## Infrastructure for generated code
 
-These public types exist for the generated code and are hidden from IntelliSense. Do not call or implement them.
+These public types live in the `Awaiten.Internals` namespace, exist for the generated code and are hidden from IntelliSense. Do not call or implement them.
 
 - `IAwaitenResolver<T>` and `IAwaitenAsyncResolver<T>`: the typed paths behind `Resolve<T>()` and `ResolveAsync<T>()`.
-- The `Awaiten.Internals` namespace, such as `AwaitenOwnedProjection` and `AwaitenTaskProjection`, and the attributes the generator puts on the code of modules and containers.
+- `AwaitenOwnedProjection` and `AwaitenTaskProjection`, and the attributes the generator puts on the code of modules and containers.
 
 ## MS.DI bridge
 

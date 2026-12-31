@@ -2,10 +2,10 @@ using System.ComponentModel;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Awaiten;
+namespace Awaiten.Internals;
 
 /// <summary>
-///     A typed asynchronous resolution fast path: a container or scope implements
+///     Infrastructure for generated code. A typed asynchronous resolution fast path: a container or scope implements
 ///     <see cref="IAwaitenAsyncResolver{T}" /> for each registered service type, so the generic
 ///     <c>ResolveAsync&lt;T&gt;</c> convenience (<see cref="AwaitenResolverExtensions" />) returns the typed task
 ///     directly instead of converting the <c>Task&lt;object&gt;</c> of the <see cref="System.Type" />-based

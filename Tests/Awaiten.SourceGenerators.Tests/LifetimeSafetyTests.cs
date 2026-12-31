@@ -134,7 +134,7 @@ public class LifetimeSafetyTests
 		await That(result.Diagnostics.Where(d => d.Contains("error"))).IsEmpty();
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-		await That(source).DoesNotContain("global::Awaiten.IAwaitenResolver<global::MyCode.Widget>")
+		await That(source).DoesNotContain("global::Awaiten.Internals.IAwaitenResolver<global::MyCode.Widget>")
 			.Because("a withheld disposable transient gets no typed resolver");
 		await That(source).Contains("withheld from by-type resolution on the container root under strict lifetime safety")
 			.Because("resolving the withheld type by type off the root throws a guidance exception");
@@ -200,7 +200,7 @@ public class LifetimeSafetyTests
 		await That(result.Diagnostics.Where(d => d.Contains("error"))).IsEmpty();
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-		await That(source).Contains("global::Awaiten.IAwaitenResolver<global::MyCode.Widget>")
+		await That(source).Contains("global::Awaiten.Internals.IAwaitenResolver<global::MyCode.Widget>")
 			.Because("loose keeps the typed resolver");
 		await That(source).DoesNotContain("withheld from by-type resolution")
 			.Because("nothing is withheld under loose lifetime safety");
