@@ -71,12 +71,44 @@ public class GeneralTests
 		await That(result.Diagnostics).IsEmpty();
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-		await That(source).Contains("new __Bucket(typeof(global::System.Func<global::MyCode.A>), __R")
+		await That(source).Contains("__AddCollection<global::MyCode.A>(__entries, __R")
 			.Because("a compound dispatch entry binds its forwarder as a method group, since the trim analyzer is quadratic in the lambdas of one method");
 		await That(source).DoesNotContain("static __s => __R")
 			.Because("no compound dispatch entry wraps its forwarder in a lambda");
 		await That(source).Contains("typeof(global::System.Threading.Tasks.Task<global::MyCode.B>), global::Awaiten.Internals.AwaitenTaskProjection.AsTask<global::MyCode.B>)")
 			.Because("the async projection of a registration is bound as a method group, not one lambda per registration");
+	}
+
+	[Test]
+	public async Task Container_KeepsASlotPerShape_WhenARegistrationClaimsOneOfThem()
+	{
+		GeneratorResult result = Generator.Run("""
+		                                       using System;
+		                                       using Awaiten;
+
+		                                       namespace MyCode;
+
+		                                       public sealed class A { }
+		                                       public sealed class B { }
+
+		                                       [Container]
+		                                       [Singleton<A>]
+		                                       [Singleton<B>]
+		                                       [Singleton<Func<A>>(Factory = nameof(CreateFactory))]
+		                                       public static partial class MyContainer
+		                                       {
+		                                           private static Func<A> CreateFactory() => () => new A();
+		                                       }
+		                                       """);
+
+		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
+
+		await That(source).Contains("__AddService<global::MyCode.B>(__entries, ")
+			.Because("one call registers the service with every relationship shape over it");
+		await That(source).DoesNotContain("__AddService<global::MyCode.A>(")
+			.Because("the call would register the Func<A> slot again, which the registration owns");
+		await That(source).Contains("new __Bucket(typeof(global::Awaiten.Owned<global::MyCode.A>), __R")
+			.Because("the other shapes over the service keep a slot of their own");
 	}
 
 	[Test]
@@ -159,9 +191,9 @@ public class GeneralTests
 
 		await That(source).Contains("new global::MyCode.Consumer(new global::System.Func<global::MyCode.Leaf>(() => ResolveLeaf(__s)))")
 			.Because("the Func parameter is supplied as a factory bound to the owner's resolver");
-		await That(source).Contains("new __Bucket(typeof(global::System.Func<global::MyCode.Leaf>),")
+		await That(source).Contains("__AddService<global::MyCode.Leaf>(__entries, new __Bucket(typeof(global::MyCode.Leaf), static __s => ResolveLeaf(__s), false)")
 			.Because("Func<T> is also resolvable directly through the dispatch table");
-		await That(source).Contains("(Scope __s) => new global::System.Func<global::MyCode.Leaf>(() => ResolveLeaf(__s));")
+		await That(source).Contains("__s => new global::System.Func<T>(() => (T)__resolve(__s))")
 			.Because("its dispatch slot builds a fresh factory over the target's resolver");
 	}
 

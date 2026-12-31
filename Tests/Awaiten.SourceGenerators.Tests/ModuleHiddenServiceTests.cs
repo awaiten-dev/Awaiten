@@ -195,12 +195,14 @@ public class ModuleHiddenServiceTests
 		string handle = Handle("global::Lib.IBrewer");
 
 		await That(result.Diagnostics).IsEmpty();
-		await That(container).Contains("typeof(global::System.Collections.Generic.IEnumerable<global::Lib.IBrewerFactory>)")
-			.And.Contains("typeof(global::System.Func<global::Lib.IBrewerFactory>)")
+		await That(container).Contains("__AddCollection<global::Lib.IBrewerFactory>(")
+			.And.Contains("__AddService<global::Lib.IBrewerFactory>(")
 			.Because("the shapes over a public service are dispatched, whatever names of unlisted services they extend");
 		await That(container).Contains(handle)
 			.And.DoesNotContain($"typeof(global::System.Collections.Generic.IEnumerable<{handle}>)")
 			.And.DoesNotContain($"typeof(global::System.Func<{handle}>)")
+			.And.DoesNotContain($"__AddCollection<{handle}>(")
+			.And.DoesNotContain($"__AddService<{handle}>(")
 			.Because("only the dependencies of the module reach the handle of the internal service");
 	}
 
@@ -240,12 +242,12 @@ public class ModuleHiddenServiceTests
 			public static partial class MyContainer { }
 			""");
 		string container = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
-		string[] dispatched = container.Split('\n').Where(line => line.Contains("new __Bucket(typeof(") || line.Contains("new __KeyedKey(typeof(") || line.Contains("new global::Awaiten.AwaitenRegistration(typeof(")).ToArray();
+		string[] dispatched = container.Split('\n').Where(line => line.Contains("new __Bucket(typeof(") || line.Contains("(__entries, ") || line.Contains("new __KeyedKey(typeof(") || line.Contains("new global::Awaiten.AwaitenRegistration(typeof(")).ToArray();
 
 		await That(result.Diagnostics).IsEmpty();
 		await That(container).Contains(".Internals.Hidden_").And.Contains(".Internals.Closed_")
 			.Because("the container builds the internal services and the closing over an internal type through their handles");
-		await That(dispatched).Contains("*typeof(global::System.Func<global::Lib.IBrewer>)*").AsWildcard()
+		await That(dispatched).Contains("*__AddService<global::Lib.IBrewer>(*").AsWildcard()
 			.Because("the shapes over the public service are dispatched");
 		await That(dispatched).None().Satisfy(line => line.Contains(".Internals."))
 			.Because("no service, relationship or collection over a handle may become a public by-type resolve");

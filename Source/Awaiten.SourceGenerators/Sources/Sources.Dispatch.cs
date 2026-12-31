@@ -1262,9 +1262,11 @@ internal static partial class Sources
 			                    && members.Any(member => IsFuncWithheld(instances, member, serviceToIndex, membership, strict));
 
 			string array = CollectionLiteral(collectionKey, names, instances);
+			Forwarder forwarder = new(collection.Service + "[]", ScopeParameter, array);
+			DispatchGroup group = new(CollectionHelper, collection.Service, $", {Literal(rootWithheld)}", 6, forwarder);
 			foreach (string shape in AwaitenGenerator.CollectionShapeTypes(collection.Service))
 			{
-				AddCollectionShape(shape, array, rootWithheld, entries, seen);
+				AddCollectionShape(shape, array, rootWithheld, entries, seen, group);
 			}
 
 			// The async view of the same collection: every member is synchronous, so IAsyncEnumerable<T> is also
@@ -1276,7 +1278,7 @@ internal static partial class Sources
 			if (!AsyncShapeRegistered(serviceToIndex, collection.Service))
 			{
 				string asyncArray = AsyncCollectionExpression(collectionKey, names, instances, asynchronous: false);
-				AddCollectionShape(AwaitenGenerator.AsyncEnumerableShapeType(collection.Service), asyncArray, rootWithheld, entries, seen);
+				AddCollectionShape(AwaitenGenerator.AsyncEnumerableShapeType(collection.Service), asyncArray, rootWithheld, entries, seen, group with { Helper = AsyncEnumerableHelper, Size = 1 });
 			}
 		}
 	}
@@ -1314,6 +1316,11 @@ internal static partial class Sources
 			bool rootWithheld = membership.Collections.TryGetValue(collectionKey, out List<int>? members)
 			                    && members.Any(member => IsFuncWithheld(instances, member, serviceToIndex, membership, strict));
 
+			bool anyAsync = names.CollectionMemberIndices(collectionKey).Any(member => instances[member].IsAsyncTainted);
+			string array = AwaitedCollectionArray(collectionKey, names, instances, "default");
+			DispatchGroup group = anyAsync
+				? new DispatchGroup(AwaitedAsyncCollectionHelper, collection.Service, $", {Literal(rootWithheld)}", 6, new Forwarder($"async global::System.Threading.Tasks.Task<{collection.Service}[]>", ScopeParameter, array))
+				: new DispatchGroup(AwaitedCollectionHelper, collection.Service, $", {Literal(rootWithheld)}", 6, new Forwarder(collection.Service + "[]", ScopeParameter, array));
 			foreach (string shape in AwaitenGenerator.CollectionShapeTypes(collection.Service))
 			{
 				string awaitedType = $"global::System.Threading.Tasks.Task<{shape}>";
@@ -1327,8 +1334,8 @@ internal static partial class Sources
 
 				string value = AwaitedCollectionExpression(collectionKey, shape, names, instances, asynchronous: false);
 				entries.Add(rootWithheld
-					? new DispatchEntry(awaitedType, value, AwaitedCollectionWithheldMessage(awaitedType))
-					: new DispatchEntry(awaitedType, value));
+					? new DispatchEntry(awaitedType, value, AwaitedCollectionWithheldMessage(awaitedType), group: group)
+					: new DispatchEntry(awaitedType, value, group: group));
 			}
 		}
 	}
@@ -1357,13 +1364,13 @@ internal static partial class Sources
 	///     on the Root.
 	/// </summary>
 	private static void AddCollectionShape(
-		string serviceType, string array, bool rootWithheld, List<DispatchEntry> entries, HashSet<string> seen)
+		string serviceType, string array, bool rootWithheld, List<DispatchEntry> entries, HashSet<string> seen, DispatchGroup group)
 	{
 		if (seen.Add(serviceType))
 		{
 			entries.Add(rootWithheld
-				? new DispatchEntry(serviceType, array, CollectionWithheldMessage(serviceType))
-				: new DispatchEntry(serviceType, array));
+				? new DispatchEntry(serviceType, array, CollectionWithheldMessage(serviceType), group: group)
+				: new DispatchEntry(serviceType, array, group: group));
 		}
 	}
 
@@ -1424,8 +1431,8 @@ internal static partial class Sources
 			// which bounds its lifetime. A non-disposable service is not withheld at the bare type even when its
 			// Func is (its single bare resolution is bounded).
 			entries.Add(bareWithheld
-				? new DispatchEntry(service, resolver + "()", BareWithheldMessage(service), resolver, rootOwned)
-				: new DispatchEntry(service, resolver + "()", directResolver: resolver, rootOwnedDirect: rootOwned));
+				? new DispatchEntry(service, resolver + "()", BareWithheldMessage(service), resolver, rootOwned, ServiceGroup(service, rootOwned, funcWithheld))
+				: new DispatchEntry(service, resolver + "()", directResolver: resolver, rootOwnedDirect: rootOwned, group: ServiceGroup(service, rootOwned, funcWithheld)));
 		}
 	}
 
@@ -1492,16 +1499,18 @@ internal static partial class Sources
 		// The deferred call binds the target's static resolver over the forwarder's scope __s (Root-hosted for
 		// a singleton, Scope-hosted otherwise).
 		string call = ResolveCall(resolver, rootOwned);
+		DispatchGroup group = ServiceGroup(service, rootOwned, funcWithheld);
 		string func = $"global::System.Func<{service}>";
 		if (seen.Add(func))
 		{
 			entries.Add(funcWithheld
-				? new DispatchEntry(func, $"new global::System.Func<{service}>(() => {call})", FuncWithheldMessage(service))
-				: new DispatchEntry(func, $"new global::System.Func<{service}>(() => {call})"));
+				? new DispatchEntry(func, $"new global::System.Func<{service}>(() => {call})", FuncWithheldMessage(service), group: group)
+				: new DispatchEntry(func, $"new global::System.Func<{service}>(() => {call})", group: group));
 		}
 
 		// Lazy<T> is memoized: it builds at most once and never accumulates, so it stays resolvable even
-		// for a withheld disposable service.
+		// for a withheld disposable service. It keeps a slot of its own: the trimmer wants the constructor of the type
+		// argument of a Lazy<T>, which a generic helper cannot name.
 		string lazy = $"global::System.Lazy<{service}>";
 		if (seen.Add(lazy))
 		{
@@ -1514,13 +1523,13 @@ internal static partial class Sources
 		string owned = $"global::Awaiten.Owned<{service}>";
 		if (seen.Add(owned))
 		{
-			entries.Add(new DispatchEntry(owned, OwnedBare(service, resolver, rootOwned)));
+			entries.Add(new DispatchEntry(owned, OwnedBare(service, resolver, rootOwned), group: group));
 		}
 
 		string ownedFunc = $"global::System.Func<{owned}>";
 		if (seen.Add(ownedFunc))
 		{
-			entries.Add(new DispatchEntry(ownedFunc, OwnedFuncFactory([], [], service, resolver, rootOwned)));
+			entries.Add(new DispatchEntry(ownedFunc, OwnedFuncFactory([], [], service, resolver, rootOwned), group: group));
 		}
 	}
 
@@ -1584,18 +1593,22 @@ internal static partial class Sources
 				continue;
 			}
 
-			Add(task, value, bareWithheld ? withheld : null);
-			Add($"global::System.Func<{task}>", AsyncFuncFactory([], service, value), funcWithheld ? withheld : null);
-			Add($"global::System.Lazy<{task}>", $"new global::System.Lazy<{task}>(() => {value})", null);
-			Add(ownedTask, owned, null);
-			Add($"global::System.Func<{ownedTask}>", AsyncOwnedFuncFactory([], service, owned), null);
+			DispatchGroup? group = instance.IsAsyncTainted
+				? new DispatchGroup(AsyncServiceHelper, service, $", {Literal(rootOwned)}, {Literal(bareWithheld)}, {Literal(funcWithheld)}", 5,
+					new Forwarder(task, ScopeParameter + ", global::System.Threading.CancellationToken __ct", AsServiceTask(service, instance, AsyncResolveCall(names.AsyncResolver(index), rootOwned, "__ct"))))
+				: null;
+			Add(task, value, bareWithheld ? withheld : null, group);
+			Add($"global::System.Func<{task}>", AsyncFuncFactory([], service, value), funcWithheld ? withheld : null, group);
+			Add($"global::System.Lazy<{task}>", $"new global::System.Lazy<{task}>(() => {value})", null, group);
+			Add(ownedTask, owned, null, group);
+			Add($"global::System.Func<{ownedTask}>", AsyncOwnedFuncFactory([], service, owned), null, group);
 		}
 
-		void Add(string type, string value, string? guidance)
+		void Add(string type, string value, string? guidance, DispatchGroup? group = null)
 		{
 			if (!serviceToIndex.ContainsKey(new ServiceKey(type, null)) && seen.Add(type))
 			{
-				entries.Add(new DispatchEntry(type, value, guidance));
+				entries.Add(new DispatchEntry(type, value, guidance, group: group));
 			}
 		}
 	}
@@ -1603,28 +1616,30 @@ internal static partial class Sources
 	/// <summary>
 	///     Emits the data-driven by-type dispatch: a nested <c>__Bucket</c> slot type, the static
 	///     <c>__buckets</c> / <c>__bucketSize</c> table (built once in the static constructor and shared by every
-	///     scope and the <c>Root</c>), the <c>__BuildBuckets</c> distributor, and a <c>__R</c> forwarder per
-	///     compound entry. It lives on the base <c>Scope</c>; <c>TryResolve</c> probes the table by Type identity
+	///     scope and the <c>Root</c>), the <c>__BuildBuckets</c> distributor, the generic helpers that register the standard
+	///     shapes over a service or collection, and a <c>__R</c> forwarder per other compound entry. It lives on the base <c>Scope</c>; <c>TryResolve</c> probes the table by Type identity
 	///     hash. The table grows in data, never in a single method's IL, so it cannot hit the JIT optimization
 	///     guards no matter how many registrations there are. The table fields and their <c>static Scope()</c>
 	///     initializer are routed into <paramref name="fields" /> (the fields region); the <c>__Bucket</c> slot
-	///     type, <c>__BuildBuckets</c> and the <c>__R</c> forwarders into <paramref name="helpers" />.
+	///     type, <c>__BuildBuckets</c>, the generic helpers and the <c>__R</c> forwarders into <paramref name="helpers" />.
 	/// </summary>
 	private static void EmitBucketDispatch(StringBuilder fields, StringBuilder helpers, int depth, List<DispatchEntry> entries)
 	{
+		const string list = "global::System.Collections.Generic.List<__Bucket>";
 		int bucketCount = BucketCount(entries.Count);
 
-		// Assign a forwarder to each UNIQUE compound value expression. Identical values share one __R method rather
-		// than emitting a body each. Notably the six collection shapes of one element type (IEnumerable<T>,
-		// IReadOnlyList<T>, IReadOnlyCollection<T>, IList<T>, ICollection<T>, T[]) all materialize the very same
-		// array, so they collapse from six method bodies to one. Bare services bind a direct delegate and need none.
-		Dictionary<string, int> forwarderOf = new(StringComparer.Ordinal);
-		List<string> forwarders = new();
-		foreach (string value in entries.Where(entry => entry.DirectResolver is null && !forwarderOf.ContainsKey(entry.Value)).Select(entry => entry.Value))
+		Dictionary<DispatchGroup, int> members = new();
+		foreach (DispatchGroup group in entries.Select(entry => entry.Group).OfType<DispatchGroup>())
 		{
-			forwarderOf[value] = forwarders.Count;
-			forwarders.Add(value);
+			members[group] = members.TryGetValue(group, out int count) ? count + 1 : 1;
 		}
+
+		// Identical forwarders share one __R method: the six collection shapes of one element type all materialize
+		// the very same array.
+		Dictionary<Forwarder, int> forwarderOf = new();
+		List<Forwarder> forwarders = new();
+		HashSet<DispatchGroup> registered = new();
+		HashSet<string> usedHelpers = new(StringComparer.Ordinal);
 
 		Separate(fields);
 		Indent(fields, depth).Append("private const int __bucketCount = ").Append(bucketCount).AppendLine(";");
@@ -1634,35 +1649,31 @@ internal static partial class Sources
 
 		// The static ctor lists every entry with its resolver delegate, then distributes them into fixed-width
 		// buckets by the runtime Type identity hash (unknown at generation time). A bare service binds a direct
-		// delegate to its existing virtual resolver; a compound value routes through a __R forwarder that preserves
-		// the expression verbatim, so all owner-context construction (throwaway scopes, __root) is unchanged.
+		// delegate to its existing static resolver; the standard shapes over a service or collection are registered
+		// by a generic helper; any other compound value routes through a __R forwarder that preserves the
+		// expression verbatim.
 		Indent(fields, depth).AppendLine("static Scope()");
 		Indent(fields, depth).AppendLine("{");
-		Indent(fields, depth + 1).AppendLine("__Bucket[] __entries =");
-		Indent(fields, depth + 1).AppendLine("{");
-		for (int i = 0; i < entries.Count; i++)
+		Indent(fields, depth + 1).Append(list).Append(" __entries = new ").Append(list).Append("(").Append(entries.Count).AppendLine(");");
+		foreach (DispatchEntry entry in entries)
 		{
-			string resolve;
-			if (entries[i].DirectResolver is { } direct)
+			if (entry.Group is not { } group || members[group] != group.Size)
 			{
-				// A bare service binds directly to its static resolver: a singleton on the Root over the shared
-				// root, a scoped/transient on the Scope over the resolving scope.
-				resolve = entries[i].RootOwnedDirect
-					? $"static __s => Root.{direct}(__s.__root)"
-					: $"static __s => {direct}(__s)";
-			}
-			else
-			{
-				// A compound value binds its static __R forwarder as a method group, not a lambda: the trim analyzer
-				// is quadratic in the number of lambdas in one method (#264).
-				resolve = $"__R{forwarderOf[entries[i].Value]}";
+				Indent(fields, depth + 1).Append("__entries.Add(").Append(Slot(entry)).AppendLine(");");
+				continue;
 			}
 
-			Indent(fields, depth + 2).Append("new __Bucket(typeof(").Append(entries[i].Type).Append("), ")
-				.Append(resolve).Append(", ").Append(entries[i].RootWithheld ? "true" : "false").AppendLine("),");
+			// The bare slot of a service carries the call that registers its relationships with it.
+			if (group.Forwarder is null ? entry.DirectResolver is null : !registered.Add(group))
+			{
+				continue;
+			}
+
+			usedHelpers.Add(group.Helper);
+			Indent(fields, depth + 1).Append(group.Helper).Append("<").Append(group.TypeArgument).Append(">(__entries, ")
+				.Append(group.Forwarder is { } forwarder ? ForwarderName(forwarder) : Slot(entry)).Append(group.Arguments).AppendLine(");");
 		}
 
-		Indent(fields, depth + 1).AppendLine("};");
 		Indent(fields, depth + 1).AppendLine("__buckets = __BuildBuckets(__entries);");
 		Indent(fields, depth + 1).AppendLine("__bucketSize = __buckets.Length / __bucketCount;");
 		Indent(fields, depth).AppendLine("}");
@@ -1686,19 +1697,160 @@ internal static partial class Sources
 		helpers.AppendLine();
 
 		AppendXmlSummary(helpers, depth, "Builds the by-type dispatch table.");
-		Indent(helpers, depth).AppendLine("private static __Bucket[] __BuildBuckets(__Bucket[] __entries)");
+		Indent(helpers, depth).Append("private static __Bucket[] __BuildBuckets(").Append(list).AppendLine(" __entries)");
 		Indent(helpers, depth).AppendLine("{");
 		EmitBucketDistribution(helpers, depth + 1, "__Bucket", "__bucketCount");
 		Indent(helpers, depth).AppendLine("}");
 
-		// One forwarder per unique compound value, preserving the value expression verbatim over the resolving
-		// scope __s. Each is tiny and individually optimizable; deduplication (above) keeps the six collection
-		// shapes of an element type to one.
+		EmitDispatchHelpers(helpers, depth, usedHelpers);
+
 		for (int k = 0; k < forwarders.Count; k++)
 		{
 			helpers.AppendLine();
-			Indent(helpers, depth).Append("private static object __R").Append(k).Append("(Scope __s) => ").Append(forwarders[k]).AppendLine(";");
+			Indent(helpers, depth).Append("private static ").Append(forwarders[k].Returns).Append(" __R").Append(k)
+				.Append("(").Append(forwarders[k].Parameters).Append(") => ").Append(forwarders[k].Body).AppendLine(";");
 		}
+
+		string ForwarderName(Forwarder forwarder)
+		{
+			if (!forwarderOf.TryGetValue(forwarder, out int index))
+			{
+				index = forwarders.Count;
+				forwarderOf[forwarder] = index;
+				forwarders.Add(forwarder);
+			}
+
+			return "__R" + index;
+		}
+
+		string Slot(DispatchEntry entry)
+		{
+			string resolve;
+			if (entry.DirectResolver is { } direct)
+			{
+				// A bare service binds directly to its static resolver: a singleton on the Root over the shared
+				// root, a scoped/transient on the Scope over the resolving scope.
+				resolve = entry.RootOwnedDirect
+					? $"static __s => Root.{direct}(__s.__root)"
+					: $"static __s => {direct}(__s)";
+			}
+			else
+			{
+				// A compound value binds its static __R forwarder as a method group, not a lambda: the trim analyzer
+				// is quadratic in the number of lambdas in one method (#264).
+				resolve = ForwarderName(new Forwarder("object", ScopeParameter, entry.Value));
+			}
+
+			return $"new __Bucket(typeof({entry.Type}), {resolve}, {Literal(entry.RootWithheld)})";
+		}
+	}
+
+	/// <summary>
+	///     Emits the generic helpers the static constructor calls: each registers every standard shape over one
+	///     service or collection, so the shapes of all services share one body per shape instead of a forwarder and a
+	///     closure per service.
+	/// </summary>
+	private static void EmitDispatchHelpers(StringBuilder helpers, int depth, HashSet<string> used)
+	{
+		const string entries = "global::System.Collections.Generic.List<__Bucket> __entries";
+		const string func = "global::System.Func";
+		const string lazy = "global::System.Lazy";
+		const string owned = "global::Awaiten.Owned<T>";
+		const string task = "global::System.Threading.Tasks.Task";
+		const string token = "global::System.Threading.CancellationToken";
+		const string array = func + "<Scope, T[]> __array";
+
+		if (used.Contains(ServiceHelper))
+		{
+			Open("Adds the slot of a service and the <c>Func</c>, <c>Owned</c> and <c>Func</c> of <c>Owned</c> shapes over it.",
+				$"{ServiceHelper}<T>({entries}, __Bucket __bare, bool __rootOwned, bool __funcWithheld)");
+			Line(1, $"{func}<Scope, object> __resolve = __bare.Resolve;");
+			Line(1, $"{func}<Scope, T> __inner = __o => (T)__resolve(__o);");
+			Line(1, "if (__rootOwned)");
+			Line(1, "{");
+			Line(2, "__inner = __o => __o.Resolve<T>();");
+			Line(1, "}");
+			helpers.AppendLine();
+			Line(1, "__entries.Add(__bare);");
+			Add($"{func}<T>", $"__s => new {func}<T>(() => (T)__resolve(__s))", "__funcWithheld");
+			Add(owned, "__s => __s.__Owned<T>(__inner)", "false");
+			Add($"{func}<{owned}>", $"__s => new {func}<{owned}>(() => __s.__Owned<T>(__inner))", "false");
+			Line(0, "}");
+		}
+
+		if (used.Contains(AsyncServiceHelper))
+		{
+			Open("Adds the <c>Task</c>, <c>Func</c> and <c>Lazy</c> of <c>Task</c>, and <c>Task</c> and <c>Func</c> of <c>Task</c> of <c>Owned</c> shapes over an async-initialized service.",
+				$"{AsyncServiceHelper}<T>({entries}, {func}<Scope, {token}, {task}<T>> __resolve, bool __rootOwned, bool __bareWithheld, bool __funcWithheld)");
+			Line(1, $"{func}<Scope, {token}, {task}<T>> __inner = __resolve;");
+			Line(1, "if (__rootOwned)");
+			Line(1, "{");
+			Line(2, "__inner = async (__o, __ct) => (T)await __o.ResolveAsync(typeof(T), __ct).ConfigureAwait(false);");
+			Line(1, "}");
+			helpers.AppendLine();
+			Add($"{task}<T>", "__s => __resolve(__s, default)", "__bareWithheld");
+			Add($"{func}<{task}<T>>", $"__s => new {func}<{task}<T>>(() => __resolve(__s, default))", "__funcWithheld");
+			Add($"{lazy}<{task}<T>>", $"__s => new {lazy}<{task}<T>>(() => __resolve(__s, default))", "false");
+			Add($"{task}<{owned}>", "__s => __s.__OwnedAsync<T>(__inner, default)", "false");
+			Add($"{func}<{task}<{owned}>>", $"__s => new {func}<{task}<{owned}>>(() => __s.__OwnedAsync<T>(__inner, default))", "false");
+			Line(0, "}");
+		}
+
+		if (used.Contains(CollectionHelper))
+		{
+			Open("Adds the collection shapes over the registrations of a service.", $"{CollectionHelper}<T>({entries}, {array}, bool __rootWithheld)");
+			foreach (string shape in AwaitenGenerator.CollectionShapeTypes("T"))
+			{
+				Add(shape, "__array", "__rootWithheld");
+			}
+
+			Line(0, "}");
+		}
+
+		if (used.Contains(AsyncEnumerableHelper))
+		{
+			Open("Adds the <c>IAsyncEnumerable</c> shape over the registrations of a service.", $"{AsyncEnumerableHelper}<T>({entries}, {array}, bool __rootWithheld)");
+			Add(AwaitenGenerator.AsyncEnumerableShapeType("T"), "__s => new __AsyncArray<T>(__array(__s))", "__rootWithheld");
+			Line(0, "}");
+		}
+
+		if (used.Contains(AwaitedCollectionHelper))
+		{
+			Open("Adds the awaited collection shapes over the registrations of a service.", $"{AwaitedCollectionHelper}<T>({entries}, {array}, bool __rootWithheld)");
+			foreach (string shape in AwaitenGenerator.CollectionShapeTypes("T"))
+			{
+				Add($"{task}<{shape}>", $"__s => {task}.FromResult<{shape}>(__array(__s))", "__rootWithheld");
+			}
+
+			Line(0, "}");
+		}
+
+		if (used.Contains(AwaitedAsyncCollectionHelper))
+		{
+			Open("Adds the awaited collection shapes over the registrations of a service with an async-initialized member.",
+				$"{AwaitedAsyncCollectionHelper}<T>({entries}, {func}<Scope, {task}<T[]>> __array, bool __rootWithheld)");
+			foreach (string shape in AwaitenGenerator.CollectionShapeTypes("T"))
+			{
+				Add($"{task}<{shape}>", shape == "T[]" ? "__array" : $"__s => __As<{shape}>(__array(__s))", "__rootWithheld");
+			}
+
+			helpers.AppendLine();
+			Line(1, $"static async {task}<TShape> __As<TShape>({task}<T[]> __task) => (TShape)(object)await __task.ConfigureAwait(false);");
+			Line(0, "}");
+		}
+
+		void Open(string summary, string signature)
+		{
+			helpers.AppendLine();
+			AppendXmlSummary(helpers, depth, summary);
+			Line(0, "private static void " + signature);
+			Line(0, "{");
+		}
+
+		void Add(string type, string resolve, string withheld)
+			=> Line(1, $"__entries.Add(new __Bucket(typeof({type}), {resolve}, {withheld}));");
+
+		void Line(int extra, string text) => Indent(helpers, depth + extra).AppendLine(text);
 	}
 
 	/// <summary>
@@ -1900,14 +2052,49 @@ internal static partial class Sources
 	private static bool HasExternalDependencies(InstanceModel[] instances) => ExternalDependencies(instances).Length > 0;
 
 	/// <summary>
+	///     A static method the dispatch table binds as a method group: <see cref="Returns" /> and
+	///     <see cref="Parameters" /> form its signature, <see cref="Body" /> is its expression.
+	/// </summary>
+	private sealed record Forwarder(string Returns, string Parameters, string Body);
+
+	/// <summary>
+	///     The shapes over one service or collection that a generic <see cref="Helper" /> of the Scope registers in one
+	///     call, closed over <see cref="TypeArgument" />. The shapes share generic code instead of a forwarder and
+	///     closure each, which keeps the consumer's assembly and its compilation small. The call replaces the slot
+	///     lines only when all <see cref="Size" /> entries survive, so an entry claimed by an explicit registration or
+	///     left unlisted falls back to the per-entry form. A <see cref="Forwarder" /> is passed first, otherwise the
+	///     bare slot of the service; <see cref="Arguments" /> follow.
+	/// </summary>
+	private sealed record DispatchGroup(string Helper, string TypeArgument, string Arguments, int Size, Forwarder? Forwarder = null);
+
+	private const string ServiceHelper = "__AddService";
+	private const string AsyncServiceHelper = "__AddAsyncService";
+	private const string CollectionHelper = "__AddCollection";
+	private const string AsyncEnumerableHelper = "__AddAsyncEnumerable";
+	private const string AwaitedCollectionHelper = "__AddAwaitedCollection";
+	private const string AwaitedAsyncCollectionHelper = "__AddAwaitedAsyncCollection";
+	private const string ScopeParameter = "Scope __s";
+
+	private static string Literal(bool value) => value ? "true" : "false";
+
+	private static DispatchGroup ServiceGroup(string service, bool rootOwned, bool funcWithheld)
+		=> new(ServiceHelper, service, $", {Literal(rootOwned)}, {Literal(funcWithheld)}", 4);
+
+	/// <summary>
 	///     A single dispatch case: the service <see cref="Type" /> requested and the <see cref="Value" /> assigned to
 	///     <c>instance</c> (the resolver call). When <see cref="Guidance" /> is set the entry is root-withheld under
 	///     strict lifetime safety: it resolves normally from a child scope, but on the Root <c>TryResolve</c> returns
 	///     <see langword="false" /> and <c>Resolve</c> throws the <see cref="Guidance" /> message, so the
 	///     root-accumulation leak stays impossible while the safe scope-bound resolution is allowed.
 	/// </summary>
-	private readonly struct DispatchEntry(string type, string value, string? guidance = null, string? directResolver = null, bool rootOwnedDirect = false)
+	private readonly struct DispatchEntry(string type, string value, string? guidance = null, string? directResolver = null, bool rootOwnedDirect = false, DispatchGroup? group = null)
 	{
+		/// <summary>
+		///     The generic helper that registers this entry together with its siblings, or null for an entry that
+		///     always keeps its own slot line. <see cref="Value" /> stays the fallback when a sibling is missing.
+		/// </summary>
+		public DispatchGroup? Group { get; } = group;
+
 		public string Type { get; } = type;
 
 		public string Value { get; } = value;

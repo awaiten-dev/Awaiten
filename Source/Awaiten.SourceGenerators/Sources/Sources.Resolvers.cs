@@ -1047,7 +1047,7 @@ internal static partial class Sources
 	{
 		Indent(builder, depth).Append("if (__s.").Append(flag).AppendLine(")");
 		Indent(builder, depth).AppendLine("{");
-		Indent(builder, depth + 1).Append("throw new global::System.InvalidOperationException(").Append(ReentrantResolveMessage(instance)).AppendLine(");");
+		Indent(builder, depth + 1).Append("throw __Reentrant(\"").Append(AwaitenGenerator.DisplayInstance(instance.ImplementationType)).AppendLine("\");");
 		Indent(builder, depth).AppendLine("}");
 		builder.AppendLine();
 		Indent(builder, depth).Append("__s.").Append(flag).AppendLine(" = true;");

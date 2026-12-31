@@ -156,6 +156,12 @@ internal static partial class Sources
 			EmitAsyncArrayHelper(builder, depth);
 		}
 
+		if (context.Instances.Any(instance => instance.Production != ProductionKind.Instance && !instance.IsParameterized && !instance.IsRequestingTypeFactory && instance.Lifetime != Lifetime.Transient))
+		{
+			builder.AppendLine();
+			Indent(builder, depth).Append("private static global::System.InvalidOperationException __Reentrant(string __type) => new global::System.InvalidOperationException(").Append(ReentrantResolveMessage).AppendLine(");");
+		}
+
 		EmitAfterFactoryAssigners(builder, depth, context.Instances, names);
 		EmitBaseFactories(builder, depth, model.Factories.AsArray(), model.Wrappers.AsArray(), model.Faults.AsArray(), model.HiddenProperties.AsArray(), model.HookSkips.AsArray(), model.ConventionWrappers.AsArray());
 	}
