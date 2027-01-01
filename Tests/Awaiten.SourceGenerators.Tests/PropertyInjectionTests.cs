@@ -1,4 +1,7 @@
+using System.Collections.Generic;
 using System.Linq;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 
 namespace Awaiten.SourceGenerators.Tests;
 
@@ -69,6 +72,227 @@ public class PropertyInjectionTests
 
 		await That(source).Contains("new global::MyCode.Consumer() { Injected = ResolveBus(__s) }");
 		await That(source).DoesNotContain("Plain =");
+	}
+
+	[Test]
+	[Arguments("", "[Inject]")]
+	[Arguments("", "[InjectAttribute]")]
+	[Arguments("", "[global::Awaiten.Inject]")]
+	[Arguments("", "[property: Inject]")]
+	[Arguments("", "[System.ComponentModel.Browsable(false), Inject]")]
+	[Arguments("using Fill = Awaiten.InjectAttribute;", "[Fill]")]
+	[Arguments("using FillAttribute = Awaiten.InjectAttribute;", "[Fill]")]
+	[Arguments("using Lib = Awaiten;", "[Lib::Inject]")]
+	public async Task Inject_IsFoundHoweverTheSourceNamesIt(string directive, string attribute)
+	{
+		GeneratorResult result = Generator.Run($$"""
+		                                         using Awaiten;
+		                                         {{directive}}
+
+		                                         namespace MyCode;
+
+		                                         public sealed class Bus { }
+		                                         public sealed class Consumer
+		                                         {
+		                                             {{attribute}} public Bus Bus { get; init; }
+		                                         }
+
+		                                         [Container]
+		                                         [Transient<Bus>]
+		                                         [Transient<Consumer>]
+		                                         public static partial class MyContainer
+		                                         {
+		                                         }
+		                                         """);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources["Awaiten.MyCode.MyContainer.g.cs"]).Contains("new global::MyCode.Consumer() { Bus = ResolveBus(__s) }")
+			.Because("the generator skips binding attributes that cannot be [Inject] by their name, so every way to write it must pass");
+	}
+
+	[Test]
+	public async Task Inject_IsFoundThroughAnAliasOfAnotherFile()
+	{
+		GeneratorResult result = Generator.Run(new Dictionary<string, string>
+		{
+			["Aliases.cs"] = "global using Fill = Awaiten.InjectAttribute;",
+			["Container.cs"] = """
+			                   using Awaiten;
+
+			                   namespace MyCode
+			                   {
+			                       using Again = Fill;
+
+			                       public sealed class Bus { }
+			                       public sealed class Log { }
+			                       public sealed class Consumer
+			                       {
+			                           [Fill] public Bus Bus { get; init; }
+			                           [Again] public Log Log { get; init; }
+			                       }
+
+			                       [Container]
+			                       [Transient<Bus>]
+			                       [Transient<Log>]
+			                       [Transient<Consumer>]
+			                       public static partial class MyContainer
+			                       {
+			                       }
+			                   }
+			                   """,
+		}, "");
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources["Awaiten.MyCode.MyContainer.g.cs"]).Contains("new global::MyCode.Consumer() { Bus = ResolveBus(__s), Log = ResolveLog(__s) }")
+			.Because("a global alias of another file and an alias of that alias both name [Inject]");
+	}
+
+	[Test]
+	public async Task Inject_IsFoundOnEitherPartOfAPartialPropertyAndOnARecord()
+	{
+		GeneratorResult result = Generator.Run("""
+		                                       using Awaiten;
+
+		                                       namespace MyCode;
+
+		                                       public sealed class Bus { }
+		                                       public sealed partial class Consumer
+		                                       {
+		                                           private Bus _first, _second;
+		                                           [Inject] public partial Bus First { get; set; }
+		                                           public partial Bus Second { get; set; }
+		                                           public partial Bus First { get => _first; set => _first = value; }
+		                                           [Inject] public partial Bus Second { get => _second; set => _second = value; }
+		                                       }
+		                                       public sealed record Message([property: Inject] Bus Bus);
+
+		                                       [Container]
+		                                       [Transient<Bus>]
+		                                       [Transient<Consumer>]
+		                                       [Transient<Message>]
+		                                       public static partial class MyContainer
+		                                       {
+		                                       }
+		                                       """);
+
+		await That(result.Diagnostics).IsEmpty();
+		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
+		await That(source).Contains("new global::MyCode.Consumer() { First = ResolveBus(__s), Second = ResolveBus(__s) }")
+			.Because("the attributes of both parts count, whichever part the symbol declares");
+		await That(source).Contains("new global::MyCode.Message(ResolveBus(__s)) { Bus = ResolveBus(__s) }")
+			.Because("the property of a record parameter has no property declaration to look for the attribute in");
+	}
+
+	[Test]
+	[Arguments("[Transient<Consumer>]", "new global::MyCode.Consumer() { First = ResolveBus(__s), Second = ResolveBus(__s) }")]
+	[Arguments("[Transient<Station<Bus>>]", "new global::MyCode.Station<global::MyCode.Bus>() { First = ResolveBus(__s), Second = ResolveBus(__s) }")]
+	[Arguments("[Transient(typeof(Station<>))][Transient<Host>]", "new global::MyCode.Station<global::MyCode.Bus>() { First = ResolveBus(__s), Second = ResolveBus(__s) }")]
+	public async Task Inject_IsFoundOnEitherPartOfAPartialPropertyOfAGenericType(string registration, string expected)
+	{
+		GeneratorResult result = Generator.Run($$"""
+		                                         using Awaiten;
+
+		                                         namespace MyCode;
+
+		                                         public sealed class Bus { }
+		                                         public partial class Station<T>
+		                                         {
+		                                             private T _first, _second;
+		                                             [Inject] public partial T First { get; set; }
+		                                             public partial T Second { get; set; }
+		                                             public partial T First { get => _first; set => _first = value; }
+		                                             [Inject] public partial T Second { get => _second; set => _second = value; }
+		                                         }
+		                                         public sealed class Consumer : Station<Bus> { }
+		                                         public sealed class Host { public Host(Station<Bus> station) { } }
+
+		                                         [Container]
+		                                         [Transient<Bus>]
+		                                         {{registration}}
+		                                         public static partial class MyContainer
+		                                         {
+		                                         }
+		                                         """);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources["Awaiten.MyCode.MyContainer.g.cs"]).Contains(expected)
+			.Because("the property of a closed generic type knows only the part that declares it");
+	}
+
+	[Test]
+	public async Task Inject_IsFoundOnATypeWhoseBaseTypeDoesNotExist()
+	{
+		GeneratorResult result = Generator.Run("""
+		                                       using Awaiten;
+
+		                                       namespace MyCode;
+
+		                                       public sealed class Bus { }
+		                                       public class Consumer : Missing
+		                                       {
+		                                           [Inject] public Bus Bus { get; init; }
+		                                       }
+
+		                                       [Container]
+		                                       [Transient<Bus>]
+		                                       [Transient<Consumer>]
+		                                       public static partial class MyContainer
+		                                       {
+		                                       }
+		                                       """);
+
+		await That(result.Diagnostics).HasSingle().Which.Contains("CS0246")
+			.Because("code that does not compile yet must neither fail the generator nor hide the property from it");
+		await That(result.Sources["Awaiten.MyCode.MyContainer.g.cs"]).Contains("new global::MyCode.Consumer() { Bus = ResolveBus(__s) }");
+	}
+
+	[Test]
+	public async Task Inject_IsFoundOnABaseTypeBehindAnAssemblyThatDoesNotUseAwaiten()
+	{
+		MetadataReference first = Compile("First", """
+		                                           namespace First;
+
+		                                           public sealed class Bus { }
+		                                           public class Consumer
+		                                           {
+		                                               [Awaiten.Inject] public Bus Bus { get; set; }
+		                                               [Awaiten.Inject] public virtual Bus Shadowed { get; set; }
+		                                           }
+		                                           """);
+		MetadataReference second = Compile("Second", """
+		                                             namespace Second;
+
+		                                             public class Consumer : First.Consumer
+		                                             {
+		                                                 public override First.Bus Shadowed { get; set; }
+		                                             }
+		                                             """, first);
+
+		GeneratorResult result = Generator.RunWithReferences("""
+		                                                     using Awaiten;
+
+		                                                     namespace MyCode;
+
+		                                                     public sealed class Consumer : Second.Consumer { }
+
+		                                                     [Container]
+		                                                     [Transient<First.Bus>]
+		                                                     [Transient<Consumer>]
+		                                                     public static partial class MyContainer
+		                                                     {
+		                                                     }
+		                                                     """, [first, second,]);
+
+		await That(result.Diagnostics).IsEmpty();
+		await That(result.Sources["Awaiten.MyCode.MyContainer.g.cs"]).Contains("new global::MyCode.Consumer() { Bus = ResolveBus(__s) }")
+			.Because("the assembly in between cannot declare an injected property, but it can shadow one and a type above it can declare one");
+
+		static MetadataReference Compile(string name, string source, params MetadataReference[] references)
+			=> Generator.EmitToReference(CSharpCompilation.Create(
+				name,
+				[CSharpSyntaxTree.ParseText(source),],
+				[..References.For([]), ..references,],
+				new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)));
 	}
 
 	[Test]

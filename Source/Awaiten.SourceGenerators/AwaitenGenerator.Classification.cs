@@ -1,8 +1,10 @@
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using Awaiten.SourceGenerators.Entities;
 using Awaiten.SourceGenerators.Internals;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Awaiten.SourceGenerators;
 
@@ -694,11 +696,11 @@ partial class AwaitenGenerator
 	private static IEnumerable<IPropertySymbol> InjectedProperties(INamedTypeSymbol implementation)
 	{
 		HashSet<string> seen = new(StringComparer.Ordinal);
-		for (INamedTypeSymbol? type = implementation; type is not null; type = type.BaseType)
+		for (INamedTypeSymbol? type = implementation; type is not null && MayDeclareOrInheritInject(type); type = type.BaseType)
 		{
 			foreach (IPropertySymbol property in type.GetMembers().OfType<IPropertySymbol>())
 			{
-				if (property.IsStatic || property.IsIndexer || !seen.Add(property.Name) || !HasInject(property.GetAttributes()))
+				if (property.IsStatic || property.IsIndexer || !seen.Add(property.Name) || !MayApplyInject(property) || !HasInject(property.GetAttributes()))
 				{
 					continue;
 				}
@@ -706,6 +708,70 @@ partial class AwaitenGenerator
 				yield return property;
 			}
 		}
+	}
+
+	private static readonly ConditionalWeakTable<Compilation, HashSet<string>> AliasNames = new();
+
+	/// <summary>
+	///     Whether an attribute in the source of <paramref name="property" /> is called <c>Inject</c> or could be an alias
+	///     of it. Asking the property for its attributes instead makes the compiler bind all of them. A property without
+	///     such source, for example of a referenced assembly, always may.
+	/// </summary>
+	private static bool MayApplyInject(IPropertySymbol property)
+	{
+		if (property is not { DeclaringSyntaxReferences.IsEmpty: false, ContainingAssembly: ISourceAssemblySymbol { Compilation: { } compilation, }, })
+		{
+			return true;
+		}
+
+		// The property of a closed generic type does not know its implementing part.
+		IPropertySymbol definition = property.OriginalDefinition;
+		return definition.DeclaringSyntaxReferences
+			.Concat(definition.PartialImplementationPart?.DeclaringSyntaxReferences ?? ImmutableArray<SyntaxReference>.Empty)
+			.Any(reference => reference.GetSyntax() is not PropertyDeclarationSyntax declaration
+			                  || declaration.AttributeLists.SelectMany(list => list.Attributes).Any(attribute => MayBeInject(attribute.Name)));
+
+		bool MayBeInject(NameSyntax name)
+		{
+			string simpleName = (name switch
+			{
+				QualifiedNameSyntax qualified => qualified.Right,
+				AliasQualifiedNameSyntax qualified => qualified.Name,
+				_ => (SimpleNameSyntax)name,
+			}).Identifier.ValueText;
+			HashSet<string> aliases = AliasNames.GetValue(compilation, CollectAliasNames);
+			return simpleName is "Inject" or "InjectAttribute" || aliases.Contains(simpleName) || aliases.Contains($"{simpleName}Attribute");
+		}
+
+		static HashSet<string> CollectAliasNames(Compilation compilation)
+			=> new(compilation.SyntaxTrees
+				.SelectMany(tree => tree.GetRoot().DescendantNodes(node => node is CompilationUnitSyntax or BaseNamespaceDeclarationSyntax))
+				.OfType<UsingDirectiveSyntax>()
+				.Select(directive => directive.Alias?.Name.Identifier.ValueText)
+				.OfType<string>(), StringComparer.Ordinal);
+	}
+
+	private static readonly ConditionalWeakTable<IAssemblySymbol, object> AssembliesSeeingInject = new();
+
+	/// <summary>
+	///     Whether the assembly of <paramref name="type" /> or of one of its base types declares or references
+	///     <c>[Inject]</c>. The base types of a UI framework do not, and building their members is expensive.
+	/// </summary>
+	private static bool MayDeclareOrInheritInject(INamedTypeSymbol type)
+	{
+		for (INamedTypeSymbol? current = type; current is not null; current = current.BaseType)
+		{
+			// A base type the compiler cannot find may be in no assembly.
+			if (current.ContainingAssembly is { } declaring && (bool)AssembliesSeeingInject.GetValue(declaring, static assembly =>
+				    DeclaresInject(assembly) || assembly.Modules.Any(module => module.ReferencedAssemblySymbols.Any(DeclaresInject))))
+			{
+				return true;
+			}
+		}
+
+		return false;
+
+		static bool DeclaresInject(IAssemblySymbol assembly) => assembly.GetTypeByMetadataName($"{AttributeNamespace}.InjectAttribute") is not null;
 	}
 
 	/// <summary>
