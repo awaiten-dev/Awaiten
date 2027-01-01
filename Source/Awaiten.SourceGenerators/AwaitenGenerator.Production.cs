@@ -204,8 +204,8 @@ partial class AwaitenGenerator
 	///     The call of the method that returns the type the generated factory <paramref name="productionMember" /> builds
 	///     (see <see cref="RequestingTypeName" />), for an instance a module or base container builds through a factory
 	///     that returns an accessible type in its stead, or <see langword="null" /> for any other instance, which presents
-	///     its constructed type. A factory generated in the same run always has the method, one read from metadata only
-	///     when its owner was built by a generator that emits it, so an older module keeps the type its factory returns.
+	///     its constructed type. A factory generated in the same run always has the method. Of those read from metadata, a
+	///     wrapper that returns the built type itself and the factory of a closing handle have none.
 	/// </summary>
 	private static string? GeneratedRequestingType(ImplInfo info, IMethodSymbol producer, string? productionMember)
 	{
@@ -346,9 +346,10 @@ partial class AwaitenGenerator
 	///     through <c>Alias</c>, the member the module generates to return the implementation from the handle, on the
 	///     instance the handle's factory returns. Otherwise <c>Gap</c> says why it cannot: the handle builds the
 	///     implementation from runtime <c>[Arg]</c> arguments, so its alias takes them and a factory of the handle rather
-	///     than a built handle, or the module, built by an older generator, generated no such alias. Neither is set for
-	///     any other registration, nor for the handle of a <c>Factory</c> or <c>Instance</c> member, which builds the
-	///     instance whole in every assembly (the plain AWT178).
+	///     than a built handle, or the implementation is not accessible outside the module's assembly, such as a closing
+	///     over an internal type, so the module generates no such alias. Neither is set for any other registration, nor for
+	///     the handle of a <c>Factory</c> or <c>Instance</c> member, which builds the instance whole in every assembly
+	///     (the plain AWT178).
 	/// </summary>
 	private static (IMethodSymbol? Alias, string? Gap) HandleAssignment(ImplInfo info, Compilation compilation)
 	{
@@ -360,7 +361,7 @@ partial class AwaitenGenerator
 
 		return GeneratedFactoryNamed(module, HiddenAliasName(implementation, implementation), compilation) switch
 		{
-			null => (null, "the module was built by an older Awaiten generator, which generated no member that returns it from the handle"),
+			null => (null, "the type is not accessible outside the module's assembly, so the module generates no member that returns it from the handle"),
 			{ Parameters.Length: not 1, } => (null, "the handle builds it from runtime [Arg] arguments, so the container reaches the instance only through a factory of the handle"),
 			{ } alias => (alias, null),
 		};

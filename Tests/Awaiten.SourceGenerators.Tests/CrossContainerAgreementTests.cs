@@ -677,18 +677,35 @@ public class CrossContainerAgreementTests
 		}
 
 		[Test]
-		public async Task OfAModuleOfAnOlderGenerator_NamesTheMissingAlias()
+		public async Task OfAClosingOverAnInternalType_NamesTheMissingAlias()
 		{
-			const string entry = "[InjectProperty<Greeter>(nameof(Greeter.Backup))]";
-			string generated = Generator.Run(Library).Sources.Single(source => source.Key.StartsWith("Awaiten.ModuleScan.", StringComparison.Ordinal)).Value;
-			await That(generated).Contains("public static global::Lib.Greeter Alias_Greeter_");
-			string older = Library + "\n" + generated.Replace("public static global::Lib.Greeter Alias_Greeter_", "public static global::Lib.Greeter Renamed_Greeter_");
+			const string library = """
+				using Awaiten;
 
-			await That(Generator.RunWithReferencedAssembly(Library + "\n" + generated, Consumer(entry), formatVersion: null).Diagnostics).IsEmpty()
-				.Because("the module built with the current generator returns the implementation from its handle");
-			await That(Generator.RunWithReferencedAssembly(older, Consumer(entry), formatVersion: null).Diagnostics).HasSingle().Which
-				.Contains("*AWT178*because it is registered under the internal service 'Lib.ISecret'*, and the module was built by an older Awaiten generator, which generated no member that returns it from the handle, so its property 'Backup'*").AsWildcard()
-				.Because("without the alias the container cannot reach the implementation the handle holds");
+				namespace Lib
+				{
+					public interface IClock { }
+					public sealed class SystemClock : IClock { }
+					internal sealed class Bean { }
+					internal interface ISecret<T> { }
+					public sealed class Brew<T> : ISecret<T> { public IClock Backup { get; set; } = null!; }
+					public interface IShop { }
+					internal sealed class Shop : IShop { public Shop(ISecret<Bean> secret) { } }
+
+					[Module]
+					[Singleton<SystemClock, IClock>]
+					[Singleton<Brew<Bean>, ISecret<Bean>>]
+					[Singleton<Shop, IShop>]
+					public static partial class CoffeeModule { }
+				}
+				""";
+			const string entry = "[InjectProperty(typeof(Brew<>), \"Backup\")]";
+
+			await That(Same(library, entry).Diagnostics).IsEmpty();
+			await That(Generator.RunWithGeneratedReferencedAssembly(Granting(library), Consumer(entry)).Diagnostics).IsEmpty();
+			await That(Generator.RunWithGeneratedReferencedAssembly(library, Consumer(entry)).Diagnostics).HasSingle().Which
+				.Contains("*AWT178*'Lib.Brew<Lib.Bean>'*a generated handle, and the type is not accessible outside the module's assembly, so the module generates no member that returns it from the handle, so its property 'Backup'*").AsWildcard()
+				.Because("no public member can return a closing over an internal type, so the container cannot reach the implementation the handle holds");
 		}
 
 		[Test]

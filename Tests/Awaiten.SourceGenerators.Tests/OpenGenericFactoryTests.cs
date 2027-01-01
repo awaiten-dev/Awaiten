@@ -1496,33 +1496,34 @@ public class OpenGenericFactoryTests
 			}
 
 			[Test]
-			public async Task AModuleOfAnOlderGenerator_IsReportedWhereTheConsumerSeesAnOverloadForTheClosing()
+			public async Task APrivateHookTheModuleBound_IsReportedToAFriendThatSeesAnOverloadForTheClosing()
 			{
-				const string without = """
+				const string library = """
 				                       using Awaiten;
 
-				                       namespace Lib
-				                       {
-				                           public interface IRepository<T> { }
-				                           public sealed class Order { }
-				                           internal sealed class Repository<T> : IRepository<T> { }
+				                       [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("TestAssembly")]
 
-				                           [Module]
-				                           [Scoped(typeof(Repository<>), typeof(IRepository<>), OnActivated = nameof(Ready))]
-				                           public static partial class DataModule
-				                           {
-				                               internal static void Ready<T>(Repository<T> repository) { }
-				                           }
+				                       namespace Lib;
+
+				                       public interface IRepository<T> { }
+				                       public sealed class Order { }
+
+				                       [Module]
+				                       [Scoped(typeof(DataModule.Repository<>), typeof(IRepository<>), OnActivated = nameof(Ready))]
+				                       public static partial class DataModule
+				                       {
+				                           private sealed class Repository<T> : IRepository<T> { }
+
+				                           private static void Ready<T>(IRepository<T> repository) { }
+
+				                           public static void Ready(IRepository<Order> repository) { }
 				                       }
 				                       """;
-				string olderGenerated = ModuleSource(Generator.Run(without));
-				string library = without.Replace("internal static void Ready<T>(Repository<T> repository) { }", "internal static void Ready<T>(Repository<T> repository) { }\n\npublic static void Ready(IRepository<Order> repository) { }")
-				                 + "\n" + olderGenerated;
 
-				GeneratorResult result = Generator.RunWithReferencedAssembly(library, OrderConsumer, formatVersion: null);
+				GeneratorResult result = Generator.RunWithGeneratedReferencedAssembly(library, OrderConsumer);
 
-				await That(result.Diagnostics).HasSingle().Which.IsEqualTo("*AWT190*'Lib.Repository<Lib.Order>'*'Ready'*").AsWildcard()
-					.Because("the module wrapped the generic overload for every closing, which this assembly does not see, beside the public overload for the order repository");
+				await That(result.Diagnostics).HasSingle().Which.IsEqualTo("*AWT190*'Lib.DataModule.Repository<Lib.Order>'*'Ready'*").AsWildcard()
+					.Because("the module wrapped the generic overload for every closing, which a friend does not see, beside the public overload for the order repository");
 			}
 		}
 
