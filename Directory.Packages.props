@@ -12,6 +12,8 @@
 		<PackageVersion Include="IsExternalInit" Version="1.0.3"/>
 		<PackageVersion Include="Nullable" Version="1.3.1"/>
 		<PackageVersion Include="System.Memory" Version="4.6.3"/>
+		<!-- Never lower than what the Microsoft.Extensions packages below require for netstandard2.0: a netstandard2.0 library
+		     that uses the bridge is compiled against their version, but an app on .NET gets only this one. -->
 		<PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.16"/>
 		<PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16"/>
 		<PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15"/>

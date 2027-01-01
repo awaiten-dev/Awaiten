@@ -33,7 +33,7 @@ On .NET Framework and netstandard2.0, which lack the `NotNullWhen` attribute, th
 
 <PackageInstall package="Awaiten" />
 
-`Awaiten` is all you need: the attributes, the source generator and the runtime types. It has no third-party dependencies; on netstandard2.0 it references only `Microsoft.Bcl.AsyncInterfaces`, for async disposal. When you host the container in ASP.NET Core or the generic host, add `Awaiten.Extensions.DependencyInjection` as well, as the [MS.DI bridge](./07-hosting/01-msdi-bridge.md) describes.
+`Awaiten` is all you need: the attributes, the source generator and the runtime types. It has no third-party dependencies and references only `Microsoft.Bcl.AsyncInterfaces`, for async disposal. Modern .NET has those types itself; there the assembly only forwards to them, so that a [netstandard2.0 library with a container](./12-reference/04-troubleshooting.md#microsoftbclasyncinterfaces-is-not-found) works in your app, and trimming removes it. When you host the container in ASP.NET Core or the generic host, add `Awaiten.Extensions.DependencyInjection` as well, as the [MS.DI bridge](./07-hosting/01-msdi-bridge.md) describes.
 
 ## Build your first container
 

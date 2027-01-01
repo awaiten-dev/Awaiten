@@ -56,7 +56,7 @@ Cup cup = shop.Resolve<Cup>();
 
 | Package | Description |
 |---|---|
-| `Awaiten` | The core: attributes, the source generator, and the runtime seams. No third-party dependencies; on netstandard2.0 only `Microsoft.Bcl.AsyncInterfaces`. |
+| `Awaiten` | The core: attributes, the source generator, and the runtime seams. No third-party dependencies; only `Microsoft.Bcl.AsyncInterfaces`. |
 | `Awaiten.Extensions.DependencyInjection` | Microsoft.Extensions.DependencyInjection interop (ASP.NET Core, generic host, and other containers). |
 
 ## Documentation

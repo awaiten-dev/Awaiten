@@ -15,8 +15,6 @@
 		<!-- Carried so the dependency assemblies of Awaiten.Extensions.DependencyInjection land in this test's
 		     output, where the public API resolves the references of the assemblies. -->
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection"/>
-		<!-- The netstandard2.0 build of Awaiten.Extensions.DependencyInjection references this version, which the runtime of the tests does not provide. -->
-		<PackageReference Include="Microsoft.Bcl.AsyncInterfaces"/>
 	</ItemGroup>
 
 	<!--
