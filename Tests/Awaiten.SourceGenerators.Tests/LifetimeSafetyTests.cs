@@ -138,7 +138,7 @@ public class LifetimeSafetyTests
 			.Because("a withheld disposable transient gets no typed resolver");
 		await That(source).Contains("withheld from by-type resolution on the container root under strict lifetime safety")
 			.Because("resolving the withheld type by type off the root throws a guidance exception");
-		await That(source).Contains("__AddService<global::MyCode.Widget>(__entries, ").And.Contains("typeof(global::Awaiten.Owned<T>)")
+		await That(source).Contains("__AddSoleService<global::MyCode.Widget>(__entries, ").And.Contains("typeof(global::Awaiten.Owned<T>)")
 			.Because("Owned<Widget> stays resolvable as the leak-free alternative");
 		await That(source).Contains("static __s => ResolveWidget(__s)")
 			.Because("under variant C the bare type is still dispatchable - so a child scope can resolve it");
@@ -173,7 +173,7 @@ public class LifetimeSafetyTests
 			.Because("building the non-disposable Tool on demand transitively rebuilds its disposable Spark, so its plain Func accumulates on the root and is withheld there");
 		await That(source).Contains("static __s => ResolveTool(__s)")
 			.Because("the bare non-disposable Tool stays resolvable by type - a single resolution is bounded");
-		await That(source).Contains("__AddService<global::MyCode.Tool>(__entries, new __Bucket(typeof(global::MyCode.Tool), static __s => ResolveTool(__s), false), false, true);")
+		await That(source).Contains("__AddSoleService<global::MyCode.Tool>(__entries, new __Bucket(typeof(global::MyCode.Tool), static __s => ResolveTool(__s), false), false, true);")
 			.Because("under variant C the plain Func is dispatchable too - the Root flag withholds it, but a child scope resolves it");
 		await That(source).Contains("typeof(global::System.Func<global::Awaiten.Owned<T>>), __s => new global::System.Func<global::Awaiten.Owned<T>>(() => __s.__Owned<T>(__inner)), false)")
 			.Because("Func<Owned<Tool>> remains the leak-free factory that drains the transitive Spark with the handle");

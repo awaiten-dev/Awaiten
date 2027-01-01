@@ -71,7 +71,7 @@ public static class Program
 		// each by a type known at run time proves that native AOT has generated them.
 		Type[] shapes =
 		[
-			typeof(Func<IClock>), typeof(Owned<IClock>), typeof(Func<Owned<IClock>>), typeof(IEnumerable<IClock>),
+			typeof(Func<IClock>), typeof(Lazy<IClock>), typeof(Owned<IClock>), typeof(Func<Owned<IClock>>), typeof(IEnumerable<IClock>),
 			typeof(IAsyncEnumerable<IClock>), typeof(Task<IReadOnlyList<IClock>>), typeof(Func<Task<Warmup>>),
 			typeof(Task<Owned<Warmup>>),
 		];
@@ -80,6 +80,16 @@ public static class Program
 #pragma warning restore S6966
 		Console.WriteLine($"shapes from the shared helpers: {sharedShapes}");
 
-		return rendered == "Awaiten on AOT @ 2026-06-24" && warmup.Ready && reply == "pong" && receipt.Amount == 2.40m && emptySequence && namesFactory && sharedShapes ? 0 : 1;
+		using Owned<Warmup> owned = (Owned<Warmup>)await root.ResolveAsync(typeof(Owned<Warmup>));
+		bool streams = false;
+		await foreach (Warmup item in (IAsyncEnumerable<Warmup>)await root.ResolveAsync(typeof(IAsyncEnumerable<Warmup>)))
+		{
+			streams = ReferenceEquals(item, warmup);
+		}
+
+		bool sharedAsyncShapes = streams && ReferenceEquals(owned.Value, warmup);
+		Console.WriteLine($"async shapes from the shared helpers: {sharedAsyncShapes}");
+
+		return rendered == "Awaiten on AOT @ 2026-06-24" && warmup.Ready && reply == "pong" && receipt.Amount == 2.40m && emptySequence && namesFactory && sharedShapes && sharedAsyncShapes ? 0 : 1;
 	}
 }

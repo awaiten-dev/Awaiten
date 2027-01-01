@@ -1,9 +1,37 @@
 using System.Linq;
+using Microsoft.CodeAnalysis.CSharp;
 
 namespace Awaiten.SourceGenerators.Tests;
 
 public class GeneralTests
 {
+	private const string OneService = """
+		using Awaiten;
+
+		namespace MyCode
+		{
+		    public sealed class A { }
+
+		    [Container]
+		    [Singleton<A>]
+		    public static partial class MyContainer { }
+		}
+		""";
+
+	private const string TrimAnnotationPolyfill = """
+
+		namespace System.Diagnostics.CodeAnalysis
+		{
+		    internal sealed class DynamicallyAccessedMembersAttribute : Attribute
+		    {
+		        public DynamicallyAccessedMembersAttribute(DynamicallyAccessedMemberTypes memberTypes) { }
+		    }
+
+		    [Flags]
+		    internal enum DynamicallyAccessedMemberTypes { PublicParameterlessConstructor = 1 }
+		}
+		""";
+
 	[Test]
 	public async Task Container_DispatchesThroughAStaticTableSharedWithTheScope()
 	{
@@ -53,7 +81,9 @@ public class GeneralTests
 
 		                                       public interface IInitializable { Task InitializeAsync(CancellationToken cancellationToken); }
 
-		                                       public sealed class A { }
+		                                       public interface IA { }
+		                                       public sealed class A1 : IA { }
+		                                       public sealed class A2 : IA { }
 		                                       public sealed class B : IInitializable
 		                                       {
 		                                           public Task InitializeAsync(CancellationToken cancellationToken) => Task.CompletedTask;
@@ -61,7 +91,8 @@ public class GeneralTests
 
 		                                       [Container]
 		                                       [AsyncInitializer<IInitializable>(nameof(IInitializable.InitializeAsync))]
-		                                       [Singleton<A>]
+		                                       [Singleton<A1, IA>]
+		                                       [Singleton<A2, IA>]
 		                                       [Singleton<B>]
 		                                       public static partial class MyContainer
 		                                       {
@@ -71,7 +102,7 @@ public class GeneralTests
 		await That(result.Diagnostics).IsEmpty();
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-		await That(source).Contains("__AddCollection<global::MyCode.A>(__entries, __R")
+		await That(source).Contains("__AddCollection<global::MyCode.IA>(__entries, __R")
 			.Because("a compound dispatch entry binds its forwarder as a method group, since the trim analyzer is quadratic in the lambdas of one method");
 		await That(source).DoesNotContain("static __s => __R")
 			.Because("no compound dispatch entry wraps its forwarder in a lambda");
@@ -103,12 +134,114 @@ public class GeneralTests
 
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-		await That(source).Contains("__AddService<global::MyCode.B>(__entries, ")
+		await That(source).Contains("__AddSoleService<global::MyCode.B>(__entries, ")
 			.Because("one call registers the service with every relationship shape over it");
-		await That(source).DoesNotContain("__AddService<global::MyCode.A>(")
+		await That(source).DoesNotContain("__AddService<global::MyCode.A>(").And.DoesNotContain("__AddSoleService<global::MyCode.A>(")
 			.Because("the call would register the Func<A> slot again, which the registration owns");
 		await That(source).Contains("new __Bucket(typeof(global::Awaiten.Owned<global::MyCode.A>), __R")
 			.Because("the other shapes over the service keep a slot of their own");
+	}
+
+	[Test]
+	[Arguments("[Singleton<A1, IA>]", "__AddSoleService<global::MyCode.IA>(", "__AddCollection<global::MyCode.IA>(",
+		"the collection of the only registration follows from the slot of the service")]
+	[Arguments("[Singleton<A1, IA>][Singleton<A2, IA>]", "__AddCollection<global::MyCode.IA>(", "__AddSoleService<global::MyCode.IA>(",
+		"the collection holds more than the slot of the service builds")]
+	[Arguments("[Singleton<A1, IA>][Singleton<IReadOnlyList<IA>>(Factory = nameof(CreateAll))]", "__AddService<global::MyCode.IA>(", "__AddSoleService<global::MyCode.IA>(",
+		"the collection is not synthesized when a registration claims one of its shapes")]
+	public async Task Container_RegistersTheCollectionWithTheService_OnlyWhenItHoldsNothingElse(string registrations, string expected, string unexpected, string reason)
+	{
+		GeneratorResult result = Generator.Run($$"""
+		                                         using Awaiten;
+		                                         using System.Collections.Generic;
+
+		                                         namespace MyCode;
+
+		                                         public interface IA { }
+		                                         public sealed class A1 : IA { }
+		                                         public sealed class A2 : IA { }
+
+		                                         [Container]
+		                                         {{registrations}}
+		                                         public static partial class MyContainer
+		                                         {
+		                                             private static IReadOnlyList<IA> CreateAll() => [];
+		                                         }
+		                                         """);
+
+		await That(result.Diagnostics).IsEmpty();
+		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
+
+		await That(source).Contains(expected).And.DoesNotContain(unexpected).Because(reason);
+	}
+
+	[Test]
+	[Arguments("", true, "one call registers the service with its Owned<T> and IAsyncEnumerable<T>")]
+	[Arguments(", System.IDisposable", false, "the Root withholds the service and its IAsyncEnumerable<T>, each with its own guidance, but not its Owned<T>")]
+	public async Task Container_RegistersTheAsyncShapesWithTheService_OnlyWhenNoneIsWithheld(string disposable, bool joins, string reason)
+	{
+		GeneratorResult result = Generator.Run($$"""
+		                                         using Awaiten;
+		                                         using System.Threading;
+		                                         using System.Threading.Tasks;
+
+		                                         namespace MyCode;
+
+		                                         public interface IInitializable { Task InitializeAsync(CancellationToken cancellationToken); }
+
+		                                         public sealed class A : IInitializable{{disposable}}
+		                                         {
+		                                             public Task InitializeAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+		                                             public void Dispose() { }
+		                                         }
+
+		                                         [Container]
+		                                         [AsyncInitializer<IInitializable>(nameof(IInitializable.InitializeAsync))]
+		                                         [Transient<A>]
+		                                         public static partial class MyContainer
+		                                         {
+		                                         }
+		                                         """);
+
+		await That(result.Diagnostics).IsEmpty();
+		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
+
+		await That(source.Contains("__AddAsyncSlots<global::MyCode.A>(", StringComparison.Ordinal)).IsEqualTo(joins).Because(reason);
+		await That(source.Contains("__ResolveAsyncCollection0", StringComparison.Ordinal)).IsEqualTo(!joins)
+			.Because("the collection needs a resolver of its own exactly when it has a slot of its own");
+	}
+
+	[Test]
+	public async Task Container_AnnotatesTheSharedLazySlotForTheTrimmer()
+	{
+		GeneratorResult result = Generator.Run(OneService);
+
+		await That(result.Diagnostics).IsEmpty();
+		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
+
+		await That(source).Contains("private static void __AddSoleService<[global::System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers(global::System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(")
+			.And.Contains("private static void __AddService<[global::System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers(global::System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(")
+			.Because("Lazy<T> demands the constructor of its type argument, so the trimmer warns about a helper that does not pass the demand on");
+		await That(source).DoesNotContain("new __Bucket(typeof(global::System.Lazy<global::MyCode.A>)")
+			.Because("the annotated helper adds the slot");
+	}
+
+	[Test]
+	[Arguments("", true)]
+	[Arguments(TrimAnnotationPolyfill, true)]
+	[Arguments(TrimAnnotationPolyfill, false)]
+	public async Task Container_KeepsTheLazySlotPerService_WhenTheFrameworkAnnotationIsMissingOrAmbiguous(string polyfill, bool isNetFramework)
+	{
+		GeneratorResult result = isNetFramework
+			? Generator.RunPolyfillFree(LanguageVersion.Latest, OneService + polyfill)
+			: Generator.Run(OneService + polyfill);
+
+		await That(result.Diagnostics.Where(diagnostic => diagnostic.Contains(".g.cs") || diagnostic.Contains("error"))).IsEmpty();
+		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
+
+		await That(source).DoesNotContain("DynamicallyAccessedMembers");
+		await That(source).Contains("__AddSoleService<global::MyCode.A>(").And.Contains("new __Bucket(typeof(global::System.Lazy<global::MyCode.A>), __R")
+			.Because("the trimmer of an app that uses this assembly accepts Lazy<A>, but not Lazy<T> over a type argument without the annotation");
 	}
 
 	[Test]
@@ -191,7 +324,7 @@ public class GeneralTests
 
 		await That(source).Contains("new global::MyCode.Consumer(new global::System.Func<global::MyCode.Leaf>(() => ResolveLeaf(__s)))")
 			.Because("the Func parameter is supplied as a factory bound to the owner's resolver");
-		await That(source).Contains("__AddService<global::MyCode.Leaf>(__entries, new __Bucket(typeof(global::MyCode.Leaf), static __s => ResolveLeaf(__s), false)")
+		await That(source).Contains("__AddSoleService<global::MyCode.Leaf>(__entries, new __Bucket(typeof(global::MyCode.Leaf), static __s => ResolveLeaf(__s), false)")
 			.Because("Func<T> is also resolvable directly through the dispatch table");
 		await That(source).Contains("__s => new global::System.Func<T>(() => (T)__resolve(__s))")
 			.Because("its dispatch slot builds a fresh factory over the target's resolver");
@@ -286,9 +419,9 @@ public class GeneralTests
 
 		await That(source).Contains("new global::MyCode.Consumer(new global::System.Lazy<global::MyCode.Leaf>(() => Root.ResolveLeaf(__s.__root)))")
 			.Because("the Lazy parameter is supplied as a lazy bound to the owner's resolver");
-		await That(source).Contains("new __Bucket(typeof(global::System.Lazy<global::MyCode.Leaf>),")
+		await That(source).Contains("__AddSoleService<global::MyCode.Leaf>(__entries, new __Bucket(typeof(global::MyCode.Leaf), static __s => Root.ResolveLeaf(__s.__root), false)")
 			.Because("Lazy<T> is also resolvable directly through the dispatch table");
-		await That(source).Contains("(Scope __s) => new global::System.Lazy<global::MyCode.Leaf>(() => Root.ResolveLeaf(__s.__root));")
+		await That(source).Contains("typeof(global::System.Lazy<T>), __s => new global::System.Lazy<T>(() => (T)__resolve(__s)), false)")
 			.Because("its dispatch slot builds a fresh lazy over the target's resolver");
 	}
 

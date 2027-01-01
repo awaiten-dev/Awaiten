@@ -30,6 +30,18 @@ partial class AwaitenGenerator
 			.Any(attribute => compilation.IsSymbolAccessibleWithin(attribute, compilation.Assembly));
 
 	/// <summary>
+	///     Whether the generated code can apply <c>DynamicallyAccessedMembersAttribute</c>: the framework has it, and no
+	///     polyfill that the project sees makes the name ambiguous.
+	/// </summary>
+	private static bool TrimAnnotationSupport(Compilation compilation)
+	{
+		INamedTypeSymbol[] attributes = compilation.GetTypesByMetadataName("System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembersAttribute")
+			.Where(attribute => compilation.IsSymbolAccessibleWithin(attribute, compilation.Assembly)).ToArray();
+		return attributes.Length == 1
+		       && SymbolEqualityComparer.Default.Equals(attributes[0].ContainingAssembly, compilation.ObjectType.ContainingAssembly);
+	}
+
+	/// <summary>
 	///     Whether the generated file declares its own <c>NotNullWhenAttribute</c> because the project cannot apply one (see
 	///     <see cref="NotNullWhenSupport" />). The copy is file-local, which needs C# 11: an internal copy would clash with
 	///     a polyfill another generator such as PolySharp adds unseen, and with one of a friend assembly under

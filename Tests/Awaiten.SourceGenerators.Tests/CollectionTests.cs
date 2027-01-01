@@ -344,7 +344,7 @@ public class CollectionTests
 			.Because("a keyed collection resolves exactly the registrations under that key");
 
 		// The unkeyed collection holds only Plain; keyed and unkeyed buckets stay disjoint.
-		await That(source).Contains("(Scope __s) => new global::MyCode.IPlugin[] { Root.ResolvePlain(__s.__root) };")
+		await That(source).Contains("__AddSoleService<global::MyCode.IPlugin>(__entries, new __Bucket(typeof(global::MyCode.IPlugin), static __s => Root.ResolvePlain(__s.__root), false)")
 			.Because("the public unkeyed collection resolves only the unkeyed registration");
 	}
 
@@ -612,14 +612,53 @@ public class CollectionTests
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
 		// An async-tainted member routes the IAsyncEnumerable<T> shape through an async dispatch arm that awaits each member.
-		await That(source).Contains("typeof(global::System.Collections.Generic.IAsyncEnumerable<global::MyCode.IPlugin>), static (__s, __ct) => __AsObject(__ResolveAsyncCollection0(__s, __ct))")
+		await That(source).Contains("__AddAsyncSlots<global::MyCode.IPlugin>(__entries, new __AsyncBucket(typeof(global::MyCode.IPlugin), static (__s, __ct) => __AsObject(Root.ResolveAsyncPluginAsync(__s.__root, __ct))));")
 			.Because("the async collection is resolvable by type through ResolveAsync");
-		await That(source).Contains("return new __AsyncArray<global::MyCode.IPlugin>(new global::MyCode.IPlugin[] { await Root.ResolveAsyncPluginAsync(__s.__root, cancellationToken).ConfigureAwait(false) });")
-			.Because("the generated async collection resolver materializes the stream, awaiting the async member");
+		await That(source).Contains("typeof(global::System.Collections.Generic.IAsyncEnumerable<T>), async (__s, __ct) => new __AsyncArray<T>(new T[] { (T)await __bare.Resolve(__s, __ct).ConfigureAwait(false) })")
+			.Because("the stream over the only registration awaits the slot of the service");
 
 		// Its synchronous Resolve steers to ResolveAsync rather than surfacing a generic no-registration error.
 		await That(source).Contains("the async collection 'System.Collections.Generic.IAsyncEnumerable<MyCode.IPlugin>' has a member that requires asynchronous initialization")
 			.Because("synchronous Resolve of the async collection shape throws guidance toward ResolveAsync");
+	}
+
+	[Test]
+	public async Task AsyncCollectionOfSeveralRegistrations_HasAResolverThatAwaitsEachMember()
+	{
+		GeneratorResult result = Generator.Run("""
+		                                       using Awaiten;
+		                                       using System.Threading;
+		                                       using System.Threading.Tasks;
+
+		                                       namespace MyCode;
+
+		                                       public interface IInitializable { Task InitializeAsync(CancellationToken cancellationToken); }
+
+		                                       public interface IPlugin { }
+		                                       public sealed class Plugin : IPlugin { }
+		                                       public sealed class AsyncPlugin : IPlugin, IInitializable
+		                                       {
+		                                           public Task InitializeAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+		                                       }
+
+		                                       [Container]
+		                                       [AsyncInitializer<IInitializable>(nameof(IInitializable.InitializeAsync))]
+		                                       [Singleton<AsyncPlugin, IPlugin>]
+		                                       [Singleton<Plugin, IPlugin>]
+		                                       public static partial class MyContainer
+		                                       {
+		                                       }
+		                                       """);
+
+		await That(result.Diagnostics).IsEmpty();
+		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
+
+		await That(source).Contains("typeof(global::System.Collections.Generic.IAsyncEnumerable<global::MyCode.IPlugin>), static (__s, __ct) => __AsObject(__ResolveAsyncCollection0(__s, __ct))")
+			.Because("the async collection is resolvable by type through ResolveAsync");
+		await That(source).Contains("return new __AsyncArray<global::MyCode.IPlugin>(new global::MyCode.IPlugin[] { await Root.ResolveAsyncPluginAsync(__s.__root, cancellationToken).ConfigureAwait(false), Root.ResolvePlugin(__s.__root) });")
+			.Because("the generated async collection resolver materializes the stream, awaiting the async member");
+		await That(source).DoesNotContain("__AddAsyncSlots<")
+			.Because("the slot of the service builds only the first of its registrations");
 	}
 
 	[Test]
@@ -661,7 +700,7 @@ public class CollectionTests
 		// and ResolveAsync hand back the same registered service, not two disagreeing collections.
 		await That(source).Contains("typeof(global::System.Collections.Generic.IAsyncEnumerable<global::MyCode.IPlugin>), static __s => Root.ResolveChannel(__s.__root)")
 			.Because("the explicitly registered IAsyncEnumerable<T> is dispatched as an ordinary service");
-		await That(source).DoesNotContain("__ResolveAsyncCollection")
+		await That(source).DoesNotContain("__ResolveAsyncCollection").And.DoesNotContain("__AddAsyncSlots<")
 			.Because("no async collection arm is synthesized behind the registered async shape");
 		await That(source).DoesNotContain("the async collection 'System.Collections.Generic.IAsyncEnumerable<MyCode.IPlugin>'")
 			.Because("the synthesized view's guidance does not shadow a slot the registration owns");

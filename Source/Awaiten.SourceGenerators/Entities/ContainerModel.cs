@@ -21,7 +21,8 @@ namespace Awaiten.SourceGenerators.Entities;
 ///     language version is too old for, which only reports its <see cref="Diagnostics" />. <see cref="HasNotNullWhen" />
 ///     tells whether the generated code can apply <c>NotNullWhenAttribute</c>, which .NET Framework and netstandard2.0 have
 ///     only through a polyfill, and <see cref="DeclaresNotNullWhen" /> whether the generated file declares its own
-///     file-local copy for it.
+///     file-local copy for it. <see cref="HasTrimAnnotations" /> tells whether it can apply
+///     <c>DynamicallyAccessedMembersAttribute</c>, which .NET Framework and netstandard2.0 lack.
 /// </summary>
 internal sealed record ContainerModel(
 	string? Namespace,
@@ -48,7 +49,8 @@ internal sealed record ContainerModel(
 	EquatableArray<SkippedRegistration> HookSkips = default,
 	bool SkipsGeneration = false,
 	bool DeclaresNotNullWhen = false,
-	EquatableArray<ConventionWrapper> ConventionWrappers = default)
+	EquatableArray<ConventionWrapper> ConventionWrappers = default,
+	bool HasTrimAnnotations = false)
 {
 	public bool Imports => ImportUnregisteredServices || ImportedServices.Count > 0 || ImportedDefinitions.Count > 0;
 

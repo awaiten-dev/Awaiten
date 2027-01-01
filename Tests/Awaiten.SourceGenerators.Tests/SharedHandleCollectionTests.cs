@@ -100,11 +100,17 @@ public class SharedHandleCollectionTests
 		];
 	}
 
+	/// <summary>
+	///     The members of the array or dictionary the container builds for <paramref name="collection" />, or for a collection
+	///     registered together with its only service the slot of that service.
+	/// </summary>
 	private static string[] Members(GeneratorResult result, string collection)
 	{
 		string source = result.Sources.Single(source => source.Key.EndsWith(".MyContainer.g.cs", StringComparison.Ordinal)).Value;
 		Match match = Regex.Match(source, $@"=> new {Regex.Escape(collection)} \{{ (?<members>[^}}]*) \}};");
-		return match.Success ? match.Groups["members"].Value.Split([", ",], StringSplitOptions.None) : [];
+		return match.Success
+			? match.Groups["members"].Value.Split([", ",], StringSplitOptions.None)
+			: [..source.Split('\n').Where(line => collection.EndsWith("[]", StringComparison.Ordinal) && line.Contains($"__AddSoleService<{collection[..^2]}>(", StringComparison.Ordinal)),];
 	}
 
 	public class OfAScanInstanceHandle

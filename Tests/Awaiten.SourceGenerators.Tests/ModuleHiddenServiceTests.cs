@@ -195,14 +195,14 @@ public class ModuleHiddenServiceTests
 		string handle = Handle("global::Lib.IBrewer");
 
 		await That(result.Diagnostics).IsEmpty();
-		await That(container).Contains("__AddCollection<global::Lib.IBrewerFactory>(")
-			.And.Contains("__AddService<global::Lib.IBrewerFactory>(")
+		await That(container).Contains("__AddSoleService<global::Lib.IBrewerFactory>(")
 			.Because("the shapes over a public service are dispatched, whatever names of unlisted services they extend");
 		await That(container).Contains(handle)
 			.And.DoesNotContain($"typeof(global::System.Collections.Generic.IEnumerable<{handle}>)")
 			.And.DoesNotContain($"typeof(global::System.Func<{handle}>)")
 			.And.DoesNotContain($"__AddCollection<{handle}>(")
 			.And.DoesNotContain($"__AddService<{handle}>(")
+			.And.DoesNotContain($"__AddSoleService<{handle}>(")
 			.Because("only the dependencies of the module reach the handle of the internal service");
 	}
 
@@ -247,7 +247,7 @@ public class ModuleHiddenServiceTests
 		await That(result.Diagnostics).IsEmpty();
 		await That(container).Contains(".Internals.Hidden_").And.Contains(".Internals.Closed_")
 			.Because("the container builds the internal services and the closing over an internal type through their handles");
-		await That(dispatched).Contains("*__AddService<global::Lib.IBrewer>(*").AsWildcard()
+		await That(dispatched).Contains("*__AddSoleService<global::Lib.IBrewer>(*").AsWildcard()
 			.Because("the shapes over the public service are dispatched");
 		await That(dispatched).None().Satisfy(line => line.Replace("global::Awaiten.Internals.AwaitenRegistrationFlags.", "").Contains(".Internals."))
 			.Because("no service, relationship or collection over a handle may become a public by-type resolve");

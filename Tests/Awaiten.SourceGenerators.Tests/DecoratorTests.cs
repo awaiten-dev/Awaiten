@@ -47,7 +47,7 @@ public class DecoratorTests
 		await That(source).Contains("new global::MyCode.Consumer(ResolveD2(__s))")
 			.Because("a consumer of IService receives the outermost decorator");
 
-		await That(source).Contains("new global::MyCode.IService[] { ResolveD2(__s) }")
+		await That(source).Contains("__AddSoleService<global::MyCode.IService>(__entries, new __Bucket(typeof(global::MyCode.IService), static __s => ResolveD2(__s), false)")
 			.Because("the collection view yields the decorated chain, so the decorator is unbypassable");
 		await That(source).DoesNotContain("static __s => ResolveReal(__s)")
 			.Because("the bare implementation is no longer publicly dispatched, only the decorator chain is");

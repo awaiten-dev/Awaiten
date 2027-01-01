@@ -61,7 +61,7 @@ public class OwnedTests
 		await That(result.Diagnostics.Where(d => d.Contains("error"))).IsEmpty();
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-		await That(source).Contains("__AddService<global::MyCode.Widget>(__entries, ").And.Contains("typeof(global::Awaiten.Owned<T>)")
+		await That(source).Contains("__AddSoleService<global::MyCode.Widget>(__entries, ").And.Contains("typeof(global::Awaiten.Owned<T>)")
 			.Because("a bare Owned<Widget> is resolvable by Type");
 		await That(source).Contains("typeof(global::System.Func<global::Awaiten.Owned<T>>)")
 			.Because("a Func<Owned<Widget>> factory is resolvable by Type");

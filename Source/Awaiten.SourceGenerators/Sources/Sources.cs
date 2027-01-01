@@ -107,6 +107,9 @@ internal static partial class Sources
 		/// <summary>Whether the generated code can apply <c>NotNullWhenAttribute</c> (see <see cref="ContainerModel.HasNotNullWhen" />).</summary>
 		public bool NotNullWhen => Model is not { HasNotNullWhen: false, };
 
+		/// <summary>Whether the generated code can apply <c>DynamicallyAccessedMembersAttribute</c> (see <see cref="ContainerModel.HasTrimAnnotations" />).</summary>
+		public bool TrimAnnotations => Model is { HasTrimAnnotations: true, };
+
 		/// <summary>The distinct <c>When</c> and <c>EagerWhen</c> predicates in order of first use, each with one flag on the <c>Root</c>.</summary>
 		public List<PredicateModel> Predicates { get; } = DistinctPredicates(Instances);
 
@@ -381,7 +384,7 @@ internal static partial class Sources
 		// in data, never in a single method's IL, so it never exceeds the JIT's optimization guards.
 		if (entries.Count > 0)
 		{
-			EmitBucketDispatch(fields, helpers, body, entries);
+			EmitBucketDispatch(fields, helpers, body, entries, context.TrimAnnotations);
 		}
 
 		if (withheldTypes.Count > 0)
@@ -470,7 +473,8 @@ internal static partial class Sources
 		EmitGenericResolveMethod(members, body);
 		// The asynchronous surface: ResolveAsync(Type) on every owner, plus CreateScopeAsync. The Root's
 		// InitializeAsync and per-singleton async resolvers are emitted on the Root.
-		bool asObjectEmitted = EmitAsyncResolutionApi(regions, body, instances, names, serviceToIndex, strict, syncAfterInit);
+		List<AsyncArm> asyncArms = BuildAsyncArms(instances, names, serviceToIndex, strict, syncAfterInit);
+		bool asObjectEmitted = EmitAsyncResolutionApi(regions, body, asyncArms);
 		// The keyed resolution surface (Resolve/TryResolve/ResolveAsync over object? key), sharing the __AsObject
 		// helper with the async dispatch above.
 		bool hasKeyedEntries = EmitKeyedResolutionApi(regions, body, context, strict, syncAfterInit, asObjectEmitted);
@@ -505,9 +509,12 @@ internal static partial class Sources
 		}
 
 		// Resolvers region: the per-type internal static resolvers, plus one async by-type resolver per async
-		// collection (whose IAsyncEnumerable<T> shape ResolveAsync serves through the async dispatch arm).
+		// collection (whose IAsyncEnumerable<T> shape ResolveAsync serves through the async dispatch arm) that does
+		// not join the arm of its only service.
 		EmitInstanceResolvers(resolvers, body, context, instances, names, syncAfterInit);
-		foreach ((ServiceMembers collection, string method) in AsyncByTypeCollections(names, serviceToIndex, syncAfterInit))
+		HashSet<string> joinedAsync = JoinedAsyncServices(asyncArms);
+		foreach ((ServiceMembers collection, string method) in AsyncByTypeCollections(names, serviceToIndex, syncAfterInit)
+			         .Where(entry => !joinedAsync.Contains(entry.Collection.Service)))
 		{
 			Separate(resolvers);
 			EmitAsyncCollectionResolver(resolvers, body, collection, method, names, instances);
