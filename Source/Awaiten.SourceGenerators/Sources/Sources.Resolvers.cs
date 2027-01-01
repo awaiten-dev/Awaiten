@@ -230,16 +230,14 @@ internal static partial class Sources
 	}
 
 	/// <summary>
-	///     The by-type async dispatch arms, each with the call that produces its task over the resolving scope <c>__s</c>
-	///     and the token <c>__ct</c>: one per unkeyed service key of each async-tainted, non-parameterized service (its
-	///     memoizing async resolver) and one for the <c>Owned&lt;T&gt;</c> over it, plus one
-	///     <c>IAsyncEnumerable&lt;T&gt;</c> arm per async collection. Each carries the guidance a root-withheld arm
-	///     throws off the Root (null when not withheld).
+	///     The by-type async dispatch arms: one per unkeyed service key of each async-tainted, non-parameterized service
+	///     (its memoizing async resolver) and one for the <c>Owned&lt;T&gt;</c> over it, plus one
+	///     <c>IAsyncEnumerable&lt;T&gt;</c> arm per async collection.
 	/// </summary>
-	private static List<(string Service, string Call, string? RootWithheldMessage)> BuildAsyncArms(
+	private static List<AsyncArm> BuildAsyncArms(
 		InstanceModel[] instances, Names names, Dictionary<ServiceKey, int> serviceToIndex, bool strict, bool syncAfterInit)
 	{
-		List<(string Service, string Call, string? RootWithheldMessage)> arms = new();
+		List<AsyncArm> arms = new();
 		for (int i = 0; i < instances.Length; i++)
 		{
 			// A parameterized service is built fresh from its runtime arguments, which by-type ResolveAsync cannot
@@ -276,13 +274,13 @@ internal static partial class Sources
 			// Keyed registrations are reached only by [FromKey] injection, never by-type resolution.
 			foreach (string service in instances[i].ListedServices.Where(serviceKey => serviceKey.Key is null).Select(serviceKey => serviceKey.Service))
 			{
-				arms.Add((service, call, rootWithheld ? AsyncRootWithheldMessage(service) : null));
+				arms.Add(new AsyncArm(service, call, rootWithheld ? AsyncRootWithheldMessage(service) : null, service));
 				// The Owned<T> handle awaits the service into a throwaway scope, as Task<Owned<T>> does. A requesting-type
 				// factory has none (AWT186), and a registration of Owned<T> itself owns its slot.
 				string owned = $"global::Awaiten.Owned<{service}>";
 				if (!instances[i].IsRequestingTypeFactory && !serviceToIndex.ContainsKey(new ServiceKey(owned, null)))
 				{
-					arms.Add((owned, $"__s.__OwnedAsync<{service}>({AsyncOwnedInner(service, instances[i], i, names, rootOwned)}, __ct)", null));
+					arms.Add(new AsyncArm(owned, $"__s.__OwnedAsync<{service}>({AsyncOwnedInner(service, instances[i], i, names, rootOwned)}, __ct)", null, service));
 				}
 			}
 		}
@@ -303,11 +301,31 @@ internal static partial class Sources
 			bool rootWithheld = membership.Collections.TryGetValue(collectionKey, out List<int>? members)
 			                    && members.Any(member => IsFuncWithheld(instances, member, serviceToIndex, membership, strict));
 			// An async collection resolver is emitted on the base Scope (never root-owned), so it is called with __s.
-			arms.Add((shape, $"{method}(__s, __ct)", rootWithheld ? CollectionAsyncRootWithheldMessage(shape) : null));
+			arms.Add(new AsyncArm(shape, $"{method}(__s, __ct)", rootWithheld ? CollectionAsyncRootWithheldMessage(shape) : null,
+				IsSole(collection.Service, names, serviceToIndex) ? collection.Service : null));
 		}
 
-		return WithoutUnlisted(arms, instances, arm => arm.Service);
+		return WithoutUnlisted(arms, instances, arm => arm.Type);
 	}
+
+	/// <summary>
+	///     One entry of the async by-type table: the requested <see cref="Type" />, the <see cref="Call" /> that produces
+	///     its task over the resolving scope <c>__s</c> and the token <c>__ct</c>, and the guidance a root-withheld entry
+	///     throws off the Root (null when not withheld). <see cref="Service" /> is the service whose single registration
+	///     the entry builds, or null for a collection of several.
+	/// </summary>
+	private readonly record struct AsyncArm(string Type, string Call, string? RootWithheldMessage, string? Service);
+
+	/// <summary>
+	///     The services whose resolver, <c>Owned&lt;T&gt;</c> and <c>IAsyncEnumerable&lt;T&gt;</c> arms the
+	///     <c>__AddAsyncSlots</c> helper registers in one call: those with one registration that offer all three
+	///     unconditionally. Their collection needs no resolver of its own.
+	/// </summary>
+	private static HashSet<string> JoinedAsyncServices(List<AsyncArm> arms)
+		=> new(arms.Where(arm => arm is { Service: not null, RootWithheldMessage: null, })
+			.GroupBy(arm => arm.Service!)
+			.Where(group => group.Count() == 3)
+			.Select(group => group.Key), StringComparer.Ordinal);
 
 	/// <summary>
 	///     Emits the asynchronous <c>ResolveAsync(Type)</c> on the base <c>Scope</c> (inherited by the
@@ -320,14 +338,12 @@ internal static partial class Sources
 	///     Whether the <c>__AsObject</c> Task-to-<c>Task&lt;object&gt;</c> helper was emitted (it is when any
 	///     async arm exists), so the keyed dispatch can share it instead of emitting a duplicate.
 	/// </returns>
-	private static bool EmitAsyncResolutionApi(ApiRegions regions, int depth, InstanceModel[] instances, Names names, Dictionary<ServiceKey, int> serviceToIndex, bool strict, bool syncAfterInit)
+	private static bool EmitAsyncResolutionApi(ApiRegions regions, int depth, List<AsyncArm> arms)
 	{
 		const string task = "global::System.Threading.Tasks.Task";
 		(StringBuilder members, StringBuilder fields, StringBuilder helpers) = regions;
 		StringBuilder builder = members;
 		Separate(members);
-
-		List<(string Service, string Call, string? RootWithheldMessage)> arms = BuildAsyncArms(instances, names, serviceToIndex, strict, syncAfterInit);
 
 		AppendXmlSummary(builder, depth,
 			"Asynchronously resolves the service registered for <paramref name=\"serviceType\" />, awaiting any async initialization.");
@@ -380,8 +396,9 @@ internal static partial class Sources
 	///     table fields are routed into <paramref name="fields" />, the slot type and <c>__BuildAsyncBuckets</c> into
 	///     <paramref name="helpers" />.
 	/// </summary>
-	private static void EmitAsyncBucketDispatch(StringBuilder fields, StringBuilder helpers, int depth, List<(string Service, string Call, string? RootWithheldMessage)> arms)
+	private static void EmitAsyncBucketDispatch(StringBuilder fields, StringBuilder helpers, int depth, List<AsyncArm> arms)
 	{
+		const string list = "global::System.Collections.Generic.List<__AsyncBucket>";
 		const string func = "global::System.Func<Scope, global::System.Threading.CancellationToken, global::System.Threading.Tasks.Task<object>>";
 		int bucketCount = BucketCount(arms.Count);
 
@@ -407,19 +424,50 @@ internal static partial class Sources
 		AppendXmlSummary(helpers, depth, "Builds the async by-type dispatch table.");
 		Indent(helpers, depth).AppendLine("private static __AsyncBucket[] __BuildAsyncBuckets()");
 		Indent(helpers, depth).AppendLine("{");
-		Indent(helpers, depth + 1).AppendLine("__AsyncBucket[] __entries =");
-		Indent(helpers, depth + 1).AppendLine("{");
-		foreach ((string service, string call, string? rootWithheldMessage) in arms)
+		Indent(helpers, depth + 1).Append(list).Append(" __entries = new ").Append(list).Append("(").Append(arms.Count).AppendLine(");");
+		HashSet<string> joined = JoinedAsyncServices(arms);
+		foreach ((string type, string call, string? rootWithheldMessage, string? service) in arms)
 		{
+			bool joins = service is not null && joined.Contains(service);
+			if (joins && type != service)
+			{
+				continue;
+			}
+
 			string resolve = rootWithheldMessage is not null
 				? $"static (__s, __ct) => __s is Root ? throw new global::System.InvalidOperationException({rootWithheldMessage}) : __AsObject({call})"
 				: $"static (__s, __ct) => __AsObject({call})";
-			Indent(helpers, depth + 2).Append("new __AsyncBucket(typeof(").Append(service).Append("), ").Append(resolve).AppendLine("),");
+			Indent(helpers, depth + 1).Append(joins ? $"__AddAsyncSlots<{service}>(__entries, " : "__entries.Add(")
+				.Append("new __AsyncBucket(typeof(").Append(type).Append("), ").Append(resolve).AppendLine("));");
 		}
 
-		Indent(helpers, depth + 1).AppendLine("};");
 		helpers.AppendLine();
 		EmitBucketDistribution(helpers, depth + 1, "__AsyncBucket", "__asyncBucketCount");
+		Indent(helpers, depth).AppendLine("}");
+		if (joined.Count > 0)
+		{
+			EmitAsyncSlotsHelper(helpers, depth, list);
+		}
+	}
+
+	/// <summary>
+	///     Emits the <c>__AddAsyncSlots</c> helper, which adds the arm of an async-initialized service with one
+	///     registration and derives the <c>Owned&lt;T&gt;</c> and <c>IAsyncEnumerable&lt;T&gt;</c> over it, so all such
+	///     services share one body instead of a closure and an async collection resolver each.
+	/// </summary>
+	private static void EmitAsyncSlotsHelper(StringBuilder helpers, int depth, string list)
+	{
+		const string owned = "global::Awaiten.Owned<T>";
+		helpers.AppendLine();
+		AppendXmlSummary(helpers, depth,
+			"Adds the slot of an async-initialized service with one registration and the <c>Owned</c> and <c>IAsyncEnumerable</c> shapes over it.");
+		Indent(helpers, depth).Append("private static void __AddAsyncSlots<T>(").Append(list).AppendLine(" __entries, __AsyncBucket __bare)");
+		Indent(helpers, depth).AppendLine("{");
+		Indent(helpers, depth + 1).AppendLine("__entries.Add(__bare);");
+		Indent(helpers, depth + 1).Append("__entries.Add(new __AsyncBucket(typeof(").Append(owned)
+			.Append("), (__s, __ct) => __AsObject(__s.__OwnedAsync<T>(async (__o, __c) => (T)await __bare.Resolve(__o, __c).ConfigureAwait(false), __ct))));").AppendLine();
+		Indent(helpers, depth + 1).Append("__entries.Add(new __AsyncBucket(typeof(").Append(AwaitenGenerator.AsyncEnumerableShapeType("T"))
+			.AppendLine("), async (__s, __ct) => new __AsyncArray<T>(new T[] { (T)await __bare.Resolve(__s, __ct).ConfigureAwait(false) })));");
 		Indent(helpers, depth).AppendLine("}");
 	}
 

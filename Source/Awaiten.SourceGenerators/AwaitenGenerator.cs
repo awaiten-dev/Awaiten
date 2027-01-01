@@ -722,7 +722,8 @@ public sealed partial class AwaitenGenerator : IIncrementalGenerator
 			new EquatableArray<SkippedRegistration>(graph.Factories.HiddenProperties.ToArray()),
 			GrantsInternalsVisibleTo(compilation.Assembly) ? new EquatableArray<SkippedRegistration>(graph.Factories.HookSkips.ToArray()) : default,
 			DeclaresNotNullWhen: declaresNotNullWhen,
-			ConventionWrappers: new EquatableArray<ConventionWrapper>(graph.Factories.ConventionWrappers.ToArray()));
+			ConventionWrappers: new EquatableArray<ConventionWrapper>(graph.Factories.ConventionWrappers.ToArray()),
+			HasTrimAnnotations: TrimAnnotationSupport(compilation));
 		return model.HasErrors ? model : VerifyDependencies(model, LocationInfo.From(containerSymbol.Locations.FirstOrDefault()));
 	}
 

@@ -704,7 +704,7 @@ public class ModuleTests
 			.Because("re-registering the same implementation coalesces into one instance without conflicts");
 		string source = result.Sources["Awaiten.MyCode.MyContainer.g.cs"];
 
-		await That(source).Contains("new global::MyCode.IClock[] { Root.ResolveModuleClock(__s.__root) }")
+		await That(source).Contains("__AddSoleService<global::MyCode.IClock>(__entries, new __Bucket(typeof(global::MyCode.IClock), static __s => Root.ResolveModuleClock(__s.__root), false)")
 			.Because("the duplicate import does not duplicate the collection membership either");
 	}
 
