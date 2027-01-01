@@ -1013,8 +1013,8 @@ partial class AwaitenGenerator
 	/// <summary>
 	///     Whether the build of <paramref name="module" /> reports its <c>[Decorate]</c> mistakes that are wrong for every
 	///     importer (see <see cref="ReportModuleDecoratorMistakes" />), so a container does not repeat them: a module of
-	///     this compilation, or one of another assembly that recorded them. A module built by an older generator records
-	///     nothing, so its consumers still report them.
+	///     this compilation, or one of another assembly that recorded them. A module whose build generated only its format
+	///     version, because AWT243 was suppressed, records nothing, so its consumers still report them.
 	/// </summary>
 	private static bool ReportsOwnDecoratorMistakes(INamedTypeSymbol module, Compilation compilation)
 		=> SymbolEqualityComparer.Default.Equals(module.ContainingAssembly, compilation.Assembly)

@@ -683,26 +683,6 @@ partial class AwaitenGenerator
 	}
 
 	/// <summary>
-	///     Reports AWT154 once per record for a <c>[GeneratedScanRegistration]</c> of <paramref name="module" /> that
-	///     this container cannot read, because another version of the generator wrote it.
-	/// </summary>
-	private static void ReportUnreadableScanRecord(LifetimeCollectionContext context, INamedTypeSymbol module, ITypeSymbol? service, string? factory, Location? location)
-	{
-		DiagnosticInfo diagnostic = new(
-			Diagnostics.ModuleScanRecordUnreadable,
-			LocationInfo.From(location),
-			new EquatableArray<string>([
-				Display(module.ToDisplayString(FullyQualified)),
-				Display(service?.ToDisplayString(FullyQualified) ?? "?"),
-				factory ?? "null",
-			]));
-		if (!context.Diagnostics.Contains(diagnostic))
-		{
-			context.Diagnostics.Add(diagnostic);
-		}
-	}
-
-	/// <summary>
 	///     A registration of <paramref name="owner" /> rewritten to call the wrappers the owner generates for its
 	///     <c>Factory</c> or <c>Instance</c> member and its lifecycle hooks (see <see cref="CollectModuleMemberWrappers" />
 	///     and <see cref="RecordBaseWrappers" />), for each member this compilation cannot reach while it can reach the
@@ -912,9 +892,7 @@ partial class AwaitenGenerator
 	///     attribute that names the alias of a match the module builds through an instance handle (see
 	///     <see cref="ScanInstanceHandleOf" />) registers the handle once per module, as a dependency-only service built
 	///     by the module's scan factory with the scan's lifetime, hooks and traits, and the match as the alias that serves
-	///     its service from the handle, as a module registration built through a handle is (see <see cref="ThroughHandle" />). An
-	///     attribute of an imported module that is malformed, or that names neither a generated member nor a skipped
-	///     match, was written by another version of the generator and is dropped after reporting AWT154.
+	///     its service from the handle, as a module registration built through a handle is (see <see cref="ThroughHandle" />).
 	/// </summary>
 	private static bool CollectGeneratedScanRegistration(
 		AttributeData attribute,
@@ -941,11 +919,6 @@ partial class AwaitenGenerator
 		    || attribute.ConstructorArguments.Length != 1
 		    || attribute.ConstructorArguments[0].Value is not string factory)
 		{
-			if (origin is not null)
-			{
-				ReportUnreadableScanRecord(context, origin, attributeClass.TypeArguments.FirstOrDefault(), null, location);
-			}
-
 			return true;
 		}
 
@@ -991,8 +964,8 @@ partial class AwaitenGenerator
 			}
 		}
 
-		// A library built before the generator reported these leaves them all unset: the traits stay unknown then,
-		// and the factory's return type decides as for any factory.
+		// The module sets none of these for a match without any of them: the traits stay unknown then, and the
+		// factory's return type decides as for any factory.
 		ImplementationTraits traits = new(
 			new EquatableArray<string>(asyncInitializers),
 			NamedFlag(attribute, "Disposable"),
@@ -1062,12 +1035,6 @@ partial class AwaitenGenerator
 					: $"change the module so its [Scan] can generate a factory for '{Display(implementation.ToDisplayString(FullyQualified))}'");
 			}
 
-			return true;
-		}
-
-		if (origin is not null && MembersNamed(origin, factory).IsEmpty)
-		{
-			ReportUnreadableScanRecord(context, origin, service, factory, location);
 			return true;
 		}
 

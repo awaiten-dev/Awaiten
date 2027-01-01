@@ -212,23 +212,10 @@ internal readonly record struct ImplementationTraits(EquatableArray<string> Asyn
 	public bool IsEmpty => AsyncInitializers.Count == 0 && !Disposable && !AsyncDisposable;
 
 	/// <summary>
-	///     Whether the convention of <paramref name="type" /> with <paramref name="method" /> runs on the implementation,
-	///     by its type alone when the methods are not recorded.
+	///     Whether the convention of <paramref name="type" /> with <paramref name="method" /> runs on the implementation.
 	/// </summary>
 	public bool Runs(string type, string method)
-	{
-		string[] types = AsyncInitializers.AsArray();
-		string[] methods = AsyncInitializerMethods.AsArray();
-		for (int index = 0; index < types.Length; index++)
-		{
-			if (types[index] == type && (methods.Length != types.Length || methods[index] == method))
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
+		=> AsyncInitializers.AsArray().Zip(AsyncInitializerMethods.AsArray(), (convention, name) => convention == type && name == method).Contains(true);
 }
 
 /// <summary>

@@ -1,7 +1,5 @@
 using System.Linq;
 using System.Text.RegularExpressions;
-using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
 
 namespace Awaiten.SourceGenerators.Tests;
 
@@ -106,9 +104,6 @@ public partial class ModuleRequestingTypeTests
 
 	[GeneratedRegex(@"\.(\w+_RequestingType)(?:<(.+)>)?\(\)$")]
 	private static partial Regex RequestingTypeCall();
-
-	[GeneratedRegex(@"(?:[^\n]*///[^\n]*\n){4}[^\n]*_RequestingType\(\)[^\n]*\n\r?\n")]
-	private static partial Regex RequestingTypeMethod();
 
 	private static async Task AgreeEverywhere(string library, string consumer, params string[] expected)
 	{
@@ -308,27 +303,6 @@ public partial class ModuleRequestingTypeTests
 			        """, "[Singleton<IBrewer>(Factory = nameof(MakeBrewer))]", "    internal static Brewer MakeBrewer(Log log) => new();"),
 			Consumer(""),
 			"global::Lib.IBrewer");
-
-	[Test]
-	public async Task ModuleBuiltWithoutTheMethod_KeepsTheTypeItsFactoryReturns()
-	{
-		string library = Library("""
-		                         public interface IKettle { }
-		                         internal sealed class Kettle : IKettle { public Kettle(Log log) { } }
-		                         """, "[Singleton<Kettle, IKettle>]");
-		(Compilation generated, _) = Generator.RunGenerator(library, [], [], "ReferencedAssembly");
-		SyntaxTree module = generated.SyntaxTrees.Single(tree => tree.FilePath.Contains("ModuleScan"));
-		string older = RequestingTypeMethod().Replace(module.ToString(), "");
-		Compilation olderLibrary = generated.ReplaceSyntaxTree(module, CSharpSyntaxTree.ParseText(older, (CSharpParseOptions)module.Options));
-
-		(Compilation output, GeneratorDriverRunResult run) = Generator.RunGenerator(Consumer(""), [Generator.EmitToReference(olderLibrary),], []);
-		string container = run.Results.SelectMany(result => result.GeneratedSources).Single(source => source.HintName.EndsWith(".Shop.g.cs", StringComparison.Ordinal)).SourceText.ToString();
-
-		await That(older).DoesNotContain("_RequestingType");
-		await That(output.GetDiagnostics()).IsEmpty();
-		await That(container).Contains("Registration_Kettle_2655994a(ResolveLog(__s, typeof(global::Lib.IKettle)))")
-			.Because("a module built by an older generator carries no method for the implementation, so the container passes the type the factory returns, as before");
-	}
 
 	[Test]
 	public async Task ModuleFactory_ReturnsTheImplementationItBuilds()

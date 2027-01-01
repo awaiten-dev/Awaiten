@@ -1,8 +1,10 @@
+using Microsoft.CodeAnalysis.CSharp;
+
 namespace Awaiten.SourceGenerators.Tests;
 
 /// <summary>
 ///     A mistake of a module's <c>[Decorate]</c> that is wrong for every importer: the module's own build reports it,
-///     and a container that imports the module does not repeat it, unless the module was built without a generator that does.
+///     and a container that imports the module does not repeat it, unless the module carries no record of it.
 /// </summary>
 public class ModuleDecoratorMistakeTests
 {
@@ -88,7 +90,36 @@ public class ModuleDecoratorMistakeTests
 		GeneratorResult result = Generator.RunWithReferencedAssembly(Library(decorate, decorator), ExternalContainer);
 
 		await That(result.Diagnostics).HasSingle().Which.Satisfies(diagnostic => diagnostic.Contains(id) && diagnostic.StartsWith("(7,2)"))
-			.Because("a module built by an older generator records nothing, so the importer still reports the mistake at its [Import]");
+			.Because("the module records nothing, so the importer still reports the mistake at its [Import]");
+	}
+
+	[Test]
+	public async Task OfAModuleWhoseBuildSuppressesAwt243_IsReportedByTheImporter()
+	{
+		const string library = """
+			using Awaiten;
+
+			namespace Lib
+			{
+			    public interface IKettle { }
+			    public sealed class Kettle : IKettle { }
+			    public sealed class LoggingKettle : IKettle { public LoggingKettle(IKettle inner) { } }
+			    internal interface IFilter { }
+
+			    [Module]
+			    [Singleton(typeof(Kettle), typeof(IKettle))]
+			    [Singleton(typeof(IFilter), Factory = "CreateFilter")]
+			    [Decorate(typeof(LoggingKettle), typeof(IKettle), Keys = new object[0])]
+			    public static partial class KettleModule { private static IFilter CreateFilter() => null; }
+			}
+			""";
+
+		GeneratorResult alone = Generator.Run(LanguageVersion.CSharp8, library);
+		GeneratorResult external = Generator.RunWithGeneratedReferencedAssembly(LanguageVersion.CSharp8, library, LanguageVersion.Latest, ExternalContainer);
+
+		await That(alone.Diagnostics).HasSingle().Which.Contains("AWT243");
+		await That(external.Diagnostics).HasSingle().Which.Satisfies(diagnostic => diagnostic.Contains("AWT123") && diagnostic.StartsWith("(7,2)"))
+			.Because("AWT243 leaves only the format version on the module, so its build neither reports nor records the mistake");
 	}
 
 	[Test]

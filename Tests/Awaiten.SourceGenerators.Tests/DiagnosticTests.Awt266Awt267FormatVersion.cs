@@ -180,6 +180,18 @@ public partial class DiagnosticTests
 		}
 
 		[Test]
+		[Arguments(null, "AWT266")]
+		[Arguments(Generator.FormatVersion + 1, "AWT267")]
+		public async Task SuppressedInTheImportingProject_StillLeavesTheContainerAShell(int? formatVersion, string id)
+		{
+			GeneratorResult result = Generator.RunWithReferencedAssembly(Library, $"#pragma warning disable {id}\n{Importer}", formatVersion);
+
+			await That(result.Diagnostics).IsEmpty();
+			await That(result.Sources.Values).HasSingle().Which.Contains("has registration errors")
+				.Because("the container must not build a graph from generated code it cannot read");
+		}
+
+		[Test]
 		public async Task DoesNotReportInTheSameCompilation()
 		{
 			GeneratorResult result = Generator.Run(Library + """

@@ -1,7 +1,4 @@
-using System.Linq;
 using System.Text.RegularExpressions;
-using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
 
 namespace Awaiten.SourceGenerators.Tests;
 
@@ -70,9 +67,6 @@ public partial class DiagnosticTests
 
 		[GeneratedRegex("public const string EmptyCollection_IThing_[0-9a-f]{8} = \"Lib\\.Counting\\\\nLib\\.IThing\";")]
 		private static partial Regex Record();
-
-		[GeneratedRegex("public const string EmptyCollection_[^;]*;")]
-		private static partial Regex AnyRecord();
 
 		[GeneratedRegex(@"Decorator_Counting_[0-9a-f]{8}\(Root\.ResolveIBrew\(__s\.__root\), new global::Lib\.IThing\[\] \{ Root\.Resolve\w+\(__s\.__root\) \}\)")]
 		private static partial Regex DecoratorWithPassedCollection();
@@ -380,22 +374,6 @@ public partial class DiagnosticTests
 
 			await That(result.Diagnostics).HasSingle().Which.Satisfies(diagnostic => diagnostic.Contains("AWT252") && diagnostic.Contains("'Lib.BrewModule' passes 'Lib.Counting' an empty collection of 'Lib.IThing'"))
 				.Because("the extending container builds the inherited decorator through the module's factory too, while it registers the element itself");
-		}
-
-		[Test]
-		public async Task AModuleBuiltByAnOlderGenerator_IsNotReported()
-		{
-			(Compilation generated, _) = Generator.RunGenerator(Library1(), [], [], "Library1");
-			SyntaxTree[] olderOutput = generated.SyntaxTrees
-				.Select(tree => tree.WithChangedText(Microsoft.CodeAnalysis.Text.SourceText.From(AnyRecord().Replace(tree.GetText().ToString(), ""))))
-				.ToArray();
-			MetadataReference library1 = Generator.EmitToReference(CSharpCompilation.Create(
-				"Library1", olderOutput, References.For([]), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)));
-			(Compilation library2, _) = Generator.RunGenerator(Library2(), [library1,], [], "Library2");
-			(Compilation output, GeneratorDriverRunResult run) = Generator.RunGenerator(App, [library1, Generator.EmitToReference(library2),], []);
-
-			await That(run.Diagnostics.Concat(output.GetDiagnostics()).Where(diagnostic => diagnostic.Severity >= DiagnosticSeverity.Warning)).IsEmpty()
-				.Because("a module without the record behaves as before, so the container calls its factory without a diagnostic");
 		}
 	}
 }

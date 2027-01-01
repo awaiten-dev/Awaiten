@@ -497,7 +497,7 @@ partial class AwaitenGenerator
 	private static string SeveralExposuresReason(IEnumerable<INamedTypeSymbol> services)
 		=> $"{SeveralExposuresPrefix}{string.Join(", ", services.Select(service => Display(service.ToDisplayString(FullyQualified))))}), which it leaves to the assemblies it grants InternalsVisibleTo, since the generated handle a factory needs would split the instance such an assembly shares with its own registration of it";
 
-	/// <summary>The start of <see cref="SeveralExposuresReason" />, also of the shorter reason an older generator recorded.</summary>
+	/// <summary>The start of <see cref="SeveralExposuresReason" />.</summary>
 	private const string SeveralExposuresPrefix = "it is exposed under several services (";
 
 	/// <summary>The record of a match the module emits no factory for (see <see cref="ScanSkip" />).</summary>

@@ -251,7 +251,7 @@ partial class AwaitenGenerator
 
 				if (GeneratedFactoryNamed(module, ClosingRegistrationName(handle.Name), compilation) is null)
 				{
-					faults[handleType] = $"the module registers '{Display(definition)}', but generated no factory that closes it over that type because {RecordedText(handle, "RegistrationSkipped") ?? "its assembly was compiled with another version of the Awaiten source generator"}; import '{Display(definition)}' from the host with [ImportService(typeof({Display(definition)}))]";
+					faults[handleType] = $"the module registers '{Display(definition)}', but generated no factory that closes it over that type because {RecordedText(handle, "RegistrationSkipped")}; import '{Display(definition)}' from the host with [ImportService(typeof({Display(definition)}))]";
 					continue;
 				}
 
