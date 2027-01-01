@@ -2514,6 +2514,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 14:06:39 2027 \u002B0100",
         "message": "fix: generate compiling code for a container or module nested in a partial interface (#532)"
+      },
+      {
+        "sha": "bf3f805bfe51c706f6aaf9f36cabf44d75ae73be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 14:22:00 2027 \u002B0100",
+        "message": "fix: pass the closed implementation as the requesting type of a closing over an internal type (#533)"
       }
     ],
     "labels": [
@@ -2935,7 +2941,8 @@ window.BENCHMARK_DATA = {
       "e0060cd7",
       "897123da",
       "e37976f0",
-      "96731a68"
+      "96731a68",
+      "bf3f805b"
     ],
     "datasets": [
       {
@@ -3360,7 +3367,8 @@ window.BENCHMARK_DATA = {
           4.858070300519467,
           4.527725902199745,
           6.448753500978152,
-          5.3217481300234795
+          5.3217481300234795,
+          6.499422545943942
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3372,6 +3380,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4223,7 +4232,8 @@ window.BENCHMARK_DATA = {
           4.900205169493954,
           5.881324119865894,
           7.393793000706604,
-          5.636379387761865
+          5.636379387761865,
+          6.7328096606901715
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4235,6 +4245,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -5086,7 +5097,8 @@ window.BENCHMARK_DATA = {
           25.225005267063775,
           27.2835679267134,
           36.38164128150259,
-          32.08737163884299
+          32.08737163884299,
+          31.44142074244363
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5469,6 +5481,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5945,7 +5958,8 @@ window.BENCHMARK_DATA = {
           7.093541430575507,
           9.254509657621384,
           9.859506103854914,
-          10.171474772691727
+          10.171474772691727,
+          11.242699397461754
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5957,6 +5971,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6800,7 +6815,8 @@ window.BENCHMARK_DATA = {
           9.605157740414143,
           8.986554658412933,
           10.750265156229338,
-          10.855959928461484
+          10.855959928461484,
+          12.009993931421867
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6812,6 +6828,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9754,6 +9771,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 14:06:39 2027 \u002B0100",
         "message": "fix: generate compiling code for a container or module nested in a partial interface (#532)"
+      },
+      {
+        "sha": "bf3f805bfe51c706f6aaf9f36cabf44d75ae73be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 14:22:00 2027 \u002B0100",
+        "message": "fix: pass the closed implementation as the requesting type of a closing over an internal type (#533)"
       }
     ],
     "labels": [
@@ -10175,7 +10198,8 @@ window.BENCHMARK_DATA = {
       "e0060cd7",
       "897123da",
       "e37976f0",
-      "96731a68"
+      "96731a68",
+      "bf3f805b"
     ],
     "datasets": [
       {
@@ -10600,7 +10624,8 @@ window.BENCHMARK_DATA = {
           5.447003723184268,
           5.337857184310754,
           7.443677062789599,
-          5.899244872423319
+          5.899244872423319,
+          6.7773110608259834
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10612,6 +10637,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11463,7 +11489,8 @@ window.BENCHMARK_DATA = {
           5.004314209024112,
           6.475084697561605,
           7.300052056709926,
-          5.910796554883321
+          5.910796554883321,
+          6.914880727728208
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11475,6 +11502,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -12326,7 +12354,8 @@ window.BENCHMARK_DATA = {
           25.155308259384974,
           28.00848110658782,
           36.90495457649231,
-          32.1106019616127
+          32.1106019616127,
+          31.416476896830968
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12709,6 +12738,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -13185,7 +13215,8 @@ window.BENCHMARK_DATA = {
           7.0638523282749315,
           9.261150545307569,
           9.80294855684042,
-          10.298039789994558
+          10.298039789994558,
+          11.135640602026667
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -13197,6 +13228,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -14040,7 +14072,8 @@ window.BENCHMARK_DATA = {
           9.588686348001163,
           8.533461056649685,
           14.40489046573639,
-          10.803816797335942
+          10.803816797335942,
+          11.985848718455859
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -14052,6 +14085,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -16994,6 +17028,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 14:06:39 2027 \u002B0100",
         "message": "fix: generate compiling code for a container or module nested in a partial interface (#532)"
+      },
+      {
+        "sha": "bf3f805bfe51c706f6aaf9f36cabf44d75ae73be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 14:22:00 2027 \u002B0100",
+        "message": "fix: pass the closed implementation as the requesting type of a closing over an internal type (#533)"
       }
     ],
     "labels": [
@@ -17415,7 +17455,8 @@ window.BENCHMARK_DATA = {
       "e0060cd7",
       "897123da",
       "e37976f0",
-      "96731a68"
+      "96731a68",
+      "bf3f805b"
     ],
     "datasets": [
       {
@@ -17840,7 +17881,8 @@ window.BENCHMARK_DATA = {
           16.43162704365594,
           18.613954353791016,
           20.860360088944436,
-          19.451651699344318
+          19.451651699344318,
+          18.398303866386414
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -18112,6 +18154,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -18703,7 +18746,8 @@ window.BENCHMARK_DATA = {
           1197.8234179178874,
           1319.4838329315185,
           1459.5227317810059,
-          1484.1322405888484
+          1484.1322405888484,
+          1341.01656443278
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18715,6 +18759,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -19566,7 +19611,8 @@ window.BENCHMARK_DATA = {
           25650.639872233074,
           17235.127386910575,
           31945.394787597656,
-          32056.86747639974
+          32056.86747639974,
+          17217.629653930664
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19996,7 +20042,8 @@ window.BENCHMARK_DATA = {
           28843,
           28842,
           28844,
-          28844
+          28844,
+          28842
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20425,7 +20472,8 @@ window.BENCHMARK_DATA = {
           694.9108375867207,
           599.8213155110677,
           912.5464940388997,
-          867.0146940231323
+          867.0146940231323,
+          579.2396364212036
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -20851,6 +20899,7 @@ window.BENCHMARK_DATA = {
           1464,
           1464,
           1520,
+          1464,
           1464
         ],
         "borderColor": "#1565C0",
@@ -21280,7 +21329,8 @@ window.BENCHMARK_DATA = {
           9360.507211812337,
           9263.340930175782,
           11334.6158009847,
-          11248.55404663086
+          11248.55404663086,
+          8992.390842692057
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -21706,7 +21756,8 @@ window.BENCHMARK_DATA = {
           24764,
           24761,
           24764,
-          24764
+          24764,
+          24761
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -24234,6 +24285,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 14:06:39 2027 \u002B0100",
         "message": "fix: generate compiling code for a container or module nested in a partial interface (#532)"
+      },
+      {
+        "sha": "bf3f805bfe51c706f6aaf9f36cabf44d75ae73be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 14:22:00 2027 \u002B0100",
+        "message": "fix: pass the closed implementation as the requesting type of a closing over an internal type (#533)"
       }
     ],
     "labels": [
@@ -24655,7 +24712,8 @@ window.BENCHMARK_DATA = {
       "e0060cd7",
       "897123da",
       "e37976f0",
-      "96731a68"
+      "96731a68",
+      "bf3f805b"
     ],
     "datasets": [
       {
@@ -25080,7 +25138,8 @@ window.BENCHMARK_DATA = {
           111.74492587493016,
           235.14178492341722,
           142.56075477600098,
-          143.18841104507447
+          143.18841104507447,
+          180.1046619585582
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -25352,6 +25411,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -25943,7 +26003,8 @@ window.BENCHMARK_DATA = {
           11332.940777079264,
           10554.274377187094,
           13665.084035746257,
-          12999.958298819405
+          12999.958298819405,
+          10052.102507527668
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -25955,6 +26016,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -26806,7 +26868,8 @@ window.BENCHMARK_DATA = {
           628692.9030412947,
           395383.871077474,
           771447.6764787947,
-          774041.1910807291
+          774041.1910807291,
+          383929.4857747396
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27236,7 +27299,8 @@ window.BENCHMARK_DATA = {
           701087,
           700325,
           700888,
-          701731
+          701731,
+          681724
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27665,7 +27729,8 @@ window.BENCHMARK_DATA = {
           42753.141540527344,
           35766.99447835286,
           53407.26112874349,
-          52954.8646484375
+          52954.8646484375,
+          35617.63198416574
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -28091,7 +28156,8 @@ window.BENCHMARK_DATA = {
           74508,
           72965,
           75744,
-          74436
+          74436,
+          75188
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -28520,7 +28586,8 @@ window.BENCHMARK_DATA = {
           293079.895438058,
           257853.65501302082,
           352604.48890904017,
-          353527.5427246094
+          353527.5427246094,
+          246429.36617838542
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -28946,7 +29013,8 @@ window.BENCHMARK_DATA = {
           574833,
           571546,
           574833,
-          574833
+          574833,
+          571546
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -31450,6 +31518,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 14:06:39 2027 \u002B0100",
         "message": "fix: generate compiling code for a container or module nested in a partial interface (#532)"
+      },
+      {
+        "sha": "bf3f805bfe51c706f6aaf9f36cabf44d75ae73be",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 14:22:00 2027 \u002B0100",
+        "message": "fix: pass the closed implementation as the requesting type of a closing over an internal type (#533)"
       }
     ],
     "labels": [
@@ -31867,7 +31941,8 @@ window.BENCHMARK_DATA = {
       "e0060cd7",
       "897123da",
       "e37976f0",
-      "96731a68"
+      "96731a68",
+      "bf3f805b"
     ],
     "datasets": [
       {
@@ -32288,7 +32363,8 @@ window.BENCHMARK_DATA = {
           242.81831289927166,
           216.8888040139125,
           292.32594305674235,
-          301.6419162750244
+          301.6419162750244,
+          305.88749861717224
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -32323,6 +32399,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -33143,7 +33220,8 @@ window.BENCHMARK_DATA = {
           534.5172573969915,
           471.21319442528943,
           693.4179430007935,
-          670.4143454687936
+          670.4143454687936,
+          660.6763620376587
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -33155,6 +33233,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -33998,7 +34077,8 @@ window.BENCHMARK_DATA = {
           2750.8143215179443,
           3228.411804326375,
           4045.943035888672,
-          3489.3636133829755
+          3489.3636133829755,
+          3536.7142159598216
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -34377,6 +34457,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -34853,7 +34934,8 @@ window.BENCHMARK_DATA = {
           365.2205266218919,
           357.7357032775879,
           433.6544572512309,
-          460.6193154335022
+          460.6193154335022,
+          459.96892813273837
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -35226,6 +35308,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -35708,7 +35791,8 @@ window.BENCHMARK_DATA = {
           616.4555259432111,
           559.1558025360107,
           751.8021701176962,
-          739.1565523147583
+          739.1565523147583,
+          742.0718290465219
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -35720,6 +35804,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
