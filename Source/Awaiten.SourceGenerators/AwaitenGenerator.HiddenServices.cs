@@ -613,19 +613,16 @@ partial class AwaitenGenerator
 		/// <summary>The concrete classes declared in <paramref name="container" /> and the namespaces and types it contains.</summary>
 		private static IEnumerable<INamedTypeSymbol> ConcreteClasses(INamespaceOrTypeSymbol container)
 		{
-			foreach (ISymbol member in container.GetMembers())
+			foreach (INamespaceOrTypeSymbol nested in NamespacesAndTypesIn(container))
 			{
-				if (member is INamespaceOrTypeSymbol nested)
+				if (nested is INamedTypeSymbol { TypeKind: TypeKind.Class, IsAbstract: false, IsStatic: false, } type)
 				{
-					if (nested is INamedTypeSymbol { TypeKind: TypeKind.Class, IsAbstract: false, IsStatic: false, } type)
-					{
-						yield return type;
-					}
+					yield return type;
+				}
 
-					foreach (INamedTypeSymbol found in ConcreteClasses(nested))
-					{
-						yield return found;
-					}
+				foreach (INamedTypeSymbol found in ConcreteClasses(nested))
+				{
+					yield return found;
 				}
 			}
 		}
@@ -2308,10 +2305,17 @@ partial class AwaitenGenerator
 			=> new(Diagnostics.ModuleParameterNeedsUnbuildableService, taking.Location, new EquatableArray<string>([taking.MessageArgs.AsArray()[0], need,]));
 	}
 
+	/// <summary>
+	///     The namespaces and types declared directly in <paramref name="container" />. Asking a type for all its members
+	///     instead makes the compiler build every method, property and field of it.
+	/// </summary>
+	private static IEnumerable<INamespaceOrTypeSymbol> NamespacesAndTypesIn(INamespaceOrTypeSymbol container)
+		=> container is INamespaceSymbol ns ? ns.GetMembers() : container.GetTypeMembers();
+
 	/// <summary>The classes with the Awaiten attribute <paramref name="attribute" /> declared in <paramref name="ns" /> and its nested namespaces and types.</summary>
 	private static IEnumerable<INamedTypeSymbol> TypesWith(INamespaceOrTypeSymbol ns, string attribute)
 	{
-		foreach (ISymbol member in ns.GetMembers())
+		foreach (INamespaceOrTypeSymbol member in NamespacesAndTypesIn(ns))
 		{
 			if (member is INamespaceSymbol nested)
 			{

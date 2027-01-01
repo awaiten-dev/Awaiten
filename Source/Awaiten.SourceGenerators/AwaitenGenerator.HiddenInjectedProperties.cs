@@ -44,7 +44,7 @@ partial class AwaitenGenerator
 		{
 			List<(string, bool, IAssemblySymbol)> hidden = new();
 			HashSet<string> seen = new(StringComparer.Ordinal);
-			for (INamedTypeSymbol? current = type; current is not null; current = current.BaseType)
+			for (INamedTypeSymbol? current = type; current is not null && DeclaresOrInheritsMarked(current); current = current.BaseType)
 			{
 				seen.UnionWith(current.GetMembers().OfType<IPropertySymbol>().Where(property => !property.IsStatic).Select(property => property.MetadataName));
 				IAssemblySymbol assembly = current.ContainingAssembly;
@@ -59,6 +59,23 @@ partial class AwaitenGenerator
 			}
 
 			return hidden;
+		}
+
+		/// <summary>
+		///     Whether <paramref name="type" /> or one of its base types comes from another assembly with markers. Without
+		///     one there is nothing to report, and building the members of the types is expensive.
+		/// </summary>
+		private bool DeclaresOrInheritsMarked(INamedTypeSymbol type)
+		{
+			for (INamedTypeSymbol? current = type; current is not null; current = current.BaseType)
+			{
+				if (!SymbolEqualityComparer.Default.Equals(current.ContainingAssembly, _compilation.Assembly) && Markers(current.ContainingAssembly).Count > 0)
+				{
+					return true;
+				}
+			}
+
+			return false;
 		}
 
 		private ILookup<string, (string Property, bool Assignable)> Markers(IAssemblySymbol assembly)
