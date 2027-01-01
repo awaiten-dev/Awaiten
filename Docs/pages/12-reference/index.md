@@ -15,6 +15,7 @@ The rest of the docs explain Awaiten one feature at a time, with the coffee shop
 | [Diagnostics](../09-diagnostics.md) | Every `AWT` diagnostic, with its severity, an example that triggers it and the fix. Your IDE links each id there. |
 | [Glossary](./03-glossary.md) | The terms the docs use, such as closing, async-tainted, overridable default or composition root, each in a few sentences. |
 | [Troubleshooting](./04-troubleshooting.md) | Problems that are not a single diagnostic: a generator that does not run, a resolve that throws at run time, a service that resolves to an unexpected implementation, and answers to frequently asked questions. |
+| [Compatibility policy](./05-compatibility.md) | What stays compatible within a major version: the public API, compiled containers, library modules, diagnostics, the supported compiler, target frameworks and assembly versions. |
 
 ## Find it fast
 

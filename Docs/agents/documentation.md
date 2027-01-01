@@ -18,7 +18,7 @@ The sidebar follows the `NN-` prefixes of the files and folders. Keep the prefix
 | `07-hosting/` | The MS.DI bridge with a complete ASP.NET Core example, imported services, migrating from MS.DI. Its `index.md` maps each task to a page and lists the three ways to hand a container to the host. |
 | `09-diagnostics.md` | The catalog of every `AWT` id, with an index table. |
 | `10-benchmarks.mdx`, `11-changelog.mdx` | Rendered from generated data; reached from the navbar and footer, and left out of the sidebar on purpose (`sidebarItemsGenerator` in `docusaurus.config.ts`). |
-| `12-reference/` | Lookup pages: attributes, runtime API, glossary, troubleshooting and FAQ, with an `index.md` that says what each holds. |
+| `12-reference/` | Lookup pages: attributes, runtime API, glossary, troubleshooting and FAQ, compatibility policy, with an `index.md` that says what each holds. |
 
 A page with subpages is a folder with an `index.md` (the page itself) and a `_category_.json` that sets the `label` (and optionally `customProps.description`) but no `link`. A folder without an `index.md` gets `"link": {"type": "generated-index", "description": "..."}` in its `_category_.json`. Never set `collapsed`.
 
