@@ -232,6 +232,31 @@ public partial class DiagnosticTests
 		}
 
 		[Test]
+		public async Task AModuleNestedInAPartialInterface_CarriesTheFormatVersionItself()
+		{
+			GeneratorResult result = Generator.Run("""
+				using Awaiten;
+
+				namespace Lib;
+
+				public sealed class Kettle { }
+
+				public partial interface IOuter
+				{
+				    [Module]
+				    [Singleton<Kettle>]
+				    public static partial class KettleModule { }
+				}
+				""");
+
+			await That(result.Diagnostics).IsEmpty();
+			await That(result.Sources).HasCount(1);
+			await That(result.Sources["Awaiten.ModuleFormat.Lib.IOuter+KettleModule.g.cs"])
+				.Contains("partial class KettleModule").And.DoesNotContain("Awaiten__ModuleFormat_")
+				.Because("the interface can be re-opened like any other partial type, so the module needs no marker type beside it");
+		}
+
+		[Test]
 		public async Task ThePlainModuleOfAProjectBelowCSharp8_StillCompiles()
 		{
 			GeneratorResult result = Generator.Run(LanguageVersion.CSharp7_3, """

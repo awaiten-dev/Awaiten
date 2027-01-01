@@ -1440,7 +1440,12 @@ partial class AwaitenGenerator
 			return symbol.TypeKind == TypeKind.Struct ? "record struct" : "record";
 		}
 
-		return symbol.TypeKind == TypeKind.Struct ? "struct" : "class";
+		return symbol.TypeKind switch
+		{
+			TypeKind.Struct => "struct",
+			TypeKind.Interface => "interface",
+			_ => "class",
+		};
 	}
 
 	/// <summary>
