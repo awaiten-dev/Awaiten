@@ -2979,4 +2979,19 @@ internal static class Diagnostics
 		DiagnosticSeverity.Error,
 		isEnabledByDefault: true,
 		helpLinkUri: HelpLink("AWT267"));
+
+	/// <summary>
+	///     A lifetime registration, <c>[Decorate]</c> or <c>[Composite]</c> names an array type. The container registers
+	///     classes and interfaces only, and builds an array itself from the registrations of its element type, so the
+	///     attribute would silently have no effect. <c>{0}</c> is the array type and <c>{1}</c> names the collection
+	///     interface to use instead, when the array implements one.
+	/// </summary>
+	public static readonly DiagnosticDescriptor ArrayTypeRegistered = new(
+		"AWT268",
+		"Array type cannot be registered",
+		"'{0}' is an array type, but the container registers only classes and interfaces; use {1}a type of your own that holds the array instead",
+		"Awaiten",
+		DiagnosticSeverity.Error,
+		isEnabledByDefault: true,
+		helpLinkUri: HelpLink("AWT268"));
 }

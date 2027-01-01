@@ -813,7 +813,7 @@ partial class AwaitenGenerator
 	///     Reads the implementation and service of a closed lifetime registration, from the generic form's type
 	///     arguments or the <c>typeof</c> form's constructor arguments. Returns <see langword="false" /> when there is
 	///     nothing to register: an argument does not bind, an open <c>typeof</c> pair was recorded as an open
-	///     registration instead, or a closed pair is not assignable (reported).
+	///     registration instead, or a closed pair names an array type or is not assignable (both reported).
 	/// </summary>
 	private static bool TryReadRegistrationTypes(
 		AttributeData attribute,
@@ -823,15 +823,20 @@ partial class AwaitenGenerator
 		[NotNullWhen(true)] out ITypeSymbol? implementation,
 		[NotNullWhen(true)] out ITypeSymbol? service)
 	{
+		Location? location = attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? context.FallbackLocation;
+		implementation = null;
+		service = null;
+		if (NamesArrayType(attribute, attributeClass, location, context.Diagnostics))
+		{
+			return false;
+		}
+
 		if (attributeClass.IsGenericType)
 		{
 			ImmutableArrayGuard(attributeClass.TypeArguments, out implementation, out service);
 			service ??= implementation;
 			return implementation is not null;
 		}
-
-		implementation = null;
-		service = null;
 
 		// The non-generic Type-ctor form, [Transient(typeof(Repository<>), typeof(IRepository<>))], is the only
 		// way to name an open generic, which cannot be a type argument. An open pair is recorded as a template
@@ -849,13 +854,37 @@ partial class AwaitenGenerator
 
 		if (!IsAssignableRegistration(typeofImplementation, typeofService, context.Compilation))
 		{
-			context.Diagnostics.Add(TypeofNotAssignable(
-				typeofImplementation, typeofService, attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? context.FallbackLocation));
+			context.Diagnostics.Add(TypeofNotAssignable(typeofImplementation, typeofService, location));
 			return false;
 		}
 
 		implementation = typeofImplementation;
 		service = typeofService;
+		return true;
+	}
+
+	/// <summary>
+	///     Whether a lifetime registration, <c>[Decorate]</c> or <c>[Composite]</c> names an array type, in the generic or
+	///     the <c>typeof</c> form, after reporting AWT268. Only a one-dimensional array implements a collection interface to
+	///     register instead.
+	/// </summary>
+	private static bool NamesArrayType(AttributeData attribute, INamedTypeSymbol attributeClass, Location? location, List<DiagnosticInfo> diagnostics)
+	{
+		IEnumerable<ITypeSymbol> types = attributeClass.IsGenericType
+			? attributeClass.TypeArguments
+			: attribute.ConstructorArguments.Select(argument => argument.Value).OfType<ITypeSymbol>();
+		if (types.OfType<IArrayTypeSymbol>().FirstOrDefault() is not { } array)
+		{
+			return false;
+		}
+
+		string collectionInterface = array.Rank == 1
+			? $"a collection interface such as 'IReadOnlyList<{Display(array.ElementType.ToDisplayString(FullyQualified))}>' or "
+			: string.Empty;
+		diagnostics.Add(new DiagnosticInfo(
+			Diagnostics.ArrayTypeRegistered,
+			LocationInfo.From(location),
+			new EquatableArray<string>([Display(array.ToDisplayString(FullyQualified)), collectionInterface,])));
 		return true;
 	}
 
@@ -1444,11 +1473,17 @@ partial class AwaitenGenerator
 		List<DiagnosticInfo> Diagnostics);
 
 	/// <summary>
-	///     Whether a <c>[Decorate]</c> or <c>[Composite]</c> names a closed <c>typeof</c> pair whose decorator or composite
-	///     does not implement the service, after reporting AWT206. The generic form's constraint rejects such a pair.
+	///     Whether a <c>[Decorate]</c> or <c>[Composite]</c> names an array type, after reporting AWT268, or a closed
+	///     <c>typeof</c> pair whose decorator or composite does not implement the service, after reporting AWT206. The
+	///     generic form's constraint rejects such a pair.
 	/// </summary>
-	private static bool IsUnassignableContribution(ContributionContext context, AttributeData attribute)
+	private static bool IsInvalidContribution(ContributionContext context, AttributeData attribute, INamedTypeSymbol attributeClass)
 	{
+		if (NamesArrayType(attribute, attributeClass, context.Location, context.Diagnostics))
+		{
+			return true;
+		}
+
 		if (!TryReadTypeofPair(attribute, out INamedTypeSymbol type, out INamedTypeSymbol service)
 		    || type.IsUnboundGenericType
 		    || service.IsUnboundGenericType
@@ -1635,7 +1670,7 @@ partial class AwaitenGenerator
 
 			Location? location = attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? fallbackLocation;
 			ContributionContext contribution = new(module, inherited ? inheritance : null, location, compilation, sameCompilationModules, diagnostics);
-			if (IsUnassignableContribution(contribution, attribute))
+			if (IsInvalidContribution(contribution, attribute, attributeClass))
 			{
 				declarationOrder++;
 				continue;
@@ -1880,7 +1915,7 @@ partial class AwaitenGenerator
 			string? key = NamedKeyArgument(attribute);
 
 			ContributionContext contribution = new(module, inherited ? inheritance : null, location, compilation, sameCompilationModules, diagnostics);
-			if (IsUnassignableContribution(contribution, attribute))
+			if (IsInvalidContribution(contribution, attribute, attributeClass))
 			{
 				continue;
 			}
