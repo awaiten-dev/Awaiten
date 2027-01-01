@@ -2,12 +2,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=8)": {
     "commits": [
       {
-        "sha": "d239caa618774cd004df15926f31e3957d273080",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
-        "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
-      },
-      {
         "sha": "4b2c69aea019daa2fb14042657eb131dd53a88fd",
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
@@ -300,10 +294,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 19:13:01 2027 \u002B0100",
         "message": "perf: ask the compiler for fewer members and attributes in the generator (#534)"
+      },
+      {
+        "sha": "9fbe9c01e044301432f1a730962365cce3faec0c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 19:19:01 2027 \u002B0100",
+        "message": "perf: register a service with one registration in the by-type tables with a single call (#535)"
       }
     ],
     "labels": [
-      "d239caa6",
       "4b2c69ae",
       "df4e1a77",
       "4e9876ab",
@@ -352,14 +351,14 @@ window.BENCHMARK_DATA = {
       "e37976f0",
       "96731a68",
       "bf3f805b",
-      "78a135ef"
+      "78a135ef",
+      "9fbe9c01"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          4.542549440903323,
           5.977105736732483,
           6.764734933009515,
           3.178141187589902,
@@ -408,7 +407,8 @@ window.BENCHMARK_DATA = {
           6.448753500978152,
           5.3217481300234795,
           6.499422545943942,
-          5.392677197089562
+          5.392677197089562,
+          5.447549081842104
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -484,7 +484,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          6.565741826135379,
           8.756871419648329,
           7.415637495426031,
           4.485995542258024,
@@ -533,7 +532,8 @@ window.BENCHMARK_DATA = {
           7.393793000706604,
           5.636379387761865,
           6.7328096606901715,
-          6.141131011644999
+          6.141131011644999,
+          6.72995336411091
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -609,7 +609,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          38.05599779807604,
           52.13068938681057,
           70.87104481458664,
           23.93789128156809,
@@ -658,7 +657,8 @@ window.BENCHMARK_DATA = {
           36.38164128150259,
           32.08737163884299,
           31.44142074244363,
-          32.47549613316854
+          32.47549613316854,
+          27.139755030473072
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -734,7 +734,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          8.181574464837711,
           19.03814271092415,
           10.073873076587915,
           5.550112129251162,
@@ -783,7 +782,8 @@ window.BENCHMARK_DATA = {
           9.859506103854914,
           10.171474772691727,
           11.242699397461754,
-          9.975798615813256
+          9.975798615813256,
+          8.428421809027592
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -859,7 +859,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          9.13791859348615,
           10.644991623503822,
           10.406035270293554,
           6.549756436298291,
@@ -908,7 +907,8 @@ window.BENCHMARK_DATA = {
           10.750265156229338,
           10.855959928461484,
           12.009993931421867,
-          10.886329316667148
+          10.886329316667148,
+          9.212360866367817
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -985,12 +985,6 @@ window.BENCHMARK_DATA = {
   "Resolve (Size=256)": {
     "commits": [
       {
-        "sha": "d239caa618774cd004df15926f31e3957d273080",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
-        "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
-      },
-      {
         "sha": "4b2c69aea019daa2fb14042657eb131dd53a88fd",
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
@@ -1283,10 +1277,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 19:13:01 2027 \u002B0100",
         "message": "perf: ask the compiler for fewer members and attributes in the generator (#534)"
+      },
+      {
+        "sha": "9fbe9c01e044301432f1a730962365cce3faec0c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 19:19:01 2027 \u002B0100",
+        "message": "perf: register a service with one registration in the by-type tables with a single call (#535)"
       }
     ],
     "labels": [
-      "d239caa6",
       "4b2c69ae",
       "df4e1a77",
       "4e9876ab",
@@ -1335,14 +1334,14 @@ window.BENCHMARK_DATA = {
       "e37976f0",
       "96731a68",
       "bf3f805b",
-      "78a135ef"
+      "78a135ef",
+      "9fbe9c01"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          5.401540436914989,
           6.668783921461839,
           7.0220649528006716,
           3.4028908307353656,
@@ -1391,7 +1390,8 @@ window.BENCHMARK_DATA = {
           7.443677062789599,
           5.899244872423319,
           6.7773110608259834,
-          5.97123900268759
+          5.97123900268759,
+          5.34900918922254
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -1467,7 +1467,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          6.410975653678179,
           8.340166322313822,
           7.352535856621606,
           4.3869001514145305,
@@ -1516,7 +1515,8 @@ window.BENCHMARK_DATA = {
           7.300052056709926,
           5.910796554883321,
           6.914880727728208,
-          6.3225262025992075
+          6.3225262025992075,
+          6.467440100652831
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -1592,7 +1592,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          38.12600177526474,
           53.59307856559754,
           69.56097203951616,
           24.137092663691593,
@@ -1641,7 +1640,8 @@ window.BENCHMARK_DATA = {
           36.90495457649231,
           32.1106019616127,
           31.416476896830968,
-          32.5081085840861
+          32.5081085840861,
+          26.853704071961918
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -1717,7 +1717,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          8.420630193100525,
           19.02233999279829,
           9.996022138458033,
           5.724392536282539,
@@ -1766,7 +1765,8 @@ window.BENCHMARK_DATA = {
           9.80294855684042,
           10.298039789994558,
           11.135640602026667,
-          10.0461541056633
+          10.0461541056633,
+          8.16476938701593
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -1842,7 +1842,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          8.271578503342775,
           14.761256336019589,
           14.114763856998511,
           6.645655498972961,
@@ -1891,7 +1890,8 @@ window.BENCHMARK_DATA = {
           14.40489046573639,
           10.803816797335942,
           11.985848718455859,
-          10.846624279022217
+          10.846624279022217,
+          11.522444519400597
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -1968,12 +1968,6 @@ window.BENCHMARK_DATA = {
   "Build (Size=8)": {
     "commits": [
       {
-        "sha": "d239caa618774cd004df15926f31e3957d273080",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
-        "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
-      },
-      {
         "sha": "4b2c69aea019daa2fb14042657eb131dd53a88fd",
         "author": "dependabot[bot]",
         "date": "Thu Dec 10 22:29:17 2026 \u002B0000",
@@ -2266,10 +2260,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 19:13:01 2027 \u002B0100",
         "message": "perf: ask the compiler for fewer members and attributes in the generator (#534)"
+      },
+      {
+        "sha": "9fbe9c01e044301432f1a730962365cce3faec0c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 19:19:01 2027 \u002B0100",
+        "message": "perf: register a service with one registration in the by-type tables with a single call (#535)"
       }
     ],
     "labels": [
-      "d239caa6",
       "4b2c69ae",
       "df4e1a77",
       "4e9876ab",
@@ -2318,14 +2317,14 @@ window.BENCHMARK_DATA = {
       "e37976f0",
       "96731a68",
       "bf3f805b",
-      "78a135ef"
+      "78a135ef",
+      "9fbe9c01"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          15.16490867137909,
           12.922726702690124,
           14.947436845302581,
           19.5393364161253,
@@ -2374,7 +2373,8 @@ window.BENCHMARK_DATA = {
           20.860360088944436,
           19.451651699344318,
           18.398303866386414,
-          15.833067638533455
+          15.833067638533455,
+          11.241824076644011
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -2450,7 +2450,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          1207.944147183345,
           843.1483787536621,
           1127.1965512495774,
           1652.575053914388,
@@ -2499,7 +2498,8 @@ window.BENCHMARK_DATA = {
           1459.5227317810059,
           1484.1322405888484,
           1341.01656443278,
-          1234.1758215586344
+          1234.1758215586344,
+          792.8192067464192
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -2575,7 +2575,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          25033.948908879207,
           18646.29932861328,
           24283.539453125,
           32541.489188058036,
@@ -2624,7 +2623,8 @@ window.BENCHMARK_DATA = {
           31945.394787597656,
           32056.86747639974,
           17217.629653930664,
-          25575.615840366907
+          25575.615840366907,
+          16955.50422566732
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2636,7 +2636,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac memory",
         "unit": "b",
         "data": [
-          27913,
           27909,
           27913,
           27920,
@@ -2685,7 +2684,8 @@ window.BENCHMARK_DATA = {
           28844,
           28844,
           28842,
-          28844
+          28844,
+          28843
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -2700,7 +2700,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          613.2103811899821,
           476.0206157366435,
           551.0309460322062,
           882.6512820879618,
@@ -2749,7 +2748,8 @@ window.BENCHMARK_DATA = {
           912.5464940388997,
           867.0146940231323,
           579.2396364212036,
-          712.4113755544026
+          712.4113755544026,
+          376.5329748471578
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -2782,7 +2782,6 @@ window.BENCHMARK_DATA = {
           1520,
           1520,
           1520,
-          1520,
           1464,
           1520,
           1464,
@@ -2810,7 +2809,8 @@ window.BENCHMARK_DATA = {
           1520,
           1464,
           1464,
-          1464
+          1464,
+          1520
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -2825,7 +2825,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          9059.225262959799,
           7620.056951395671,
           8643.227873738606,
           13131.234243265788,
@@ -2874,7 +2873,8 @@ window.BENCHMARK_DATA = {
           11334.6158009847,
           11248.55404663086,
           8992.390842692057,
-          9494.842656453451
+          9494.842656453451,
+          6550.877707417806
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -2886,7 +2886,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
-          24761,
           24760,
           24760,
           24760,
@@ -2935,6 +2934,7 @@ window.BENCHMARK_DATA = {
           24764,
           24764,
           24761,
+          24764,
           24764
         ],
         "borderColor": "#43A047",
@@ -2950,12 +2950,6 @@ window.BENCHMARK_DATA = {
   },
   "Build (Size=256)": {
     "commits": [
-      {
-        "sha": "d239caa618774cd004df15926f31e3957d273080",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
-        "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
-      },
       {
         "sha": "4b2c69aea019daa2fb14042657eb131dd53a88fd",
         "author": "dependabot[bot]",
@@ -3249,10 +3243,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 19:13:01 2027 \u002B0100",
         "message": "perf: ask the compiler for fewer members and attributes in the generator (#534)"
+      },
+      {
+        "sha": "9fbe9c01e044301432f1a730962365cce3faec0c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 19:19:01 2027 \u002B0100",
+        "message": "perf: register a service with one registration in the by-type tables with a single call (#535)"
       }
     ],
     "labels": [
-      "d239caa6",
       "4b2c69ae",
       "df4e1a77",
       "4e9876ab",
@@ -3301,14 +3300,14 @@ window.BENCHMARK_DATA = {
       "e37976f0",
       "96731a68",
       "bf3f805b",
-      "78a135ef"
+      "78a135ef",
+      "9fbe9c01"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          109.9798132777214,
           88.8097202863012,
           111.34171067816871,
           153.92174082142967,
@@ -3357,7 +3356,8 @@ window.BENCHMARK_DATA = {
           142.56075477600098,
           143.18841104507447,
           180.1046619585582,
-          110.99673147712436
+          110.99673147712436,
+          76.34371624543117
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3433,7 +3433,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          11036.22850748698,
           8894.725835673014,
           10358.442356654576,
           15328.481022135416,
@@ -3482,7 +3481,8 @@ window.BENCHMARK_DATA = {
           13665.084035746257,
           12999.958298819405,
           10052.102507527668,
-          10574.640320914132
+          10574.640320914132,
+          7506.21922454834
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -3558,7 +3558,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          624275.779720052,
           432085.16434151784,
           606498.390764509,
           796979.6667829241,
@@ -3607,7 +3606,8 @@ window.BENCHMARK_DATA = {
           771447.6764787947,
           774041.1910807291,
           383929.4857747396,
-          610102.6608886719
+          610102.6608886719,
+          425253.65771484375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3619,7 +3619,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac memory",
         "unit": "b",
         "data": [
-          679993,
           658772,
           679974,
           659665,
@@ -3668,7 +3667,8 @@ window.BENCHMARK_DATA = {
           700888,
           701731,
           681724,
-          700782
+          700782,
+          701375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -3683,7 +3683,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          37358.395869954424,
           29196.655295817058,
           35999.518607584636,
           54371.154329740086,
@@ -3732,7 +3731,8 @@ window.BENCHMARK_DATA = {
           53407.26112874349,
           52954.8646484375,
           35617.63198416574,
-          40933.50705827986
+          40933.50705827986,
+          24192.092325846355
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3744,7 +3744,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
-          75213,
           73931,
           75222,
           74897,
@@ -3793,7 +3792,8 @@ window.BENCHMARK_DATA = {
           75744,
           74436,
           75188,
-          74978
+          74978,
+          73445
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -3808,7 +3808,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          274277.9510742187,
           222792.52893880208,
           262376.2232747396,
           392517.9632324219,
@@ -3857,7 +3856,8 @@ window.BENCHMARK_DATA = {
           352604.48890904017,
           353527.5427246094,
           246429.36617838542,
-          267382.0702078683
+          267382.0702078683,
+          196277.9340657552
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3869,7 +3869,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
-          573088,
           573092,
           573155,
           573025,
@@ -3918,7 +3917,8 @@ window.BENCHMARK_DATA = {
           574833,
           574833,
           571546,
-          574833
+          574833,
+          574802
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -3933,12 +3933,6 @@ window.BENCHMARK_DATA = {
   },
   "Realistic": {
     "commits": [
-      {
-        "sha": "d239caa618774cd004df15926f31e3957d273080",
-        "author": "dependabot[bot]",
-        "date": "Thu Dec 10 22:28:48 2026 \u002B0000",
-        "message": "chore: Bump Autofac from 9.3.4 to 9.3.5 (#485)"
-      },
       {
         "sha": "4b2c69aea019daa2fb14042657eb131dd53a88fd",
         "author": "dependabot[bot]",
@@ -4232,10 +4226,15 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 19:13:01 2027 \u002B0100",
         "message": "perf: ask the compiler for fewer members and attributes in the generator (#534)"
+      },
+      {
+        "sha": "9fbe9c01e044301432f1a730962365cce3faec0c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 19:19:01 2027 \u002B0100",
+        "message": "perf: register a service with one registration in the by-type tables with a single call (#535)"
       }
     ],
     "labels": [
-      "d239caa6",
       "4b2c69ae",
       "df4e1a77",
       "4e9876ab",
@@ -4284,14 +4283,14 @@ window.BENCHMARK_DATA = {
       "e37976f0",
       "96731a68",
       "bf3f805b",
-      "78a135ef"
+      "78a135ef",
+      "9fbe9c01"
     ],
     "datasets": [
       {
         "label": "Awaiten time",
         "unit": "ns",
         "data": [
-          254.04676088920007,
           273.92372058232627,
           439.8674305166517,
           180.23894160134452,
@@ -4340,7 +4339,8 @@ window.BENCHMARK_DATA = {
           292.32594305674235,
           301.6419162750244,
           305.88749861717224,
-          209.5739723614284
+          209.5739723614284,
+          213.99881683985393
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -4416,7 +4416,6 @@ window.BENCHMARK_DATA = {
         "label": "MsDI time",
         "unit": "ns",
         "data": [
-          573.1523832593646,
           598.6772478103637,
           613.0042394491343,
           425.8466020266215,
@@ -4465,7 +4464,8 @@ window.BENCHMARK_DATA = {
           693.4179430007935,
           670.4143454687936,
           660.6763620376587,
-          460.77058253969466
+          460.77058253969466,
+          469.54385426839195
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -4541,7 +4541,6 @@ window.BENCHMARK_DATA = {
         "label": "Autofac time",
         "unit": "ns",
         "data": [
-          2812.650161234538,
           4414.871527608236,
           4622.958634440104,
           2419.704059328352,
@@ -4590,7 +4589,8 @@ window.BENCHMARK_DATA = {
           4045.943035888672,
           3489.3636133829755,
           3536.7142159598216,
-          3102.952806032621
+          3102.952806032621,
+          3283.6832580566406
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -4666,7 +4666,6 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc time",
         "unit": "ns",
         "data": [
-          367.65387981278553,
           446.8133893330892,
           427.0363019307454,
           277.1834315572466,
@@ -4715,7 +4714,8 @@ window.BENCHMARK_DATA = {
           433.6544572512309,
           460.6193154335022,
           459.96892813273837,
-          346.54304102261864
+          346.54304102261864,
+          359.7953728675842
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -4791,7 +4791,6 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector time",
         "unit": "ns",
         "data": [
-          573.909897668021,
           719.114857228597,
           724.5893383661906,
           434.657703604017,
@@ -4840,7 +4839,8 @@ window.BENCHMARK_DATA = {
           751.8021701176962,
           739.1565523147583,
           742.0718290465219,
-          536.3961101259504
+          536.3961101259504,
+          544.0942459106445
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
