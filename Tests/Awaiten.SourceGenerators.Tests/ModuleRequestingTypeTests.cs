@@ -225,6 +225,49 @@ public partial class ModuleRequestingTypeTests
 			"global::Lib.Repo<int>");
 
 	[Test]
+	[Arguments("public")]
+	[Arguments("internal")]
+	public async Task OpenGenericClosedOverAnInternalType_IsTheClosedImplementationEverywhere(string visibility)
+		=> await AgreeEverywhere(
+			Library($$"""
+			        public interface INotes<T> { }
+			        {{visibility}} sealed class Notes<T> : INotes<T> { public Notes(Log log) { } }
+			        public interface IBrewer { }
+			        internal sealed class Bean { }
+			        internal sealed class Brewer : IBrewer { public Brewer(INotes<Bean> notes) { } }
+			        """, "[Singleton(typeof(Notes<>), typeof(INotes<>))] [Transient<Brewer, IBrewer>]"),
+			Consumer(""),
+			"global::Lib.Notes<global::Lib.Bean>");
+
+	[Test]
+	public async Task OpenGenericPrivateToTheModuleClosedOverAnInternalType_IsTheClosedImplementationEverywhere()
+		=> await AgreeEverywhere(
+			Library("""
+			        public interface INotes<T> { }
+			        public interface IBrewer { }
+			        internal sealed class Bean { }
+			        internal sealed class Brewer : IBrewer { public Brewer(INotes<Bean> notes) { } }
+			        """, "[Singleton(typeof(CoffeeModule.Notes<>), typeof(INotes<>))] [Transient<Brewer, IBrewer>]",
+				"    private sealed class Notes<T> : INotes<T> { public Notes(Log log) { } }"),
+			Consumer(""),
+			"global::Lib.CoffeeModule.Notes<global::Lib.Bean>");
+
+	[Test]
+	public async Task OpenGenericTakingAnotherClosedOverAnInternalType_BothAreTheClosedImplementationEverywhere()
+		=> await AgreeEverywhere(
+			Library("""
+			        public interface IInk<T> { }
+			        public sealed class Ink<T> : IInk<T> { public Ink(Func<Log> log) { } }
+			        public interface INotes<T> { }
+			        public sealed class Notes<T> : INotes<T> { public Notes(IInk<T> ink, Log log) { } }
+			        public interface IBrewer { }
+			        internal sealed class Bean { }
+			        internal sealed class Brewer : IBrewer { public Brewer(INotes<Bean> notes) { } }
+			        """, "[Singleton(typeof(Ink<>), typeof(IInk<>))] [Singleton(typeof(Notes<>), typeof(INotes<>))] [Transient<Brewer, IBrewer>]"),
+			Consumer(""),
+			"global::Lib.Ink<global::Lib.Bean>", "global::Lib.Notes<global::Lib.Bean>");
+
+	[Test]
 	public async Task ImplementationPrivateToTheModule_IsTheRequestingTypeEverywhere()
 		=> await AgreeEverywhere(
 			Library("public interface ISecret { }", "[Singleton<CoffeeModule.Secret, ISecret>]",

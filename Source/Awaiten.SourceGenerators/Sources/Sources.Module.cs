@@ -670,11 +670,13 @@ internal static partial class Sources
 		if (closing.Implementation is { } implementation)
 		{
 			FactoryParameter[] parameters = WithUnusedExactNames(closing.Parameters.AsArray());
+			string factoryName = AwaitenGenerator.ClosingRegistrationName(closing.Name);
 			builder.AppendLine();
+			EmitRequestingType(builder, depth, "public", factoryName, implementation, null, null);
 			AppendXmlSummary(builder, depth,
 				"Generated from a module registration: builds the closing the handle holds from the module's open generic registration,",
 				"so a consuming container in another assembly that keeps the registration shares it without naming the closing.");
-			Indent(builder, depth).Append("public static ").Append(closing.Name).Append(" Registration_").Append(closing.Name).Append('(')
+			Indent(builder, depth).Append("public static ").Append(closing.Name).Append(' ').Append(factoryName).Append('(')
 				.Append(string.Join(", ", parameters.Where(parameter => !parameter.Fixed).Select(MirroredParameter)))
 				.Append(") => new ").Append(closing.Name).Append("(new ").Append(implementation).Append('(')
 				.Append(string.Join(", ", parameters.Select(parameter => parameter.ArgumentExpression))).AppendLine("));");
