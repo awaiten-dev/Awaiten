@@ -2496,6 +2496,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 23:17:47 2026 \u002B0100",
         "message": "build: pin the assembly version of the runtime libraries to the major version (#517)"
+      },
+      {
+        "sha": "897123da1894ca0e80aca41795d48a7cf12548c0",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 10:16:05 2027 \u002B0100",
+        "message": "docs: add the compatibility policy (#528)"
       }
     ],
     "labels": [
@@ -2914,7 +2920,8 @@ window.BENCHMARK_DATA = {
       "11e80a14",
       "31bfc020",
       "084506c8",
-      "e0060cd7"
+      "e0060cd7",
+      "897123da"
     ],
     "datasets": [
       {
@@ -3336,7 +3343,8 @@ window.BENCHMARK_DATA = {
           5.3662874187741965,
           6.4247154125145505,
           4.779280650615692,
-          4.858070300519467
+          4.858070300519467,
+          4.527725902199745
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3348,6 +3356,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4193,7 +4202,8 @@ window.BENCHMARK_DATA = {
           5.409971427917481,
           7.334814748593739,
           8.446095100293556,
-          4.900205169493954
+          4.900205169493954,
+          5.881324119865894
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4205,6 +4215,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -5050,7 +5061,8 @@ window.BENCHMARK_DATA = {
           28.57512710775648,
           67.81857238610586,
           28.260765680899986,
-          25.225005267063775
+          25.225005267063775,
+          27.2835679267134
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5433,6 +5445,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5903,7 +5916,8 @@ window.BENCHMARK_DATA = {
           8.748938751220702,
           9.820648225454184,
           8.259673449609961,
-          7.093541430575507
+          7.093541430575507,
+          9.254509657621384
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5915,6 +5929,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6752,7 +6767,8 @@ window.BENCHMARK_DATA = {
           9.334582135081291,
           10.633804629955973,
           9.118261582085065,
-          9.605157740414143
+          9.605157740414143,
+          8.986554658412933
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6764,6 +6780,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9685,6 +9702,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 23:17:47 2026 \u002B0100",
         "message": "build: pin the assembly version of the runtime libraries to the major version (#517)"
+      },
+      {
+        "sha": "897123da1894ca0e80aca41795d48a7cf12548c0",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 10:16:05 2027 \u002B0100",
+        "message": "docs: add the compatibility policy (#528)"
       }
     ],
     "labels": [
@@ -10103,7 +10126,8 @@ window.BENCHMARK_DATA = {
       "11e80a14",
       "31bfc020",
       "084506c8",
-      "e0060cd7"
+      "e0060cd7",
+      "897123da"
     ],
     "datasets": [
       {
@@ -10525,7 +10549,8 @@ window.BENCHMARK_DATA = {
           5.4522540211677555,
           7.154055767825672,
           5.678628633064883,
-          5.447003723184268
+          5.447003723184268,
+          5.337857184310754
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10537,6 +10562,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11382,7 +11408,8 @@ window.BENCHMARK_DATA = {
           5.5356310073818475,
           7.2482282141080265,
           6.724188683288438,
-          5.004314209024112
+          5.004314209024112,
+          6.475084697561605
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11394,6 +11421,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -12239,7 +12267,8 @@ window.BENCHMARK_DATA = {
           28.133788863817852,
           66.9724240728787,
           29.02449249304258,
-          25.155308259384974
+          25.155308259384974,
+          28.00848110658782
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12622,6 +12651,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -13092,7 +13122,8 @@ window.BENCHMARK_DATA = {
           8.734158766269683,
           9.771169807513555,
           8.24383151105472,
-          7.0638523282749315
+          7.0638523282749315,
+          9.261150545307569
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -13104,6 +13135,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -13941,7 +13973,8 @@ window.BENCHMARK_DATA = {
           9.3996073504289,
           14.356848575174809,
           11.225854704422611,
-          9.588686348001163
+          9.588686348001163,
+          8.533461056649685
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -13953,6 +13986,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -16874,6 +16908,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 23:17:47 2026 \u002B0100",
         "message": "build: pin the assembly version of the runtime libraries to the major version (#517)"
+      },
+      {
+        "sha": "897123da1894ca0e80aca41795d48a7cf12548c0",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 10:16:05 2027 \u002B0100",
+        "message": "docs: add the compatibility policy (#528)"
       }
     ],
     "labels": [
@@ -17292,7 +17332,8 @@ window.BENCHMARK_DATA = {
       "11e80a14",
       "31bfc020",
       "084506c8",
-      "e0060cd7"
+      "e0060cd7",
+      "897123da"
     ],
     "datasets": [
       {
@@ -17714,7 +17755,8 @@ window.BENCHMARK_DATA = {
           20.330958453814187,
           15.110029835786138,
           17.366548047463098,
-          16.43162704365594
+          16.43162704365594,
+          18.613954353791016
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -17986,6 +18028,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -18571,7 +18614,8 @@ window.BENCHMARK_DATA = {
           1566.1951049804688,
           1434.9401347296578,
           1197.1630866710957,
-          1197.8234179178874
+          1197.8234179178874,
+          1319.4838329315185
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18583,6 +18627,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -19428,7 +19473,8 @@ window.BENCHMARK_DATA = {
           22232.644588216146,
           25513.78917518029,
           16981.148069109237,
-          25650.639872233074
+          25650.639872233074,
+          17235.127386910575
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -19855,7 +19901,8 @@ window.BENCHMARK_DATA = {
           27909,
           27913,
           28842,
-          28843
+          28843,
+          28842
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20281,7 +20328,8 @@ window.BENCHMARK_DATA = {
           888.8458657945905,
           548.2330470085144,
           557.2828531265259,
-          694.9108375867207
+          694.9108375867207,
+          599.8213155110677
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -20684,6 +20732,7 @@ window.BENCHMARK_DATA = {
           1520,
           1464,
           1520,
+          1464,
           1464,
           1464,
           1464,
@@ -21130,7 +21179,8 @@ window.BENCHMARK_DATA = {
           12586.74779256185,
           9869.561846923829,
           8694.014787801107,
-          9360.507211812337
+          9360.507211812337,
+          9263.340930175782
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -21553,7 +21603,8 @@ window.BENCHMARK_DATA = {
           24760,
           24760,
           24761,
-          24764
+          24764,
+          24761
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -24063,6 +24114,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 23:17:47 2026 \u002B0100",
         "message": "build: pin the assembly version of the runtime libraries to the major version (#517)"
+      },
+      {
+        "sha": "897123da1894ca0e80aca41795d48a7cf12548c0",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 10:16:05 2027 \u002B0100",
+        "message": "docs: add the compatibility policy (#528)"
       }
     ],
     "labels": [
@@ -24481,7 +24538,8 @@ window.BENCHMARK_DATA = {
       "11e80a14",
       "31bfc020",
       "084506c8",
-      "e0060cd7"
+      "e0060cd7",
+      "897123da"
     ],
     "datasets": [
       {
@@ -24903,7 +24961,8 @@ window.BENCHMARK_DATA = {
           226.59301835695902,
           112.2845257282257,
           189.3448762734731,
-          111.74492587493016
+          111.74492587493016,
+          235.14178492341722
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -25175,6 +25234,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -25760,7 +25820,8 @@ window.BENCHMARK_DATA = {
           14146.849224853515,
           11525.21839250837,
           9687.743483988444,
-          11332.940777079264
+          11332.940777079264,
+          10554.274377187094
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -25772,6 +25833,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -26617,7 +26679,8 @@ window.BENCHMARK_DATA = {
           564491.3591657366,
           633304.6072126116,
           379879.4603841146,
-          628692.9030412947
+          628692.9030412947,
+          395383.871077474
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27044,7 +27107,8 @@ window.BENCHMARK_DATA = {
           678468,
           680114,
           698789,
-          701087
+          701087,
+          700325
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27470,7 +27534,8 @@ window.BENCHMARK_DATA = {
           50039.918736049105,
           39022.08661760603,
           34564.76232096354,
-          42753.141540527344
+          42753.141540527344,
+          35766.99447835286
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -27893,7 +27958,8 @@ window.BENCHMARK_DATA = {
           73056,
           74982,
           73050,
-          74508
+          74508,
+          72965
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -28319,7 +28385,8 @@ window.BENCHMARK_DATA = {
           374654.1568847656,
           301146.7576822917,
           235529.93172200522,
-          293079.895438058
+          293079.895438058,
+          257853.65501302082
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -28742,7 +28809,8 @@ window.BENCHMARK_DATA = {
           572347,
           573043,
           571545,
-          574833
+          574833,
+          571546
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -31228,6 +31296,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Thu Dec 31 23:17:47 2026 \u002B0100",
         "message": "build: pin the assembly version of the runtime libraries to the major version (#517)"
+      },
+      {
+        "sha": "897123da1894ca0e80aca41795d48a7cf12548c0",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 10:16:05 2027 \u002B0100",
+        "message": "docs: add the compatibility policy (#528)"
       }
     ],
     "labels": [
@@ -31642,7 +31716,8 @@ window.BENCHMARK_DATA = {
       "11e80a14",
       "31bfc020",
       "084506c8",
-      "e0060cd7"
+      "e0060cd7",
+      "897123da"
     ],
     "datasets": [
       {
@@ -32060,7 +32135,8 @@ window.BENCHMARK_DATA = {
           299.84250716062695,
           217.27192544937134,
           221.76060364927565,
-          242.81831289927166
+          242.81831289927166,
+          216.8888040139125
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -32095,6 +32171,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -32909,7 +32986,8 @@ window.BENCHMARK_DATA = {
           647.7265303685115,
           480.48806692759194,
           535.4728845868792,
-          534.5172573969915
+          534.5172573969915,
+          471.21319442528943
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -32921,6 +32999,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -33758,7 +33837,8 @@ window.BENCHMARK_DATA = {
           3533.649852459247,
           3543.5761702401296,
           3124.7601753234862,
-          2750.8143215179443
+          2750.8143215179443,
+          3228.411804326375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -34137,6 +34217,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -34607,7 +34688,8 @@ window.BENCHMARK_DATA = {
           446.9178197224935,
           369.7281588872274,
           341.60311892827355,
-          365.2205266218919
+          365.2205266218919,
+          357.7357032775879
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -34980,6 +35062,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -35456,7 +35539,8 @@ window.BENCHMARK_DATA = {
           703.6297847202846,
           549.1559787114461,
           542.1219316891262,
-          616.4555259432111
+          616.4555259432111,
+          559.1558025360107
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -35468,6 +35552,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
