@@ -23,7 +23,10 @@ Containers and modules must be `static partial` classes; a non-static one is a d
 ## Diagnostics
 
 - Descriptors: `Source/Awaiten.SourceGenerators/Diagnostics.cs`, category `Awaiten`, ids `AWT101` upward. A message states the cause and the remedy. One id may have a descriptor per severity when a container option decides it (`AWT118` under strict and loose lifetime safety).
-- Release tracking: `AnalyzerReleases.Unshipped.md` lists every rule so far (`AnalyzerReleases.Shipped.md` is still empty). Add a row with id, severity and a one-line note for each new descriptor.
+- Release tracking: `AnalyzerReleases.Shipped.md` lists the rules of each release, `AnalyzerReleases.Unshipped.md` only what changed since the last one. The build fails when a descriptor does not match them ([file format](https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/Microsoft.CodeAnalysis.Analyzers/ReleaseTrackingAnalyzers.Help.md)). Add a row to the unshipped file, and [move the rows](workflows.md#ci-workflows-githubworkflows) with the next release:
+  - `### New Rules`: id, category, severity and a one-line note for each new descriptor.
+  - `### Changed Rules`: the new and the old category and severity when either changes for a shipped rule.
+  - `### Removed Rules`: the last category and severity of a shipped rule that is no longer reported.
 - Tests: `Tests/Awaiten.SourceGenerators.Tests/DiagnosticTests.AwtNNN<Name>.cs`, typically a nested class per id inside the partial `DiagnosticTests`, with cases that report and cases that must not.
 - Docs: a section with a triggering example and a row in the index of `Docs/pages/09-diagnostics.md`, as [documentation.md](documentation.md#diagnostics) describes.
 
