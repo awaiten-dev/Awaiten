@@ -14,7 +14,7 @@ Correctness is a must. The other goals are strong defaults and win in this order
 - No reflection on any runtime path. The generated code and both libraries stay trim-safe and native-AOT clean; do not add `MakeGenericType`, `Activator` or similar.
 - `Awaiten` has no runtime dependencies (only private build-time packages), except `Microsoft.Bcl.AsyncInterfaces` on netstandard2.0, which brings `IAsyncDisposable` to net48 and other older frameworks. Do not add others. Microsoft.Extensions.DependencyInjection interop belongs in `Awaiten.Extensions.DependencyInjection`.
 - Generated code compiles for every consumer framework, including net48 through the netstandard2.0 asset.
-- Every new diagnostic needs a descriptor in `Diagnostics.cs` with `helpLinkUri: HelpLink("AWTnnn")`, a row in `AnalyzerReleases.Unshipped.md`, a `DiagnosticTests.AwtNNN*.cs` test, and a section and an index row in `Docs/pages/09-diagnostics.md`. Ids are stable; never reuse one.
+- Every new diagnostic needs a descriptor in `Diagnostics.cs` with `helpLinkUri: HelpLink("AWTnnn")`, a row in `AnalyzerReleases.Unshipped.md`, a `DiagnosticTests.AwtNNN*.cs` test, and a section and an index row in `Docs/pages/09-diagnostics.md`. A changed category or severity and a removed rule need a [row there too](Docs/agents/project-structure.md#diagnostics). Ids are stable; never reuse one.
 - Public API changes are deliberate: update the API snapshots in `Tests/Awaiten.Api.Tests` in the same PR. Name public types by role as `CONTRIBUTING.md` describes. Public members carry XML docs.
 - A public type that only generated code emits or reads lives in `Awaiten.Internals`, never next to the types users write in `Awaiten`. It carries `[EditorBrowsable(EditorBrowsableState.Never)]` and a summary that starts with "Infrastructure for generated code.", and the generator names and matches it by that namespace.
 - Within a major version, never add, remove or change a member of an interface that generated code implements: `IAwaitenRoot`, `IAwaitenScope`, `IAwaitenResolver`, `IAwaitenAsyncResolver`, `IAwaitenExternalResolverHost` and the typed `IAwaitenResolver<T>` and `IAwaitenAsyncResolver<T>`. A new base interface adds members too. Add a capability as a new interface; the API snapshot tests fail on any change to these.
@@ -60,7 +60,7 @@ In this repository:
 - Work on a feature branch named after the change type (for example `feat/...`, `fix/...`, `docs/...`) and open a PR against `main`; PRs are squash-merged.
 - Conventional commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`, `ci:`, `build:`, and `!` after the type for a breaking change. The subject becomes the PR title, the body explains why (the diff shows what), one line per paragraph, no co-author or attribution trailers.
 - Never commit `.claude/` or other local agent notes.
-- Releases are pushed to nuget.org from a `v*` tag by the `Build` workflow; do not tag unless asked.
+- Releases are pushed to nuget.org from a `v*` tag by the `Build` workflow; do not tag unless asked, and [move the unshipped analyzer rules](Docs/agents/workflows.md#ci-workflows-githubworkflows) first.
 
 ## References
 

@@ -68,7 +68,7 @@ Every id has one section in `09-diagnostics.md`, under the topic it belongs to:
 - A `**Fix:**` paragraph.
 - A row in the `## Index` table at the top of the page, sorted by id. Its severity is wrapped in `<span className="severity severity--error">Error</span>` or `<span className="severity severity--warning">Warning</span>`, which draws the colored dot in front of it.
 
-Every descriptor in `Diagnostics.cs` passes `helpLinkUri: HelpLink("AWTnnn")`, so the id in the IDE links to its section. An id that is no longer reported leaves the page; its comment in `AnalyzerReleases.Unshipped.md` keeps it from being reused. The page keeps `toc_max_heading_level: 2`: the index table, not the table of contents, lists the ids.
+Every descriptor in `Diagnostics.cs` passes `helpLinkUri: HelpLink("AWTnnn")`, so the id in the IDE links to its section. An id that is no longer reported leaves the page and is never reused: a row under `### Removed Rules` records it, see [release tracking](project-structure.md#diagnostics). The ids retired before 1.0 have a comment in `AnalyzerReleases.Shipped.md` instead. The page keeps `toc_max_heading_level: 2`: the index table, not the table of contents, lists the ids.
 
 ## Before you push
 
