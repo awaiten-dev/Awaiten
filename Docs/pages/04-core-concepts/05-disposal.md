@@ -68,7 +68,7 @@ Dispose with `await using` and Awaiten awaits `DisposeAsync` on every async-disp
 await using CoffeeShop.Root shop = new();
 ```
 
-A scope disposes the same way, also through the `IAwaitenScope` interface, which is `IAsyncDisposable` on every framework. On net48 and other netstandard2.0 consumers, `IAsyncDisposable` comes from `Microsoft.Bcl.AsyncInterfaces`, which Awaiten references there.
+A scope disposes the same way, also through the `IAwaitenScope` interface, which is `IAsyncDisposable` on every framework. On net48 and other netstandard2.0 consumers, `IAsyncDisposable` comes from `Microsoft.Bcl.AsyncInterfaces`, which Awaiten references.
 
 An [`OnRelease` hook](../05-registration/02-lifecycle-hooks.md#asynchronous-release) that returns `Task` or `ValueTask` is awaited the same way, before any instance is disposed.
 

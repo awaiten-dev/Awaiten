@@ -126,6 +126,14 @@ See [AWT102](../09-diagnostics.md#awt102).
 
 **Fix:** Rebuild the container against each new version of the library. A package that ships a container importing a module of another package should depend on exactly the version of that package it was built against. See [Shipping modules from a library](../05-registration/08-modules/01-library-modules.md).
 
+### `Microsoft.Bcl.AsyncInterfaces` is not found
+
+**Symptom:** An app on .NET 8 or later uses a netstandard2.0 library that declares a container, and throws a `FileNotFoundException` for `Microsoft.Bcl.AsyncInterfaces` when it reaches the container.
+
+**Cause:** The library was compiled against a newer version of that package than the one Awaiten brings to the app. Another package of the library, such as `Microsoft.Extensions.Logging`, can require the newer version for netstandard2.0 only, and then it does not reach the app. .NET does not load an assembly with a lower version than the one a library was compiled against.
+
+**Fix:** Reference `Microsoft.Bcl.AsyncInterfaces` directly in the library, in the version it was compiled against, so that every app gets that version. In an app whose library you cannot change, add the reference to the app.
+
 ### A keyed service is "not registered"
 
 **Symptom:** A keyed resolve throws, or a `[FromKey]` dependency is reported as missing, because the key does not match a registration.
