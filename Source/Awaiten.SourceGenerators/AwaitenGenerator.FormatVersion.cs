@@ -41,7 +41,6 @@ partial class AwaitenGenerator
 			if (!ReferenceEquals(type, module))
 			{
 				containingTypes.Insert(0, new TypeDeclaration(KeywordOf(type), type.Name));
-				reopens &= type.TypeKind != TypeKind.Interface;
 			}
 		}
 
