@@ -2526,6 +2526,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 19:13:01 2027 \u002B0100",
         "message": "perf: ask the compiler for fewer members and attributes in the generator (#534)"
+      },
+      {
+        "sha": "9fbe9c01e044301432f1a730962365cce3faec0c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 19:19:01 2027 \u002B0100",
+        "message": "perf: register a service with one registration in the by-type tables with a single call (#535)"
       }
     ],
     "labels": [
@@ -2949,7 +2955,8 @@ window.BENCHMARK_DATA = {
       "e37976f0",
       "96731a68",
       "bf3f805b",
-      "78a135ef"
+      "78a135ef",
+      "9fbe9c01"
     ],
     "datasets": [
       {
@@ -3376,7 +3383,8 @@ window.BENCHMARK_DATA = {
           6.448753500978152,
           5.3217481300234795,
           6.499422545943942,
-          5.392677197089562
+          5.392677197089562,
+          5.447549081842104
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -3388,6 +3396,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -4243,7 +4252,8 @@ window.BENCHMARK_DATA = {
           7.393793000706604,
           5.636379387761865,
           6.7328096606901715,
-          6.141131011644999
+          6.141131011644999,
+          6.72995336411091
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -4255,6 +4265,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -5110,7 +5121,8 @@ window.BENCHMARK_DATA = {
           36.38164128150259,
           32.08737163884299,
           31.44142074244363,
-          32.47549613316854
+          32.47549613316854,
+          27.139755030473072
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -5493,6 +5505,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -5973,7 +5986,8 @@ window.BENCHMARK_DATA = {
           9.859506103854914,
           10.171474772691727,
           11.242699397461754,
-          9.975798615813256
+          9.975798615813256,
+          8.428421809027592
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -5985,6 +5999,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -6832,7 +6847,8 @@ window.BENCHMARK_DATA = {
           10.750265156229338,
           10.855959928461484,
           12.009993931421867,
-          10.886329316667148
+          10.886329316667148,
+          9.212360866367817
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -6844,6 +6860,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -9800,6 +9817,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 19:13:01 2027 \u002B0100",
         "message": "perf: ask the compiler for fewer members and attributes in the generator (#534)"
+      },
+      {
+        "sha": "9fbe9c01e044301432f1a730962365cce3faec0c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 19:19:01 2027 \u002B0100",
+        "message": "perf: register a service with one registration in the by-type tables with a single call (#535)"
       }
     ],
     "labels": [
@@ -10223,7 +10246,8 @@ window.BENCHMARK_DATA = {
       "e37976f0",
       "96731a68",
       "bf3f805b",
-      "78a135ef"
+      "78a135ef",
+      "9fbe9c01"
     ],
     "datasets": [
       {
@@ -10650,7 +10674,8 @@ window.BENCHMARK_DATA = {
           7.443677062789599,
           5.899244872423319,
           6.7773110608259834,
-          5.97123900268759
+          5.97123900268759,
+          5.34900918922254
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -10662,6 +10687,7 @@ window.BENCHMARK_DATA = {
         "label": "Awaiten memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -11517,7 +11543,8 @@ window.BENCHMARK_DATA = {
           7.300052056709926,
           5.910796554883321,
           6.914880727728208,
-          6.3225262025992075
+          6.3225262025992075,
+          6.467440100652831
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -11529,6 +11556,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -12384,7 +12412,8 @@ window.BENCHMARK_DATA = {
           36.90495457649231,
           32.1106019616127,
           31.416476896830968,
-          32.5081085840861
+          32.5081085840861,
+          26.853704071961918
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -12767,6 +12796,7 @@ window.BENCHMARK_DATA = {
           656,
           656,
           656,
+          24,
           24,
           24,
           24,
@@ -13247,7 +13277,8 @@ window.BENCHMARK_DATA = {
           9.80294855684042,
           10.298039789994558,
           11.135640602026667,
-          10.0461541056633
+          10.0461541056633,
+          8.16476938701593
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -13259,6 +13290,7 @@ window.BENCHMARK_DATA = {
         "label": "DryIoc memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -14106,7 +14138,8 @@ window.BENCHMARK_DATA = {
           14.40489046573639,
           10.803816797335942,
           11.985848718455859,
-          10.846624279022217
+          10.846624279022217,
+          11.522444519400597
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -14118,6 +14151,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          0,
           0,
           0,
           0,
@@ -17074,6 +17108,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 19:13:01 2027 \u002B0100",
         "message": "perf: ask the compiler for fewer members and attributes in the generator (#534)"
+      },
+      {
+        "sha": "9fbe9c01e044301432f1a730962365cce3faec0c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 19:19:01 2027 \u002B0100",
+        "message": "perf: register a service with one registration in the by-type tables with a single call (#535)"
       }
     ],
     "labels": [
@@ -17497,7 +17537,8 @@ window.BENCHMARK_DATA = {
       "e37976f0",
       "96731a68",
       "bf3f805b",
-      "78a135ef"
+      "78a135ef",
+      "9fbe9c01"
     ],
     "datasets": [
       {
@@ -17924,7 +17965,8 @@ window.BENCHMARK_DATA = {
           20.860360088944436,
           19.451651699344318,
           18.398303866386414,
-          15.833067638533455
+          15.833067638533455,
+          11.241824076644011
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -18196,6 +18238,7 @@ window.BENCHMARK_DATA = {
           208,
           208,
           208,
+          216,
           216,
           216,
           216,
@@ -18791,7 +18834,8 @@ window.BENCHMARK_DATA = {
           1459.5227317810059,
           1484.1322405888484,
           1341.01656443278,
-          1234.1758215586344
+          1234.1758215586344,
+          792.8192067464192
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -18803,6 +18847,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          5688,
           5688,
           5688,
           5688,
@@ -19658,7 +19703,8 @@ window.BENCHMARK_DATA = {
           31945.394787597656,
           32056.86747639974,
           17217.629653930664,
-          25575.615840366907
+          25575.615840366907,
+          16955.50422566732
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20090,7 +20136,8 @@ window.BENCHMARK_DATA = {
           28844,
           28844,
           28842,
-          28844
+          28844,
+          28843
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -20521,7 +20568,8 @@ window.BENCHMARK_DATA = {
           912.5464940388997,
           867.0146940231323,
           579.2396364212036,
-          712.4113755544026
+          712.4113755544026,
+          376.5329748471578
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -20949,7 +20997,8 @@ window.BENCHMARK_DATA = {
           1520,
           1464,
           1464,
-          1464
+          1464,
+          1520
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -21380,7 +21429,8 @@ window.BENCHMARK_DATA = {
           11334.6158009847,
           11248.55404663086,
           8992.390842692057,
-          9494.842656453451
+          9494.842656453451,
+          6550.877707417806
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -21808,6 +21858,7 @@ window.BENCHMARK_DATA = {
           24764,
           24764,
           24761,
+          24764,
           24764
         ],
         "borderColor": "#43A047",
@@ -24348,6 +24399,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 19:13:01 2027 \u002B0100",
         "message": "perf: ask the compiler for fewer members and attributes in the generator (#534)"
+      },
+      {
+        "sha": "9fbe9c01e044301432f1a730962365cce3faec0c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 19:19:01 2027 \u002B0100",
+        "message": "perf: register a service with one registration in the by-type tables with a single call (#535)"
       }
     ],
     "labels": [
@@ -24771,7 +24828,8 @@ window.BENCHMARK_DATA = {
       "e37976f0",
       "96731a68",
       "bf3f805b",
-      "78a135ef"
+      "78a135ef",
+      "9fbe9c01"
     ],
     "datasets": [
       {
@@ -25198,7 +25256,8 @@ window.BENCHMARK_DATA = {
           142.56075477600098,
           143.18841104507447,
           180.1046619585582,
-          110.99673147712436
+          110.99673147712436,
+          76.34371624543117
         ],
         "borderColor": "#63A2AC",
         "backgroundColor": "#63A2AC",
@@ -25470,6 +25529,7 @@ window.BENCHMARK_DATA = {
           4176,
           4176,
           4176,
+          4432,
           4432,
           4432,
           4432,
@@ -26065,7 +26125,8 @@ window.BENCHMARK_DATA = {
           13665.084035746257,
           12999.958298819405,
           10052.102507527668,
-          10574.640320914132
+          10574.640320914132,
+          7506.21922454834
         ],
         "borderColor": "#A052B0",
         "backgroundColor": "#A052B0",
@@ -26077,6 +26138,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          61016,
           61016,
           61016,
           61016,
@@ -26932,7 +26994,8 @@ window.BENCHMARK_DATA = {
           771447.6764787947,
           774041.1910807291,
           383929.4857747396,
-          610102.6608886719
+          610102.6608886719,
+          425253.65771484375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27364,7 +27427,8 @@ window.BENCHMARK_DATA = {
           700888,
           701731,
           681724,
-          700782
+          700782,
+          701375
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -27795,7 +27859,8 @@ window.BENCHMARK_DATA = {
           53407.26112874349,
           52954.8646484375,
           35617.63198416574,
-          40933.50705827986
+          40933.50705827986,
+          24192.092325846355
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -28223,7 +28288,8 @@ window.BENCHMARK_DATA = {
           75744,
           74436,
           75188,
-          74978
+          74978,
+          73445
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -28654,7 +28720,8 @@ window.BENCHMARK_DATA = {
           352604.48890904017,
           353527.5427246094,
           246429.36617838542,
-          267382.0702078683
+          267382.0702078683,
+          196277.9340657552
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -29082,7 +29149,8 @@ window.BENCHMARK_DATA = {
           574833,
           574833,
           571546,
-          574833
+          574833,
+          574802
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -31598,6 +31666,12 @@ window.BENCHMARK_DATA = {
         "author": "Valentin Breu\u00DF",
         "date": "Fri Jan 1 19:13:01 2027 \u002B0100",
         "message": "perf: ask the compiler for fewer members and attributes in the generator (#534)"
+      },
+      {
+        "sha": "9fbe9c01e044301432f1a730962365cce3faec0c",
+        "author": "Valentin Breu\u00DF",
+        "date": "Fri Jan 1 19:19:01 2027 \u002B0100",
+        "message": "perf: register a service with one registration in the by-type tables with a single call (#535)"
       }
     ],
     "labels": [
@@ -32017,7 +32091,8 @@ window.BENCHMARK_DATA = {
       "e37976f0",
       "96731a68",
       "bf3f805b",
-      "78a135ef"
+      "78a135ef",
+      "9fbe9c01"
     ],
     "datasets": [
       {
@@ -32440,7 +32515,8 @@ window.BENCHMARK_DATA = {
           292.32594305674235,
           301.6419162750244,
           305.88749861717224,
-          209.5739723614284
+          209.5739723614284,
+          213.99881683985393
         ],
         "borderColor": "#3949AB",
         "backgroundColor": "#3949AB",
@@ -32475,6 +32551,7 @@ window.BENCHMARK_DATA = {
           560,
           560,
           560,
+          568,
           568,
           568,
           568,
@@ -33299,7 +33376,8 @@ window.BENCHMARK_DATA = {
           693.4179430007935,
           670.4143454687936,
           660.6763620376587,
-          460.77058253969466
+          460.77058253969466,
+          469.54385426839195
         ],
         "borderColor": "#512BD4",
         "backgroundColor": "#512BD4",
@@ -33311,6 +33389,7 @@ window.BENCHMARK_DATA = {
         "label": "MsDI memory",
         "unit": "b",
         "data": [
+          1104,
           1104,
           1104,
           1104,
@@ -34158,7 +34237,8 @@ window.BENCHMARK_DATA = {
           4045.943035888672,
           3489.3636133829755,
           3536.7142159598216,
-          3102.952806032621
+          3102.952806032621,
+          3283.6832580566406
         ],
         "borderColor": "#5E2750",
         "backgroundColor": "#5E2750",
@@ -34537,6 +34617,7 @@ window.BENCHMARK_DATA = {
           10784,
           10784,
           10784,
+          5312,
           5312,
           5312,
           5312,
@@ -35017,7 +35098,8 @@ window.BENCHMARK_DATA = {
           433.6544572512309,
           460.6193154335022,
           459.96892813273837,
-          346.54304102261864
+          346.54304102261864,
+          359.7953728675842
         ],
         "borderColor": "#1565C0",
         "backgroundColor": "#1565C0",
@@ -35390,6 +35472,7 @@ window.BENCHMARK_DATA = {
           944,
           944,
           944,
+          936,
           936,
           936,
           936,
@@ -35876,7 +35959,8 @@ window.BENCHMARK_DATA = {
           751.8021701176962,
           739.1565523147583,
           742.0718290465219,
-          536.3961101259504
+          536.3961101259504,
+          544.0942459106445
         ],
         "borderColor": "#43A047",
         "backgroundColor": "#43A047",
@@ -35888,6 +35972,7 @@ window.BENCHMARK_DATA = {
         "label": "SimpleInjector memory",
         "unit": "b",
         "data": [
+          1096,
           1096,
           1096,
           1096,
