@@ -71,11 +71,13 @@ Task<IReadOnlyList<IDrink>> drinks = shop.Resolve<Task<IReadOnlyList<IDrink>>>()
 
 ## Registering your own collection
 
-Register a collection shape explicitly and it wins. Awaiten stops synthesizing the collection for that element type and uses yours. A dependency on a `Task` of the shape you registered, here `Task<IEnumerable<ISyrup>>`, gets a task over your registration, while the other shapes and their `Task` forms are no longer available.
+Register one of the collection interfaces explicitly and it wins. Awaiten stops synthesizing the collection for that element type and uses yours. A dependency on a `Task` of the shape you registered, here `Task<IEnumerable<ISyrup>>`, gets a task over your registration, while the other shapes and their `Task` forms are no longer available.
 
 ```csharp
 [Singleton<SyrupBundle, IEnumerable<ISyrup>>]
 ```
+
+The array `ISyrup[]` itself can't be registered ([AWT268](../09-diagnostics.md#awt268)). To supply an array, register `IReadOnlyList<ISyrup>` with a [`Factory`](../05-registration/01-factories-and-instances.md) that returns it.
 
 ## Where to go next
 

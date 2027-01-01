@@ -185,6 +185,7 @@ Every reported id with its default severity.
 | [AWT265](#awt265) | <span className="severity severity--error">Error</span> | Variant collection ordered differently than in the module's assembly |
 | [AWT266](#awt266) | <span className="severity severity--error">Error</span> | Library built without Awaiten or with a version older than 1.0 |
 | [AWT267](#awt267) | <span className="severity severity--error">Error</span> | Library built with a newer Awaiten version |
+| [AWT268](#awt268) | <span className="severity severity--error">Error</span> | Array type cannot be registered |
 
 ## Graph correctness
 
@@ -796,6 +797,40 @@ public static partial class CoffeeShop;
 It is reported at the dependency. A registration that nothing injects is not reported, because a typed resolve such as `Resolve<Func<Cup>>()`, a collection such as `IEnumerable<Func<Cup>>` and the [MS.DI bridge](./07-hosting/01-msdi-bridge.md) hand out the registration. A relationship over the registered type, such as `Task<Func<Cup>>` or `Owned<Func<Cup>>`, wraps the registration and is not reported either.
 
 **Fix:** Register `Cup` and let the container build the `Func<Cup>`. When the factory does more than build a `Cup`, give it a name: register a small interface such as `ICupDispenser` in place of the relationship type and depend on that. For an import, import the named type instead. See [relationships are built, not registered](./06-resolution/02-relationships.md#relationships-are-built-not-registered).
+
+### AWT268: Array type cannot be registered \{#awt268\}
+
+:::danger[Error]
+A `[Singleton]`, `[Scoped]`, `[Transient]`, `[Decorate]` or `[Composite]` names an array type.
+:::
+
+The container registers classes and interfaces, and builds an array such as `ISyrup[]` itself from the registrations of its element type. It is reported instead of quietly injecting that array in place of the registered one. For a module, the container that imports it reports it.
+
+<ApplyFix id="AWT268">
+
+```csharp expect=AWT268
+[Container]
+// highlight-next-line
+[Singleton<ISyrup[]>(Factory = nameof(PickSyrups))]   // an array type
+public static partial class CoffeeShop
+{
+    private static ISyrup[] PickSyrups() => [new VanillaSyrup(), new CaramelSyrup()];
+}
+```
+
+```csharp isolated
+[Container]
+// highlight-next-line
+[Singleton<IReadOnlyList<ISyrup>>(Factory = nameof(PickSyrups))]   // an interface the array implements
+public static partial class CoffeeShop
+{
+    private static ISyrup[] PickSyrups() => [new VanillaSyrup(), new CaramelSyrup()];
+}
+```
+
+</ApplyFix>
+
+**Fix:** Register a collection interface such as `IReadOnlyList<ISyrup>` and depend on that: once [one of them is registered](./06-resolution/03-collections.md#registering-your-own-collection), the container no longer builds the other shapes, `ISyrup[]` included. For an array that is one value, such as a `byte[]` signing key, register a type of your own that holds it. Or register each element as `ISyrup` and let the container build the array.
 
 ## Async safety
 
