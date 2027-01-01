@@ -68,7 +68,7 @@ partial class AwaitenGenerator
 		=> $"{module.ToDisplayString(FullyQualified)}.{InternalsClass}.{closing.Name}";
 
 	/// <summary>The name of the generated factory that builds the closing a handle holds from the module's open registration.</summary>
-	private static string ClosingRegistrationName(string handle) => "Registration_" + handle;
+	internal static string ClosingRegistrationName(string handle) => "Registration_" + handle;
 
 	/// <summary>
 	///     The closing handles <paramref name="module" /> declares: each closing its generated members take, completed with

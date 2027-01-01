@@ -205,7 +205,8 @@ partial class AwaitenGenerator
 	///     (see <see cref="RequestingTypeName" />), for an instance a module or base container builds through a factory
 	///     that returns an accessible type in its stead, or <see langword="null" /> for any other instance, which presents
 	///     its constructed type. A factory generated in the same run always has the method. Of those read from metadata, a
-	///     wrapper that returns the built type itself and the factory of a closing handle have none.
+	///     wrapper that returns the built type itself has none, nor has the factory of a closing handle in a library built
+	///     with 0.17.0, which presents the handle.
 	/// </summary>
 	private static string? GeneratedRequestingType(ImplInfo info, IMethodSymbol producer, string? productionMember)
 	{
