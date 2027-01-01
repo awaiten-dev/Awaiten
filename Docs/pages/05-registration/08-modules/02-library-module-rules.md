@@ -517,7 +517,7 @@ The generator stamps every module and every container with a format version, a n
 
 | Format version of the module or base container | Result | Fix |
 |---|---|---|
-| None, because the library was built without the Awaiten generator or with a version older than 1.0 | error [AWT266](../../09-diagnostics.md#awt266) | Rebuild the library with the Awaiten version the container uses. |
+| None, because the library was built without the Awaiten generator or with a version older than 0.17 | error [AWT266](../../09-diagnostics.md#awt266) | Rebuild the library with the Awaiten version the container uses. |
 | Newer than the container's Awaiten version reads | error [AWT267](../../09-diagnostics.md#awt267) | Update the Awaiten package in the container's project. |
 
 The generated code of a library with a format version can still lack something else a container looks for, for example because the library's build suppressed an error. The container then behaves like this:

@@ -72,7 +72,7 @@ The consuming container reports what depends on its own graph or on how the libr
 - a collection the module fixed empty although the container registers its elements ([AWT252](../../09-diagnostics.md#awt252)),
 - a scan match it can't construct under `SkipUnconstructable` ([AWT141](../../09-diagnostics.md#awt141)),
 - a module with no generated code it can read ([AWT154](../../09-diagnostics.md#awt154)),
-- a library built without the Awaiten generator or with a version older than 1.0 ([AWT266](../../09-diagnostics.md#awt266)), or with a newer version than the container reads ([AWT267](../../09-diagnostics.md#awt267)).
+- a library built without the Awaiten generator or with a version older than 0.17 ([AWT266](../../09-diagnostics.md#awt266)), or with a newer version than the container reads ([AWT267](../../09-diagnostics.md#awt267)).
 
 When the library grants `InternalsVisibleTo`, some of the library's errors become records that only containers without the grant report; see [when the library grants `InternalsVisibleTo`](./02-library-module-rules.md#when-the-library-grants-internalsvisibleto).
 

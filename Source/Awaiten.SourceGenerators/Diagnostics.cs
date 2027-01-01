@@ -2952,14 +2952,14 @@ internal static class Diagnostics
 	/// <summary>
 	///     An imported module or an extended base container of another assembly carries no
 	///     <c>[GeneratedFormatVersion]</c>: its assembly was built without the Awaiten generator, or with a version older
-	///     than 1.0, so what the container reads from its generated code may be missing or mean something else.
+	///     than 0.17, so what the container reads from its generated code may be missing or mean something else.
 	///     <c>{0}</c> is the kind of the declaration, <c>{1}</c> its name and <c>{2}</c> its assembly. Reported at the
 	///     container's <c>[Import]</c> or <c>Extends</c>.
 	/// </summary>
 	public static readonly DiagnosticDescriptor MissingFormatVersion = new(
 		"AWT266",
-		"Library built without Awaiten or with a version older than 1.0",
-		"The {0} '{1}' carries no generated format version, so its assembly '{2}' was built without the Awaiten source generator or with a version older than 1.0, and the container cannot read its generated code; rebuild '{2}' with the Awaiten version this project uses",
+		"Library built without Awaiten or with a version older than 0.17",
+		"The {0} '{1}' carries no generated format version, so its assembly '{2}' was built without the Awaiten source generator or with a version older than 0.17, and the container cannot read its generated code; rebuild '{2}' with the Awaiten version this project uses",
 		"Awaiten",
 		DiagnosticSeverity.Error,
 		isEnabledByDefault: true,

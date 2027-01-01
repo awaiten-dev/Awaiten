@@ -183,7 +183,7 @@ Every reported id with its default severity.
 | [AWT263](#awt263) | <span className="severity severity--error">Error</span> | `Eager` and `EagerWhen` on one registration |
 | [AWT264](#awt264) | <span className="severity severity--error">Error</span> | Invalid `[Inherited]` parameter |
 | [AWT265](#awt265) | <span className="severity severity--error">Error</span> | Variant collection ordered differently than in the module's assembly |
-| [AWT266](#awt266) | <span className="severity severity--error">Error</span> | Library built without Awaiten or with a version older than 1.0 |
+| [AWT266](#awt266) | <span className="severity severity--error">Error</span> | Library built without Awaiten or with a version older than 0.17 |
 | [AWT267](#awt267) | <span className="severity severity--error">Error</span> | Library built with a newer Awaiten version |
 
 ## Graph correctness
@@ -5316,14 +5316,14 @@ The container can't name a [closing over an internal type](./05-registration/08-
 
 **Fix:** Import the definition from the host with `[ImportService(typeof(ILogger<>))]`, or register it as an open generic in the module whose implementation takes the closing, without `WhenInjectedInto`, a hook, a generic factory or a decorator. Granting the container's assembly `InternalsVisibleTo` in the library lets the container close the definition itself.
 
-### AWT266: Library built without Awaiten or with a version older than 1.0 \{#awt266\}
+### AWT266: Library built without Awaiten or with a version older than 0.17 \{#awt266\}
 
 :::danger[Error]
 An imported module or an extended base container comes from an assembly that carries no generated format version, so the container cannot read its generated code.
 :::
 
 ```csharp no-compile
-// In a referenced library, built with an Awaiten version older than 1.0:
+// In a referenced library, built with an Awaiten version older than 0.17:
 [Module]
 [Singleton<Grinder>]
 public static partial class GrinderModule;
@@ -5335,7 +5335,7 @@ public static partial class GrinderModule;
 public static partial class CoffeeShop;
 ```
 
-The Awaiten generator stamps every module and every container with the version of the format its generated code is written in (see [libraries built by another Awaiten version](./05-registration/08-modules/02-library-module-rules.md#libraries-built-by-another-awaiten-version)). A library without the stamp was built without the generator or with a version older than 1.0, so what the container looks for may be missing or mean something else. It is an error even when the module registers only public types. Reported at the `[Import]`, or at the `Extends` for a base container and the modules it imports. A module or base container of the same project isn't checked.
+The Awaiten generator stamps every module and every container with the version of the format its generated code is written in (see [libraries built by another Awaiten version](./05-registration/08-modules/02-library-module-rules.md#libraries-built-by-another-awaiten-version)). A library without the stamp was built without the generator or with a version older than 0.17, so what the container looks for may be missing or mean something else. It is an error even when the module registers only public types. Reported at the `[Import]`, or at the `Extends` for a base container and the modules it imports. A module or base container of the same project isn't checked.
 
 **Fix:** Rebuild the library with the Awaiten version the container uses, or update to a version of the library that was built with it.
 

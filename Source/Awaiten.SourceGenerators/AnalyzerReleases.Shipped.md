@@ -159,7 +159,7 @@
  AWT263  | Awaiten   | Error    | A [Singleton] sets both Eager = true and EagerWhen, so the predicate would never decide whether it is built at startup
  AWT264  | Awaiten   | Error    | A parameter marked [Inherited] that is not one of a Factory member of an extending container's registration, carries [Arg] or [FromKey], takes an unsupported shape, names another service, or whose registration replaces no single closed registration the base builds
  AWT265  | Awaiten   | Error    | A collection that an imported module of another assembly takes as public members followed by the handles of an internal variant service holds a public variant service that a container in the module's assembly would order after those handles
- AWT266  | Awaiten   | Error    | An imported module or an extended base container of another assembly carries no generated format version, so its assembly was built without the Awaiten generator or with a version older than 1.0
+ AWT266  | Awaiten   | Error    | An imported module or an extended base container of another assembly carries no generated format version, so its assembly was built without the Awaiten generator or with a version older than 0.17
  AWT267  | Awaiten   | Error    | An imported module or an extended base container of another assembly carries a generated format version newer than the container's generator reads
 
 ; AWT137 (an injected property marked [Arg]) is retired: [Arg] targets only parameters, so the compiler rejects it on a property. The id stays reserved and is never reused.

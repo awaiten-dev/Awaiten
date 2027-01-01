@@ -36,5 +36,5 @@ A container reads a library module built with an earlier version of the same maj
 
 Two related errors cover the libraries outside this rule:
 
-- [AWT266](../09-diagnostics.md#awt266): the library was built without the Awaiten generator or with a version older than 1.0.
+- [AWT266](../09-diagnostics.md#awt266): the library was built without the Awaiten generator or with a version older than 0.17.
 - [AWT267](../09-diagnostics.md#awt267): the library was built with a newer version whose format the container's version doesn't read.
